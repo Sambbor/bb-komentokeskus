@@ -6,6 +6,7 @@
   const STATE_KEY = 'bb_komentokeskus_web_2026_v1';
   const THEME_KEY = 'bb_komentokeskus_theme';
   const LIVE_FORUMS_URL = './data/live-forums.json';
+  const CAST_URL = './data/cast.json';
 
   const AVATAR_PALETTE = [
     '#0284c7', '#0d9488', '#d97706', '#dc2626',
@@ -45,57 +46,78 @@
     return new Date().toLocaleTimeString('fi-FI', { hour: '2-digit', minute: '2-digit', hour12: false });
   }
 
+  function circlePos(idx, total) {
+    const cx = 380, cy = 245, rx = 275, ry = 180;
+    const angle = (Math.PI * 2 * idx) / Math.max(1, total) - Math.PI / 2;
+    return {
+      x: Math.round(cx + rx * Math.cos(angle)),
+      y: Math.round(cy + ry * Math.sin(angle))
+    };
+  }
+
+  const OFFICIAL_CAST_FALLBACK = [
+    { id: 'hm_emma', name: 'Emma', age: '23', city: 'Tampere', tags: ['ryhmä 1', 'sisäpuutarha'], color: '#0284c7', note: 'Media-alan opiskelija kimppakämpässä. Feministi, puhelias ja setämieshuumorin ystävä — ei viihdy hiljaisissa hetkissä.' },
+    { id: 'hm_kristofer', name: 'Kristofer', age: '28', city: 'Espoo', tags: ['ryhmä 1', 'sisäpuutarha'], color: '#0d9488', note: 'Virolaissyntyinen rakennusmies. Tarkat terveys- ja liikuntarutiinit, jakaa mielellään elämänohjeita ja arvostaa suorapuheisuutta.' },
+    { id: 'hm_zinna', name: 'Zinna', age: '36', city: 'Helsinki', tags: ['ryhmä 1', 'sisäpuutarha'], color: '#d97706', note: 'Irlantilainen, Lappeenrannasta lähtöisin oleva vaatekaupan työntekijä. Persoonallinen musta tyyli, lepakko- ja Disney-Pahatar-fani.' },
+    { id: 'hm_tuulia', name: 'Tuulia', age: '39', city: 'Helsinki', tags: ['ryhmä 1', 'sisäpuutarha'], color: '#dc2626', note: 'Myyntipäällikkö ja kolmen lapsen äiti. Lestadiolaistaustainen shamaanirumpua soittava noitasielu — tunteet näkyvät heti päällepäin.' },
+    { id: 'hm_luka', name: 'Luka', age: '22', city: 'Jyväskylä', tags: ['ryhmä 1', 'sisäpuutarha'], color: '#2563eb', note: 'Liikuntapedagogiikan opiskelija ja apulaisvuoropäällikkö. Luonteva johtaja, taitava lukemaan ihmisiä, vahvat kristilliset arvot.' },
+    { id: 'hm_essi', name: 'Essi', age: '37', city: 'Kouvola', tags: ['ryhmä 1', 'sisäpuutarha'], color: '#059669', note: 'Insinööri kahden kissan kanssa. Räväkkä ja mustan huumorin ystävä, mutta ironisen pinnan alla herkkä ja innostuva prinsessa.' },
+    { id: 'hm_ari_jussi', name: 'Ari-Jussi', age: '30', city: 'Espoo', tags: ['ryhmä 1', 'sisäpuutarha'], color: '#ea580c', note: 'Kuhmosta kotoisin oleva ex-turvallisuusalan ammattilainen ja shakkistriimaaja. Itseään hämmentäjäksi kutsuva tarinankertoja ja provosoija.' },
+    { id: 'hm_nooa', name: 'Nooa', age: '22', city: 'Jyväskylä', tags: ['ryhmä 2', 'talo'], color: '#e11d48', note: 'Päiväkodin työntekijä, lastenhoitajaopiskelija, taiteilija ja nuortenohjelman juontaja. Pyörremyrskyn energia, tauoton puhe ja musta pipo.' },
+    { id: 'hm_ville_markus', name: 'Ville-Markus', age: '26', city: 'Turku', tags: ['ryhmä 2', 'talo'], color: '#0891b2', note: 'Uudestakaupungista kotoisin oleva myyntineuvottelija, laulaja ja DJ ("tuleva tangokuningas"). Voimakkaat tunteet ja suorat mielipiteet.' },
+    { id: 'hm_antti', name: 'Antti', age: '45', city: 'Sodankylä', tags: ['ryhmä 2', 'talo'], color: '#65a30d', note: 'Reservin kapteeni ja monialayrittäjä Sattasen kylästä. Kaksi lastenlasta, remppaa vanhaa varuskuntaa — haaveena kultakaivaus.' },
+    { id: 'hm_elsa', name: 'Elsa', age: '25', city: 'Valkeakoski', tags: ['ryhmä 2', 'talo'], color: '#ca8a04', note: 'Kauneusalan yrittäjä. Vauhdikas ja suorasanainen — yhdistelmä porukan pelleä ja huolehtivaa äitihahmoa ("joko voittaja tai meemi").' },
+    { id: 'hm_cherno', name: 'Cherno', age: '30', city: 'Helsinki', tags: ['ryhmä 2', 'talo'], color: '#475569', note: 'Radiotuottaja ja "Höpöheikki". Puhelias salaisuuksien kuuntelija, jonka tunnelma voi vaihdella nopeasti — draaman ystävä popcornit kädessä.' },
+    { id: 'hm_heidi', name: 'Heidi', age: '44', city: 'Syri', tags: ['ryhmä 2', 'talo'], color: '#0284c7', note: 'Hoitaja, sisustaja ja 7 lapsen äiti. Polyamorisessa suhteessa elävä anarkisti, joka ei kestä auktoriteetteja — asuu vanhalla kyläkoululla rescue-eläinten kanssa.' },
+    { id: 'hm_iris', name: 'Iris', age: '68', city: 'Seinäjoki', tags: ['ryhmä 2', 'talo', '14. asukas (47%)'], color: '#d97706', note: 'Katsojaäänestyksen voittaja (47 % äänistä!). Kauneusalan eläkeläinen, innostuva seikkailija ja runotyttö — arvostaa oikeudenmukaisuutta ja siveellistä käytöstä.' }
+  ];
+
   function defaultState() {
     return {
       seasonStart: '2026-12-27',
       currentDay: 0,
-      housemates: [
-        {
-          id: 'hm_lotta', name: 'Lotta', age: '', city: '', status: 'candidate',
-          score: 7, photo: '', evictedWeek: '', tags: ['ehdokas'],
-          note: 'Katsomo+ -äänestyksessä 14. asukkaaksi (su 27.12. klo 20 Kickoff).',
-          color: AVATAR_PALETTE[0], pos: { x: 230, y: 170 }
-        },
-        {
-          id: 'hm_aksu', name: 'Aksu', age: '', city: '', status: 'candidate',
-          score: 7, photo: '', evictedWeek: '', tags: ['ehdokas'],
-          note: 'Katsomo+ -äänestyksessä 14. asukkaaksi (su 27.12. klo 20 Kickoff).',
-          color: AVATAR_PALETTE[1], pos: { x: 530, y: 170 }
-        },
-        {
-          id: 'hm_iris', name: 'Iris', age: '', city: '', status: 'candidate',
-          score: 7, photo: '', evictedWeek: '', tags: ['ehdokas'],
-          note: 'Katsomo+ -äänestyksessä 14. asukkaaksi (su 27.12. klo 20 Kickoff).',
-          color: AVATAR_PALETTE[2], pos: { x: 380, y: 345 }
-        }
-      ],
+      appliedCastVersion: '2026-12-27-kickoff',
+      housemates: OFFICIAL_CAST_FALLBACK.map((h, i) => ({
+        id: h.id,
+        name: h.name,
+        age: h.age,
+        city: h.city,
+        status: 'active',
+        score: 6,
+        photo: '',
+        evictedWeek: '',
+        tags: [...h.tags],
+        note: h.note,
+        color: h.color,
+        pos: circlePos(i, OFFICIAL_CAST_FALLBACK.length)
+      })),
       rankingSnapshots: [],
       relations: [],
       events: [
         {
-          id: 'ev_kickoff', day: 0, time: '20:00', tag: 'muu', stream: 'Suora lähetys',
-          housemates: ['Lotta', 'Aksu', 'Iris'],
-          text: 'Big Brother Suomi 2026–2027 alkaa! Lisää asukkaat yllä olevasta Pikasyöttö-palkista sitä mukaa kun he astuvat taloon, ja liitä kasvokuvat Ctrl+V:llä suoraan korttien päälle.'
+          id: 'ev_kickoff_split', day: 1, time: '21:30', tag: 'draama', stream: 'Suora lähetys',
+          housemates: ['Iris', 'Emma', 'Kristofer', 'Zinna', 'Tuulia', 'Luka', 'Essi', 'Ari-Jussi'],
+          text: 'Kickoff-käänne! BB jakoi 14 asukasta kahteen ryhmään ennen kuin kaikki ehtivät tavata: Emma, Kristofer, Zinna, Tuulia, Luka, Essi ja Ari-Jussi passitettiin sisäpuutarhaan ennen muiden tuloa. Iris voitti katsojaäänestyksen 14. asukkaaksi 47 % ääniosuudella!'
         }
       ],
       weeks: [
         {
           number: 1, title: 'Viikko 1 — Talvikauden avaus',
-          taskName: 'Avausviikon tehtävä (päivitä kun alkaa)',
+          taskName: 'Uudenvuoden juhlinta — jopa 12 juhlaseremoniaa',
           taskStatus: 'kesken', budget: '', nominations: [], nominees: [], evicted: '', evictionPct: ''
         }
       ],
       briefs: [
         {
-          id: 'br_preseason',
-          title: 'Kickoff-brief — Big Brother Suomi 2026–2027 alkaa su 27.12. klo 20',
-          slot: 'Kickoff',
+          id: 'br_kickoff_result',
+          title: 'Kickoff-katsaus — Kaikki 14 asukasta talossa & jako kahtia!',
+          slot: 'Kickoff 27.12.',
           date: '27.12.2026',
           body: [
-            '• Startti: Sunnuntaina 27.12. klo 20.00 MTV3 & MTV Katsomo (juontajana Jenni Poikelus).',
-            '• 14 asukasta talvikaudelle (13 valittu + Lotta, Aksu tai Iris katsojaäänestyksestä).',
-            '• Lähetysrytmi: Kaksi 24/7-livestriimiä (Katsomo+), päivittäiset koosteet ma–la klo 20.00 (Katsomo+) / 22.35 (MTV3), suorat häätölähetykset su klo 20.00.',
-            '• Automaattinen foorumisyöte päivittyy tälle sivulle joka päivä klo 08:00 & 19:00!'
+            '• 14. asukas ratkesi: Iris (68, Seinäjoki) äänestettiin taloon 47 % ääniosuudella (Lotta ja Aksu jäivät ulkopuolelle).',
+            '• Avausillan käänne: Big Brother jakoi asukkaat kahteen 7 hengen ryhmään — Ryhmä 1 (Emma, Kristofer, Zinna, Tuulia, Luka, Essi, Ari-Jussi) sisäpuutarhaan, Ryhmä 2 (Nooa, Ville-Markus, Antti, Elsa, Cherno, Heidi, Iris) taloon.',
+            '• Viikko 1 -tehtävä: Asukkaat valmistautuvat torstain uudenvuoden juhlintaan — tai peräti kahteentoista juhlaseremoniaan.',
+            '• Kauden tiedot: 8 viikkoa (57 päivää), finaali 21.2.2027, voittopotti 30 000 €.'
           ].join('\n')
         }
       ]
@@ -105,7 +127,13 @@
   let state = (() => {
     try {
       const raw = localStorage.getItem(STATE_KEY);
-      return raw ? { ...defaultState(), ...JSON.parse(raw) } : defaultState();
+      if (!raw) return defaultState();
+      const parsed = JSON.parse(raw);
+      return {
+        ...defaultState(),
+        ...parsed,
+        appliedCastVersion: parsed.appliedCastVersion || ''
+      };
     } catch {
       return defaultState();
     }
@@ -1921,6 +1949,154 @@
     saveState(); renderWeeks(); showToast(`Viikko ${nextNum} lisätty.`);
   });
 
+  /* ======================== OFFICIAL CAST.JSON NON-DESTRUCTIVE SYNC ======================== */
+  function isReferencedInState(hmId) {
+    if (state.relations.some(r => r.from === hmId || r.to === hmId)) return true;
+    for (const w of state.weeks || []) {
+      for (const n of w.nominations || []) {
+        if (n.voterId === hmId || n.twoPtsId === hmId || n.onePtId === hmId) return true;
+      }
+    }
+    return false;
+  }
+
+  function mergeOfficialCast(cast) {
+    if (!cast || !Array.isArray(cast.housemates)) return { added: 0, updated: 0 };
+    let added = 0;
+    let updated = 0;
+
+    // 1. Clean up unchosen pre-season candidates (Lotta, Aksu) safely without losing user edits
+    const elimNames = new Set((cast.eliminatedCandidates || []).map(n => n.toLowerCase()));
+    if (elimNames.size) {
+      state.housemates = state.housemates.filter(hm => {
+        if (hm.status !== 'candidate' || !elimNames.has(hm.name.trim().toLowerCase())) return true;
+        const isPlaceholderNote = !hm.note || hm.note.includes('Katsomo+ -äänestyksessä 14. asukkaaksi');
+        const untouched = !hm.photo && isPlaceholderNote && !isReferencedInState(hm.id);
+        if (untouched) {
+          updated++;
+          return false;
+        }
+        hm.status = 'evicted';
+        hm.evictedWeek = hm.evictedWeek || '0';
+        hm.tags = (hm.tags || []).filter(t => t !== 'ehdokas');
+        updated++;
+        return true;
+      });
+    }
+
+    // 2. Merge each official housemate while preserving user's photo, score, rank, and custom notes
+    for (let i = 0; i < cast.housemates.length; i++) {
+      const off = cast.housemates[i];
+      const existing = state.housemates.find(
+        h => h.id === off.id || h.name.trim().toLowerCase() === off.name.trim().toLowerCase()
+      );
+      if (existing) {
+        let changed = false;
+        if (!existing.age && off.age) { existing.age = off.age; changed = true; }
+        if (!existing.city && off.city) { existing.city = off.city; changed = true; }
+        if (existing.status === 'candidate' && off.status) { existing.status = off.status; changed = true; }
+        if (off.status === 'evicted' && existing.status !== 'evicted') {
+          existing.status = 'evicted';
+          if (off.evictedWeek) existing.evictedWeek = off.evictedWeek;
+          changed = true;
+        }
+        const isPlaceholderNote = !existing.note || existing.note.includes('Katsomo+ -äänestyksessä 14. asukkaaksi');
+        if (isPlaceholderNote && off.note && existing.note !== off.note) {
+          existing.note = off.note;
+          changed = true;
+        }
+        const mergedTags = Array.from(
+          new Set([...(existing.tags || []).filter(t => t !== 'ehdokas'), ...(off.tags || [])])
+        );
+        if (JSON.stringify(mergedTags) !== JSON.stringify(existing.tags || [])) {
+          existing.tags = mergedTags;
+          changed = true;
+        }
+        if (changed) updated++;
+      } else {
+        state.housemates.push({
+          id: off.id || uid('hm'),
+          name: off.name,
+          age: off.age || '',
+          city: off.city || '',
+          status: off.status || 'active',
+          score: 6,
+          photo: '',
+          evictedWeek: off.evictedWeek || '',
+          tags: Array.isArray(off.tags) ? [...off.tags] : [],
+          note: off.note || '',
+          color: off.color || AVATAR_PALETTE[state.housemates.length % AVATAR_PALETTE.length],
+          pos: circlePos(i, cast.housemates.length)
+        });
+        added++;
+      }
+    }
+
+    if (added > 0 && state.relations.length === 0) {
+      autoLayoutNodes(false);
+    }
+
+    // 3. Update untouched Week 1 placeholder task
+    if (cast.seasonMeta?.week1Task && state.weeks?.[0]) {
+      const w1 = state.weeks[0];
+      if (!w1.taskName || w1.taskName.includes('päivitä kun alkaa')) {
+        w1.taskName = cast.seasonMeta.week1Task;
+        updated++;
+      }
+    }
+
+    // 4. Add official milestone events once (replacing untouched pre-kickoff placeholder if present)
+    if (Array.isArray(cast.officialEvents)) {
+      state.events = state.events.filter(ev => !(ev.id === 'ev_kickoff' && ev.day === 0));
+      for (const ev of cast.officialEvents) {
+        if (!state.events.some(e => e.id === ev.id)) {
+          state.events.unshift({ ...ev });
+          updated++;
+        }
+      }
+    }
+
+    // 5. Add official recap briefs once
+    if (Array.isArray(cast.officialBriefs)) {
+      for (const br of cast.officialBriefs) {
+        if (!state.briefs.some(b => b.id === br.id)) {
+          state.briefs.unshift({ ...br });
+          updated++;
+        }
+      }
+    }
+
+    if (cast.version) state.appliedCastVersion = cast.version;
+    return { added, updated };
+  }
+
+  async function syncOfficialCast(manual = false) {
+    const btn = document.getElementById('btn-sync-cast');
+    if (manual && btn) { btn.disabled = true; btn.textContent = '⏳ Haetaan...'; }
+    try {
+      const resp = await fetch(`${CAST_URL}?t=${Date.now()}`, { cache: 'no-store' });
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const cast = await resp.json();
+      const missingAny = (cast.housemates || []).some(
+        off => !state.housemates.some(h => h.id === off.id || h.name.trim().toLowerCase() === off.name.trim().toLowerCase())
+      );
+      if (!manual && state.appliedCastVersion === cast.version && !missingAny) return;
+      const { added, updated } = mergeOfficialCast(cast);
+      saveState();
+      renderAll();
+      if (added > 0 || updated > 0) {
+        showToast(`Asukaslista synkronoitu (${added ? `+${added} uutta` : 'tiedot ajan tasalla'}) — omat muistiinpanot säilytetty!`);
+      } else if (manual) {
+        showToast('Kaikki viralliset asukastiedot ovat jo ajan tasalla.');
+      }
+    } catch {
+      if (manual) showToast('Asukaslistaa ei saatu ladattua nyt.');
+    } finally {
+      if (manual && btn) { btn.disabled = false; btn.textContent = '🔄 Synkronoi'; }
+    }
+  }
+
+  document.getElementById('btn-sync-cast')?.addEventListener('click', () => syncOfficialCast(true));
   document.getElementById('btn-fetch-forums').addEventListener('click', () => loadLiveForums(true));
   document.getElementById('btn-add-brief').addEventListener('click', openBriefModal);
   document.getElementById('btn-export-modal').addEventListener('click', openExportModal);
@@ -1948,5 +2124,6 @@
   }
 
   renderAll();
+  syncOfficialCast(false);
   loadLiveForums(false);
 })();

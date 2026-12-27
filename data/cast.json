@@ -1,0 +1,189 @@
+{
+  "version": "2026-12-27-kickoff",
+  "updatedAt": "27.12.2026 klo 23:15",
+  "source": "MTV Pressi — Big Brother Suomi 2026–2027",
+  "seasonMeta": {
+    "seasonStart": "2026-12-27",
+    "finaleDate": "2027-02-21",
+    "durationWeeks": 8,
+    "prize": "30 000 €",
+    "week1Task": "Uudenvuoden juhlinta — jopa 12 juhlaseremoniaa"
+  },
+  "eliminatedCandidates": ["Lotta", "Aksu"],
+  "housemates": [
+    {
+      "id": "hm_emma",
+      "name": "Emma",
+      "age": "23",
+      "city": "Tampere",
+      "status": "active",
+      "evictedWeek": "",
+      "tags": ["ryhmä 1", "sisäpuutarha"],
+      "note": "Media-alan opiskelija kimppakämpässä. Feministi, puhelias ja setämieshuumorin ystävä — ei viihdy hiljaisissa hetkissä.",
+      "color": "#0284c7"
+    },
+    {
+      "id": "hm_kristofer",
+      "name": "Kristofer",
+      "age": "28",
+      "city": "Espoo",
+      "status": "active",
+      "evictedWeek": "",
+      "tags": ["ryhmä 1", "sisäpuutarha"],
+      "note": "Virolaissyntyinen rakennusmies. Tarkat terveys- ja liikuntarutiinit, jakaa mielellään elämänohjeita ja arvostaa suorapuheisuutta.",
+      "color": "#0d9488"
+    },
+    {
+      "id": "hm_zinna",
+      "name": "Zinna",
+      "age": "36",
+      "city": "Helsinki",
+      "status": "active",
+      "evictedWeek": "",
+      "tags": ["ryhmä 1", "sisäpuutarha"],
+      "note": "Irlantilainen, Lappeenrannasta lähtöisin oleva vaatekaupan työntekijä. Persoonallinen musta tyyli, lepakko- ja Disney-Pahatar-fani.",
+      "color": "#d97706"
+    },
+    {
+      "id": "hm_tuulia",
+      "name": "Tuulia",
+      "age": "39",
+      "city": "Helsinki",
+      "status": "active",
+      "evictedWeek": "",
+      "tags": ["ryhmä 1", "sisäpuutarha"],
+      "note": "Myyntipäällikkö ja kolmen lapsen äiti. Lestadiolaistaustainen shamaanirumpua soittava noitasielu — tunteet näkyvät heti päällepäin.",
+      "color": "#dc2626"
+    },
+    {
+      "id": "hm_luka",
+      "name": "Luka",
+      "age": "22",
+      "city": "Jyväskylä",
+      "status": "active",
+      "evictedWeek": "",
+      "tags": ["ryhmä 1", "sisäpuutarha"],
+      "note": "Liikuntapedagogiikan opiskelija ja apulaisvuoropäällikkö. Luonteva johtaja, taitava lukemaan ihmisiä, vahvat kristilliset arvot.",
+      "color": "#2563eb"
+    },
+    {
+      "id": "hm_essi",
+      "name": "Essi",
+      "age": "37",
+      "city": "Kouvola",
+      "status": "active",
+      "evictedWeek": "",
+      "tags": ["ryhmä 1", "sisäpuutarha"],
+      "note": "Insinööri kahden kissan kanssa. Räväkkä ja mustan huumorin ystävä, mutta ironisen pinnan alla herkkä ja innostuva prinsessa.",
+      "color": "#059669"
+    },
+    {
+      "id": "hm_ari_jussi",
+      "name": "Ari-Jussi",
+      "age": "30",
+      "city": "Espoo",
+      "status": "active",
+      "evictedWeek": "",
+      "tags": ["ryhmä 1", "sisäpuutarha"],
+      "note": "Kuhmosta kotoisin oleva ex-turvallisuusalan ammattilainen ja shakkistriimaaja. Itseään hämmentäjäksi kutsuva tarinankertoja ja provosoija.",
+      "color": "#ea580c"
+    },
+    {
+      "id": "hm_nooa",
+      "name": "Nooa",
+      "age": "22",
+      "city": "Jyväskylä",
+      "status": "active",
+      "evictedWeek": "",
+      "tags": ["ryhmä 2", "talo"],
+      "note": "Päiväkodin työntekijä, lastenhoitajaopiskelija, taiteilija ja nuortenohjelman juontaja. Pyörremyrskyn energia, tauoton puhe ja musta pipo.",
+      "color": "#e11d48"
+    },
+    {
+      "id": "hm_ville_markus",
+      "name": "Ville-Markus",
+      "age": "26",
+      "city": "Turku",
+      "status": "active",
+      "evictedWeek": "",
+      "tags": ["ryhmä 2", "talo"],
+      "note": "Uudestakaupungista kotoisin oleva myyntineuvottelija, laulaja ja DJ (\"tuleva tangokuningas\"). Voimakkaat tunteet ja suorat mielipiteet.",
+      "color": "#0891b2"
+    },
+    {
+      "id": "hm_antti",
+      "name": "Antti",
+      "age": "45",
+      "city": "Sodankylä",
+      "status": "active",
+      "evictedWeek": "",
+      "tags": ["ryhmä 2", "talo"],
+      "note": "Reservin kapteeni ja monialayrittäjä Sattasen kylästä. Kaksi lastenlasta, remppaa vanhaa varuskuntaa — haaveena kultakaivaus.",
+      "color": "#65a30d"
+    },
+    {
+      "id": "hm_elsa",
+      "name": "Elsa",
+      "age": "25",
+      "city": "Valkeakoski",
+      "status": "active",
+      "evictedWeek": "",
+      "tags": ["ryhmä 2", "talo"],
+      "note": "Kauneusalan yrittäjä. Vauhdikas ja suorasanainen — yhdistelmä porukan pelleä ja huolehtivaa äitihahmoa (\"joko voittaja tai meemi\").",
+      "color": "#ca8a04"
+    },
+    {
+      "id": "hm_cherno",
+      "name": "Cherno",
+      "age": "30",
+      "city": "Helsinki",
+      "status": "active",
+      "evictedWeek": "",
+      "tags": ["ryhmä 2", "talo"],
+      "note": "Radiotuottaja ja \"Höpöheikki\". Puhelias salaisuuksien kuuntelija, jonka tunnelma voi vaihdella nopeasti — draaman ystävä popcornit kädessä.",
+      "color": "#475569"
+    },
+    {
+      "id": "hm_heidi",
+      "name": "Heidi",
+      "age": "44",
+      "city": "Syri",
+      "status": "active",
+      "evictedWeek": "",
+      "tags": ["ryhmä 2", "talo"],
+      "note": "Hoitaja, sisustaja ja 7 lapsen äiti. Polyamorisessa suhteessa elävä anarkisti, joka ei kestä auktoriteetteja — asuu vanhalla kyläkoululla rescue-eläinten kanssa.",
+      "color": "#0284c7"
+    },
+    {
+      "id": "hm_iris",
+      "name": "Iris",
+      "age": "68",
+      "city": "Seinäjoki",
+      "status": "active",
+      "evictedWeek": "",
+      "tags": ["ryhmä 2", "talo", "14. asukas (47%)"],
+      "note": "Katsojaäänestyksen voittaja (47 % äänistä!). Kauneusalan eläkeläinen, innostuva seikkailija ja runotyttö — arvostaa oikeudenmukaisuutta ja siveellistä käytöstä.",
+      "color": "#d97706"
+    }
+  ],
+  "officialEvents": [
+    {
+      "id": "ev_kickoff_split",
+      "day": 1,
+      "time": "21:30",
+      "tag": "draama",
+      "stream": "Suora lähetys",
+      "housemates": ["Iris", "Emma", "Kristofer", "Zinna", "Tuulia", "Luka", "Essi", "Ari-Jussi"],
+      "text": "Kickoff-käänne! BB jakoi 14 asukasta kahteen ryhmään ennen kuin kaikki ehtivät tavata: Emma, Kristofer, Zinna, Tuulia, Luka, Essi ja Ari-Jussi passitettiin sisäpuutarhaan ennen muiden tuloa. Iris voitti katsojaäänestyksen 14. asukkaaksi 47 % ääniosuudella!"
+    }
+  ],
+  "officialBriefs": [
+    {
+      "id": "br_kickoff_result",
+      "title": "Kickoff-katsaus — Kaikki 14 asukasta talossa & jako kahtia!",
+      "slot": "Kickoff 27.12.",
+      "date": "27.12.2026",
+      "body": "• 14. asukas ratkesi: Iris (68, Seinäjoki) äänestettiin taloon 47 % ääniosuudella (Lotta ja Aksu jäivät ulkopuolelle).\n• Avausillan käänne: Big Brother jakoi asukkaat kahteen 7 hengen ryhmään — Ryhmä 1 (Emma, Kristofer, Zinna, Tuulia, Luka, Essi, Ari-Jussi) sisäpuutarhaan, Ryhmä 2 (Nooa, Ville-Markus, Antti, Elsa, Cherno, Heidi, Iris) taloon.\n• Viikko 1 -tehtävä: Asukkaat valmistautuvat torstain uudenvuoden juhlintaan — tai peräti kahteentoista juhlaseremoniaan.\n• Kauden tiedot: 8 viikkoa (57 päivää), finaali 21.2.2027, voittopotti 30 000 €."
+    }
+  ]
+}

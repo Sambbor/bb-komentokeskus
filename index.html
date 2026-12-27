@@ -28,7 +28,7 @@
       <div class="topbar-meta">
         <button type="button" class="season-counter" id="season-counter" title="Muokkaa kauden päivää">
           <span class="counter-label">Kausi</span>
-          <span class="counter-value" id="season-day-display">Startti 27.12.</span>
+          <span class="counter-value" id="season-day-display">Päivä 1</span>
         </button>
         <div class="topbar-actions">
           <a class="btn btn-secondary btn-sm hide-narrow" href="https://www.mtv.fi/ohjelma/big-brother-suomi" target="_blank" rel="noopener">📺 Katsomo ↗</a>
@@ -50,7 +50,7 @@
       <nav class="tabbar" aria-label="Päävalikko">
         <button type="button" class="tab-btn active" data-tab="housemates" id="tab-housemates">
           Asukkaat
-          <span class="tab-count" id="count-housemates">0</span>
+          <span class="tab-count" id="count-housemates">14</span>
         </button>
         <button type="button" class="tab-btn" data-tab="relations" id="tab-relations">
           Suhdekartta
@@ -58,7 +58,7 @@
         </button>
         <button type="button" class="tab-btn" data-tab="events" id="tab-events">
           Loki
-          <span class="tab-count" id="count-events">0</span>
+          <span class="tab-count" id="count-events">1</span>
         </button>
         <button type="button" class="tab-btn" data-tab="weeks" id="tab-weeks">
           Nimeämiset
@@ -66,7 +66,7 @@
         </button>
         <button type="button" class="tab-btn" data-tab="briefs" id="tab-briefs">
           Mitä missasin?
-          <span class="tab-count" id="count-briefs">0</span>
+          <span class="tab-count" id="count-briefs">1</span>
         </button>
       </nav>
     </div>
@@ -78,13 +78,14 @@
         <div class="panel-header">
           <div>
             <h2>Asukkaat &amp; BB-seinä</h2>
-            <p class="muted panel-desc">Raahaa kortteja järjestykseen, vie hiiri kortille ja paina <strong>Ctrl+V</strong> liittääksesi kuvakaappauksen, tai klikkaa profiili auki.</p>
+            <p class="muted panel-desc">Kaikki 14 asukasta talossa! Raahaa kortteja suosikkijärjestykseen, vie hiiri kortille ja paina <strong>Ctrl+V</strong> liittääksesi kuvan, tai klikkaa profiili auki.</p>
           </div>
           <div class="panel-actions">
             <div class="segmented" id="view-mode-toggle" title="Vaihda näkymä">
               <button type="button" class="seg-btn active" data-view="wall">BB-seinä</button>
               <button type="button" class="seg-btn" data-view="list">Lista</button>
             </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-sync-cast" title="Hae uusimmat viralliset asukastiedot ja häädöt pyyhkimättä omia muistiinpanojasi">🔄 Synkronoi</button>
             <button type="button" class="btn btn-secondary btn-sm" id="btn-share-png">🖼 PNG-kortti</button>
             <button type="button" class="btn btn-secondary btn-sm" id="btn-snapshot-ranking">Tallenna vk</button>
             <button type="button" class="btn btn-secondary btn-sm" id="btn-bulk-add">Pikalisäys</button>
@@ -92,10 +93,10 @@
           </div>
         </div>
 
-        <!-- 1-Line Kickoff Turbo Entry Bar -->
+        <!-- 1-Line Quick Entry Bar (handy for mid-season intruders too) -->
         <form id="kickoff-quick-form" class="kickoff-bar surface-box">
-          <span class="kickoff-label">⚡ Pikasyöttö</span>
-          <input id="kq-name" class="input kq-input-name" placeholder="Asukkaan nimi *" required autocomplete="off" />
+          <span class="kickoff-label">⚡ Lisää asukas</span>
+          <input id="kq-name" class="input kq-input-name" placeholder="Kesken kauden saapuva / oma nimi *" required autocomplete="off" />
           <input id="kq-age" class="input kq-input-age" placeholder="Ikä" autocomplete="off" />
           <input id="kq-city" class="input kq-input-city" placeholder="Kaupunki" autocomplete="off" />
           <button type="submit" class="btn btn-primary btn-sm">+ Taloon</button>
@@ -106,7 +107,6 @@
             <button type="button" class="seg-btn active" data-filter="all">Kaikki</button>
             <button type="button" class="seg-btn" data-filter="active">Talossa</button>
             <button type="button" class="seg-btn" data-filter="nominated">Häätö</button>
-            <button type="button" class="seg-btn" data-filter="candidate">Ehdokkaat</button>
             <button type="button" class="seg-btn" data-filter="evicted">Häädetyt</button>
           </div>
           <div class="filter-right">
