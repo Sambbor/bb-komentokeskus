@@ -6,6 +6,7 @@
   const STATE_KEY = 'bb_komentokeskus_web_2026_v1';
   const THEME_KEY = 'bb_komentokeskus_theme';
   const LIVE_FORUMS_URL = './data/live-forums.json';
+  const FORUM_DIGESTS_URL = './data/forum-digests.json';
   const CAST_URL = './data/cast.json';
 
   const AVATAR_PALETTE = [
@@ -120,7 +121,10 @@
             '• Kauden tiedot: 8 viikkoa (57 päivää), finaali 21.2.2027, voittopotti 30 000 €.'
           ].join('\n')
         }
-      ]
+      ],
+      savedForumGems: [],
+      forumClips: [],
+      lastSeenForumIso: ''
     };
   }
 
@@ -132,7 +136,9 @@
       return {
         ...defaultState(),
         ...parsed,
-        appliedCastVersion: parsed.appliedCastVersion || ''
+        appliedCastVersion: parsed.appliedCastVersion || '',
+        savedForumGems: Array.isArray(parsed.savedForumGems) ? parsed.savedForumGems : [],
+        forumClips: Array.isArray(parsed.forumClips) ? parsed.forumClips : []
       };
     } catch {
       return defaultState();
@@ -148,6 +154,18 @@
   let eventTagFilter = 'all';
   let eventQuery = '';
   let selectedWeekNum = state.weeks[0]?.number || 1;
+
+  let forumDigestsData = null;
+  let selectedDigestId = null;
+  let forumKindFilter = 'all';
+  let forumSourceFilter = 'all';
+  let forumSort = 'best';
+  let forumHmFilterId = '';
+  let forumQuery = '';
+  let buzzWindow = '24h';
+  let buzzShowAll = false;
+  const expandedForumIds = new Set();
+  const clipSelectedHmIds = new Set();
 
   let hoveredHmId = null;
   let dragHmId = null;
@@ -205,6 +223,17 @@
 
   function updateCounts() {
     document.getElementById('count-housemates').textContent = state.housemates.length;
+    const fCount = (forumDigestsData?.items?.length || 0) + (state.forumClips?.length || 0);
+    const fCountEl = document.getElementById('count-forums');
+    if (fCountEl) fCountEl.textContent = fCount;
+    const unreadDot = document.getElementById('forums-unread-dot');
+    if (unreadDot) {
+      const hasNew = Boolean(
+        forumDigestsData?.isoTimestamp &&
+        (!state.lastSeenForumIso || forumDigestsData.isoTimestamp > state.lastSeenForumIso)
+      );
+      unreadDot.classList.toggle('hidden', !hasNew);
+    }
     document.getElementById('count-relations').textContent = state.relations.length;
     document.getElementById('count-events').textContent = state.events.length;
     document.getElementById('count-weeks').textContent = state.weeks.length;
@@ -483,6 +512,27 @@
         ${givenNoms.length ? `<div style="display:flex;flex-direction:column;gap:4px">${givenNoms.map(g => `<div class="rel-item"><span><strong>Vk ${g.week}</strong></span><span>2p: <strong>${esc(g.two)}</strong> · 1p: ${esc(g.one)}</span></div>`).join('')}</div>` : `<p class="muted text-xs" style="margin:0">Ei kirjattuja annettuja nimeämisiä.</p>`}
       </div>
 
+      ${(() => {
+        const myForumHits = getAllForumItems().filter(it =>
+          (it.housemates || []).includes(hm.id) ||
+          (it.housemateNames || []).some(n => n.toLowerCase() === hm.name.toLowerCase())
+        );
+        return `
+          <div class="drawer-sec">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:7px">
+              <h4 style="margin:0">Foorumimaininnat (${myForumHits.length})</h4>
+              ${myForumHits.length ? `<button type="button" class="btn btn-ghost btn-xs" id="drawer-jump-forums">Avaa Foorumissa →</button>` : ''}
+            </div>
+            ${myForumHits.length ? `<div style="display:flex;flex-direction:column;gap:6px">${myForumHits.slice(0, 3).map(it => `
+              <div class="drawer-forum-item">
+                <div class="muted text-xs" style="margin-bottom:2px"><strong>${esc(it.sourceName)}</strong> · ${esc(it.author || 'Foorumi')} ${it.displayTime ? `· ${esc(it.displayTime)}` : ''}</div>
+                <div>${esc((it.excerpt || it.title || '').slice(0, 150))}${(it.excerpt || '').length > 150 ? '…' : ''}</div>
+              </div>
+            `).join('')}</div>` : `<p class="muted text-xs" style="margin:0">Ei vielä foorumimainintoja.</p>`}
+          </div>
+        `;
+      })()}
+
       <div class="drawer-sec">
         <h4>Tapahtumaloki (${myEvents.length})</h4>
         <form id="drawer-quick-ev" style="display:flex;gap:6px;margin-bottom:8px">
@@ -537,6 +587,13 @@
       hm.score = Number(slider.value);
       drawerBody.querySelector('#drawer-score-val').textContent = `${hm.score}/10`;
       saveState(); renderHousemates();
+    });
+    drawerBody.querySelector('#drawer-jump-forums')?.addEventListener('click', () => {
+      closeProfileDrawer();
+      forumHmFilterId = hm.id;
+      forumKindFilter = 'all';
+      switchTab('forums');
+      renderForumsTab();
     });
     drawerBody.querySelectorAll('[data-jump-hm]').forEach(el => el.addEventListener('click', () => openProfileDrawer(el.dataset.jumpHm)));
     drawerBody.querySelector('#drawer-quick-ev').addEventListener('submit', (e) => {
@@ -1649,7 +1706,543 @@
     wrap.querySelector('#matrix-week-select').addEventListener('change', (e) => { matrixWeekFilter = e.target.value; renderNominationMatrix(); });
   }
 
-  /* ======================== TAB 5: AUTOMATED LIVE-FORUMS.JSON & BRIEFS ======================== */
+  /* ======================== TAB 2: FOORUMI & MIETTEET (DIGESTS + QUOTES + BUZZ + GEMS) ======================== */
+  const KIND_META = {
+    digest: { label: 'Kooste', cls: 'kind-digest' },
+    thought: { label: 'Miete', cls: 'kind-thought' },
+    live: { label: 'Live-raportti', cls: 'kind-live' }
+  };
+
+  function safeHttpUrl(url) {
+    const s = String(url || '').trim();
+    return /^https?:\/\//i.test(s) ? s : '';
+  }
+
+  function detectHousematesInText(text) {
+    const raw = String(text || '');
+    if (!raw.trim()) return [];
+    const matched = [];
+    for (const hm of state.housemates) {
+      const name = hm.name.trim();
+      if (!name) continue;
+      const lower = name.toLowerCase();
+      const stems = new Set([lower]);
+      // Finnish inflection stem helpers (avoiding false positives like "molemmat"/"enemmän" for Emma)
+      if (lower.endsWith('is')) stems.add(lower.slice(0, -1) + 'ks'); // Iris -> Iriks-
+      if (lower.endsWith('us')) stems.add(lower.slice(0, -1) + 'ks'); // Ville-Markus -> Ville-Markuks-
+      if (lower.endsWith('tti')) stems.add(lower.slice(0, -2) + 'i'); // Antti -> Anti-
+      if (lower.endsWith('ka')) stems.add(lower.slice(0, -2) + 'k');  // Luka -> Luk-
+      const pattern = Array.from(stems)
+        .map(s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+        .join('|');
+      const re = new RegExp(`(?<![a-zäöåA-ZÄÖÅ])(${pattern})[a-zäöå]{0,5}(?![a-zäöåA-ZÄÖÅ])`, 'i');
+      if (re.test(raw)) matched.push(hm);
+    }
+    return matched;
+  }
+
+  function getAllForumItems() {
+    const byId = new Map();
+    for (const clip of state.forumClips || []) {
+      byId.set(clip.id, clip);
+    }
+    for (const it of forumDigestsData?.items || []) {
+      if (!byId.has(it.id)) byId.set(it.id, it);
+    }
+    return Array.from(byId.values());
+  }
+
+  function isGemSaved(id) {
+    return (state.savedForumGems || []).some(g => g.id === id);
+  }
+
+  function toggleSaveGem(item) {
+    const idx = (state.savedForumGems || []).findIndex(g => g.id === item.id);
+    if (idx >= 0) {
+      state.savedForumGems.splice(idx, 1);
+      saveState();
+      renderForumsTab();
+      showToast('Poistettu leikekirjasta.');
+    } else {
+      state.savedForumGems.unshift({ ...item, savedAt: new Date().toISOString() });
+      saveState();
+      renderForumsTab();
+      showToast('★ Tallennettu omaan leikekirjaan!');
+    }
+  }
+
+  function sendForumItemToLog(item) {
+    if (state.events.some(ev => ev.sourceQuoteId && ev.sourceQuoteId === item.id)) {
+      showToast('Tämä nosto on jo Tapahtumalokissa.');
+      return;
+    }
+    const snippet = (item.excerpt || item.summary || item.title || '').trim();
+    const prefix = item.sourceName ? `[${item.sourceName}${item.author ? ` / ${item.author}` : ''}] ` : '';
+    const hmNames = (item.housemateNames && item.housemateNames.length)
+      ? item.housemateNames
+      : (item.housemates || []).map(id => hmByIdOrName(id)?.name).filter(Boolean);
+    state.events.unshift({
+      id: uid('ev'),
+      sourceQuoteId: item.id,
+      day: getCurrentDayNumber(),
+      time: item.displayTime || currentHHMM(),
+      tag: item.suggestedEventTag || 'muu',
+      stream: 'Foorumi',
+      housemates: hmNames,
+      text: `${prefix}${snippet.slice(0, 320)}${snippet.length > 320 ? '…' : ''}`
+    });
+    saveState();
+    renderEvents();
+    showToast('→ Lisätty Tapahtumalokiin!');
+  }
+
+  function renderClipHmChips() {
+    const wrap = document.getElementById('clip-hm-chips');
+    if (!wrap) return;
+    wrap.innerHTML = state.housemates.map(h => {
+      const sel = clipSelectedHmIds.has(h.id);
+      return `<button type="button" class="nominee-chip ${sel ? 'selected' : ''}" data-clip-hm="${esc(h.id)}">${esc(h.name)}</button>`;
+    }).join('');
+    wrap.querySelectorAll('[data-clip-hm]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.clipHm;
+        if (clipSelectedHmIds.has(id)) clipSelectedHmIds.delete(id);
+        else clipSelectedHmIds.add(id);
+        renderClipHmChips();
+      });
+    });
+  }
+
+  function renderDigestHero() {
+    const wrap = document.getElementById('digest-hero-wrap');
+    if (!wrap) return;
+    const digests = forumDigestsData?.digests || [];
+    if (!digests.length) {
+      wrap.innerHTML = `
+        <div class="surface-box digest-lead-card">
+          <h3 class="digest-lead-title">Foorumikoosteet latautuvat…</h3>
+          <p class="muted text-xs" style="margin:0">Automaattinen koostehaku päivittää BB Plazan, Fanisivujen, Tappara.co:n ja Redditin koosteet 4× päivässä (08:00, 14:00, 19:00, 23:30).</p>
+        </div>
+      `;
+      return;
+    }
+
+    if (!selectedDigestId || !digests.some(d => d.id === selectedDigestId)) {
+      selectedDigestId = digests[0].id;
+    }
+    const active = digests.find(d => d.id === selectedDigestId) || digests[0];
+    const hmMap = Object.fromEntries(state.housemates.map(h => [h.id, h]));
+    const saved = isGemSaved(active.id);
+
+    wrap.innerHTML = `
+      ${digests.length > 1 ? `
+        <div class="digest-slot-bar">
+          ${digests.slice(0, 7).map((d, idx) => `
+            <button type="button" class="week-pill ${d.id === active.id ? 'active' : ''}" data-select-digest="${esc(d.id)}">
+              ${idx === 0 ? '⚡ Tuorein · ' : ''}${esc(d.date)} ${esc(d.slotLabel || '')}
+            </button>
+          `).join('')}
+        </div>
+      ` : ''}
+      <article class="surface-box digest-lead-card ${active.isLead ? '' : 'is-gold'}">
+        <div class="digest-lead-top">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <span class="digest-badge">📰 ${esc(active.slotLabel || 'Päivän kooste')}</span>
+            <span class="muted text-xs">${esc(active.date || '')}${active.windowLabel ? ` · ${esc(active.windowLabel)}` : ''}</span>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button type="button" class="btn btn-secondary btn-xs ${saved ? 'btn-gem-saved' : ''}" id="btn-digest-gem">${saved ? '★ Tallennettu' : '★ Tallenna'}</button>
+            <button type="button" class="btn btn-secondary btn-xs" id="btn-digest-to-log">→ Lisää lokiin</button>
+          </div>
+        </div>
+        <h3 class="digest-lead-title">${esc(active.title)}</h3>
+        <p class="digest-lead-summary">${esc(active.summary)}</p>
+        ${(active.highlights || []).length ? `
+          <ul class="digest-highlights">
+            ${active.highlights.map(h => `<li>${esc(h)}</li>`).join('')}
+          </ul>
+        ` : ''}
+        <div class="digest-lead-footer">
+          <div class="fq-tags-row" style="margin:0">
+            ${(active.housemates || []).map(id => {
+              const hm = hmMap[id];
+              if (!hm) return '';
+              return `<button type="button" class="fq-hm-chip ${forumHmFilterId === hm.id ? 'active' : ''}" data-filter-hm="${esc(hm.id)}"><span class="fq-hm-dot" style="background:${esc(hm.color)}"></span>${esc(hm.name)}</button>`;
+            }).join('')}
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            ${(active.sources || []).map(s => safeHttpUrl(s.url) ? `<a class="fq-thread-link" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)} ↗</a>` : '').join('')}
+          </div>
+        </div>
+      </article>
+    `;
+
+    wrap.querySelectorAll('[data-select-digest]').forEach(btn => {
+      btn.addEventListener('click', () => { selectedDigestId = btn.dataset.selectDigest; renderDigestHero(); });
+    });
+    wrap.querySelectorAll('[data-filter-hm]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        forumHmFilterId = forumHmFilterId === btn.dataset.filterHm ? '' : btn.dataset.filterHm;
+        renderForumsTab();
+      });
+    });
+    wrap.querySelector('#btn-digest-gem')?.addEventListener('click', () => {
+      toggleSaveGem({
+        id: active.id,
+        kind: 'digest',
+        sourceId: 'digest',
+        sourceName: active.slotLabel || 'Päivän kooste',
+        threadTitle: active.title,
+        author: 'Foorumikooste',
+        url: active.sources?.[0]?.url || '',
+        displayTime: active.windowLabel || '',
+        displayDate: active.date || '',
+        title: active.title,
+        excerpt: [active.summary, ...(active.highlights || []).map(h => `• ${h}`)].join('\n'),
+        housemates: active.housemates || [],
+        housemateNames: (active.housemates || []).map(id => hmMap[id]?.name).filter(Boolean)
+      });
+    });
+    wrap.querySelector('#btn-digest-to-log')?.addEventListener('click', () => {
+      sendForumItemToLog({
+        id: active.id,
+        sourceName: active.slotLabel || 'Foorumikooste',
+        author: '',
+        displayTime: currentHHMM(),
+        suggestedEventTag: 'muu',
+        housemates: active.housemates || [],
+        housemateNames: (active.housemates || []).map(id => hmMap[id]?.name).filter(Boolean),
+        excerpt: `${active.title} — ${active.summary}`
+      });
+    });
+  }
+
+  function renderForumBuzz() {
+    const listEl = document.getElementById('forum-buzz-list');
+    const showAllBtn = document.getElementById('btn-buzz-show-all');
+    if (!listEl) return;
+
+    const allItems = getAllForumItems();
+    const nowMs = Date.now();
+    const maxAgeMs = buzzWindow === '24h' ? 86400000 : buzzWindow === '7d' ? 7 * 86400000 : Infinity;
+
+    const counts = new Map(state.housemates.map(h => [h.id, 0]));
+    let totalMentions = 0;
+    for (const it of allItems) {
+      if (maxAgeMs < Infinity && it.isoTimestamp) {
+        const ts = Date.parse(it.isoTimestamp);
+        if (!Number.isNaN(ts) && (nowMs - ts) > maxAgeMs) continue;
+      }
+      const ids = new Set(it.housemates || []);
+      for (const n of it.housemateNames || []) {
+        const hm = hmByIdOrName(n);
+        if (hm) ids.add(hm.id);
+      }
+      for (const id of ids) {
+        if (counts.has(id)) {
+          counts.set(id, counts.get(id) + 1);
+          totalMentions++;
+        }
+      }
+    }
+
+    const rows = state.housemates
+      .map((hm, idx) => ({
+        hm,
+        ownRank: idx + 1,
+        mentions: counts.get(hm.id) || 0
+      }))
+      .sort((a, b) => b.mentions - a.mentions || a.ownRank - b.ownRank);
+
+    const maxCount = Math.max(1, rows[0]?.mentions || 1);
+    const visible = buzzShowAll ? rows : rows.slice(0, 8);
+
+    listEl.innerHTML = visible.map(r => {
+      const pct = totalMentions > 0 ? Math.round((r.mentions / totalMentions) * 100) : 0;
+      const barW = r.mentions > 0 ? Math.max(8, Math.round((r.mentions / maxCount) * 100)) : 0;
+      const isAct = forumHmFilterId === r.hm.id;
+      return `
+        <button type="button" class="buzz-row ${isAct ? 'active' : ''}" data-buzz-hm="${esc(r.hm.id)}">
+          <div class="buzz-row-top">
+            <span class="buzz-name">
+              <span class="fq-hm-dot" style="background:${esc(r.hm.color)}"></span>
+              ${esc(r.hm.name)}
+              <span class="buzz-rank-hint">oma #${r.ownRank}</span>
+            </span>
+            <span class="buzz-count">${r.mentions}${pct ? ` (${pct}%)` : ''}</span>
+          </div>
+          <div class="buzz-bar-track">
+            <div class="buzz-bar-fill" style="width:${barW}%;background:${esc(r.hm.color)}"></div>
+          </div>
+        </button>
+      `;
+    }).join('');
+
+    listEl.querySelectorAll('[data-buzz-hm]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        forumHmFilterId = forumHmFilterId === btn.dataset.buzzHm ? '' : btn.dataset.buzzHm;
+        renderForumsTab();
+      });
+    });
+
+    if (showAllBtn) {
+      if (rows.length > 8) {
+        showAllBtn.classList.remove('hidden');
+        showAllBtn.textContent = buzzShowAll ? 'Näytä Top 8' : `Näytä kaikki ${rows.length}`;
+      } else {
+        showAllBtn.classList.add('hidden');
+      }
+    }
+  }
+
+  function renderGemsSidebar() {
+    const gems = state.savedForumGems || [];
+    const tabCount = document.getElementById('gems-tab-count');
+    const sideCount = document.getElementById('gems-side-count');
+    const previewEl = document.getElementById('forum-gems-preview');
+    const viewAllBtn = document.getElementById('btn-view-all-gems');
+    if (tabCount) tabCount.textContent = gems.length;
+    if (sideCount) sideCount.textContent = gems.length;
+    if (!previewEl) return;
+
+    if (!gems.length) {
+      previewEl.innerHTML = `<p class="muted text-xs" style="margin:0">Klikkaa <strong>★ Tallenna helmi</strong> minkä tahansa hyvän foorumikommentin kohdalla — helmet pysyvät tallessa läpi kauden!</p>`;
+      viewAllBtn?.classList.add('hidden');
+      return;
+    }
+
+    previewEl.innerHTML = gems.slice(0, 3).map(g => `
+      <div class="gem-mini-item">
+        <div class="gem-mini-meta"><strong>${esc(g.sourceName)}</strong> · ${esc(g.author || 'Foorumi')} ${g.displayDate ? `· ${esc(g.displayDate)}` : ''}</div>
+        <div>${esc((g.excerpt || g.title || '').slice(0, 120))}${(g.excerpt || '').length > 120 ? '…' : ''}</div>
+      </div>
+    `).join('');
+
+    if (viewAllBtn) viewAllBtn.classList.toggle('hidden', gems.length === 0);
+  }
+
+  function renderSourceStatusSidebar() {
+    const wrap = document.getElementById('forum-source-status');
+    if (!wrap) return;
+    const statuses = forumDigestsData?.sourceStatus || [];
+    if (!statuses.length) {
+      wrap.innerHTML = `<p class="muted text-xs" style="margin:0">Lähteiden tila päivittyy syötteen mukana.</p>`;
+      return;
+    }
+    wrap.innerHTML = statuses.map(s => `
+      <div class="source-status-row" title="${esc(s.note || '')}">
+        <a href="${esc(safeHttpUrl(s.url) || '#')}" target="_blank" rel="noopener">${esc(s.name)} ↗</a>
+        <span class="${s.ok ? 'status-dot-ok' : 'status-dot-warn'}">
+          ${s.ok ? `● ${s.count}` : (s.mode === 'manual' ? '✎ Käsin' : '○ 0')}
+        </span>
+      </div>
+    `).join('');
+  }
+
+  function renderForumFeed() {
+    const feedEl = document.getElementById('forum-feed');
+    const activeHmBar = document.getElementById('forum-active-hm-bar');
+    if (!feedEl) return;
+
+    const hmMap = Object.fromEntries(state.housemates.map(h => [h.id, h]));
+    if (activeHmBar) {
+      const fHm = forumHmFilterId ? hmMap[forumHmFilterId] : null;
+      if (fHm) {
+        activeHmBar.classList.remove('hidden');
+        activeHmBar.innerHTML = `
+          <span>Suodatin: <strong>${esc(fHm.name)}</strong></span>
+          <button type="button" class="btn btn-ghost btn-xs" id="btn-clear-hm-filter" style="margin-left:auto">Tyhjennä ✕</button>
+        `;
+        activeHmBar.querySelector('#btn-clear-hm-filter').addEventListener('click', () => {
+          forumHmFilterId = '';
+          renderForumsTab();
+        });
+      } else {
+        activeHmBar.classList.add('hidden');
+      }
+    }
+
+    let pool = forumKindFilter === 'gems' ? [...(state.savedForumGems || [])] : getAllForumItems();
+
+    if (forumKindFilter !== 'all' && forumKindFilter !== 'gems') {
+      pool = pool.filter(it => (it.kind || 'thought') === forumKindFilter);
+    }
+    if (forumSourceFilter !== 'all') {
+      pool = pool.filter(it => (it.sourceId || '') === forumSourceFilter);
+    }
+    if (forumHmFilterId) {
+      const targetName = hmMap[forumHmFilterId]?.name?.toLowerCase() || '';
+      pool = pool.filter(it =>
+        (it.housemates || []).includes(forumHmFilterId) ||
+        (it.housemateNames || []).some(n => n.toLowerCase() === targetName)
+      );
+    }
+    if (forumQuery.trim()) {
+      const q = forumQuery.trim().toLowerCase();
+      pool = pool.filter(it =>
+        `${it.title || ''} ${it.excerpt || ''} ${it.author || ''} ${it.threadTitle || ''} ${it.sourceName || ''} ${(it.housemateNames || []).join(' ')}`
+          .toLowerCase()
+          .includes(q)
+      );
+    }
+
+    pool.sort((a, b) => {
+      if (forumSort === 'newest') {
+        return String(b.isoTimestamp || '').localeCompare(String(a.isoTimestamp || ''));
+      }
+      return (Number(b.rankScore) || 50) - (Number(a.rankScore) || 50) ||
+        String(b.isoTimestamp || '').localeCompare(String(a.isoTimestamp || ''));
+    });
+
+    if (!pool.length) {
+      feedEl.innerHTML = `<div class="empty-box">${forumKindFilter === 'gems' ? 'Et ole vielä tallentanut helmiä leikekirjaan. Klikkaa ★ Tallenna helmi hyvän kommentin kohdalla!' : 'Ei osumia valituilla suodattimilla. Kokeile tyhjentää haku tai vaihda lähdettä.'}</div>`;
+      return;
+    }
+
+    feedEl.innerHTML = pool.map(it => {
+      const kmeta = KIND_META[it.kind] || KIND_META.thought;
+      const isClip = it.sourceId === 'clip';
+      const srcCls = isClip ? 'src-clip' : `src-${esc(it.sourceId || 'other')}`;
+      const saved = isGemSaved(it.id);
+      const url = safeHttpUrl(it.url);
+      const bodyText = it.excerpt || '';
+      const isLong = bodyText.length > 380;
+      const expanded = expandedForumIds.has(it.id);
+      const shownText = isLong && !expanded ? `${bodyText.slice(0, 380).trim()}…` : bodyText;
+      const likes = it.metrics?.likes || 0;
+      const replies = it.metrics?.replies || 0;
+      const metricBits = [
+        likes ? `♥ ${likes}` : '',
+        replies ? `↩ ${replies}` : '',
+        it.charCount ? `${it.charCount} mrk` : ''
+      ].filter(Boolean).join(' · ');
+      const hmIds = (it.housemates || []).filter(id => hmMap[id]);
+
+      return `
+        <article class="forum-quote-card ${kmeta.cls} ${isClip ? 'is-clip' : ''}">
+          <div class="fq-meta">
+            <div class="fq-meta-left">
+              <span class="fq-source-badge ${srcCls}">${esc(it.sourceName || 'Foorumi')}</span>
+              <span class="fq-author">${esc(it.author || 'Anonyymi')}</span>
+              ${it.threadTitle ? (url
+                ? `<a class="fq-thread-link" href="${esc(url)}" target="_blank" rel="noopener" title="${esc(it.threadTitle)}">${esc(it.threadTitle)} ↗</a>`
+                : `<span class="fq-thread-link">${esc(it.threadTitle)}</span>`) : ''}
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              ${metricBits ? `<span class="muted text-xs">${esc(metricBits)}</span>` : ''}
+              <span>${esc(it.displayDate || '')}${it.displayTime ? ` ${esc(it.displayTime)}` : ''}</span>
+            </div>
+          </div>
+
+          ${it.title ? `<h4 class="fq-title">${esc(it.title)}</h4>` : ''}
+          <p class="fq-body">${esc(shownText)}</p>
+          ${isLong ? `<button type="button" class="fq-expand-btn" data-expand-fi="${esc(it.id)}">${expanded ? 'Näytä vähemmän' : 'Näytä koko teksti'}</button>` : ''}
+
+          ${hmIds.length ? `
+            <div class="fq-tags-row">
+              ${hmIds.map(id => {
+                const hm = hmMap[id];
+                return `<button type="button" class="fq-hm-chip ${forumHmFilterId === id ? 'active' : ''}" data-filter-hm="${esc(id)}"><span class="fq-hm-dot" style="background:${esc(hm.color)}"></span>${esc(hm.name)}</button>`;
+              }).join('')}
+            </div>
+          ` : ''}
+
+          <div class="fq-actions">
+            <div class="fq-actions-left">
+              <button type="button" class="btn btn-secondary btn-xs ${saved ? 'btn-gem-saved' : ''}" data-gem-id="${esc(it.id)}">${saved ? '★ Tallennettu' : '★ Tallenna helmi'}</button>
+              <button type="button" class="btn btn-secondary btn-xs" data-log-id="${esc(it.id)}">→ Lisää lokiin</button>
+              <button type="button" class="btn btn-ghost btn-xs" data-copy-id="${esc(it.id)}">📋 Kopioi</button>
+            </div>
+            <div class="fq-actions-right">
+              <span class="muted text-xs">${esc(kmeta.label)}</span>
+              ${isClip ? `<button type="button" class="btn btn-ghost btn-xs" data-del-clip="${esc(it.id)}">Poista</button>` : ''}
+            </div>
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    const itemById = new Map(pool.map(it => [it.id, it]));
+    feedEl.querySelectorAll('[data-expand-fi]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.expandFi;
+        if (expandedForumIds.has(id)) expandedForumIds.delete(id);
+        else expandedForumIds.add(id);
+        renderForumFeed();
+      });
+    });
+    feedEl.querySelectorAll('[data-filter-hm]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        forumHmFilterId = forumHmFilterId === btn.dataset.filterHm ? '' : btn.dataset.filterHm;
+        renderForumsTab();
+      });
+    });
+    feedEl.querySelectorAll('[data-gem-id]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const it = itemById.get(btn.dataset.gemId);
+        if (it) toggleSaveGem(it);
+      });
+    });
+    feedEl.querySelectorAll('[data-log-id]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const it = itemById.get(btn.dataset.logId);
+        if (it) sendForumItemToLog(it);
+      });
+    });
+    feedEl.querySelectorAll('[data-copy-id]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const it = itemById.get(btn.dataset.copyId);
+        if (!it) return;
+        const quote = `> ${it.excerpt || it.title}\n— ${it.author || 'Anonyymi'} (${it.sourceName}${it.threadTitle ? ` / ${it.threadTitle}` : ''})${it.url ? ` ${it.url}` : ''}`;
+        await navigator.clipboard.writeText(quote);
+        showToast('Lainaus kopioitu leikepöydälle!');
+      });
+    });
+    feedEl.querySelectorAll('[data-del-clip]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.delClip;
+        state.forumClips = (state.forumClips || []).filter(c => c.id !== id);
+        state.savedForumGems = (state.savedForumGems || []).filter(g => g.id !== id);
+        saveState();
+        renderForumsTab();
+        showToast('Oma poiminta poistettu.');
+      });
+    });
+  }
+
+  function renderForumsTab() {
+    renderDigestHero();
+    renderForumFeed();
+    renderForumBuzz();
+    renderGemsSidebar();
+    renderSourceStatusSidebar();
+    renderClipHmChips();
+    updateCounts();
+  }
+
+  async function loadForumDigests(manualClick = false) {
+    const btn = document.getElementById('btn-refresh-digests');
+    const stamp = document.getElementById('digest-fetch-stamp');
+    if (manualClick && btn) { btn.disabled = true; btn.textContent = '⏳ Haetaan...'; }
+    try {
+      const resp = await fetch(`${FORUM_DIGESTS_URL}?t=${Date.now()}`, { cache: 'no-store' });
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      forumDigestsData = await resp.json();
+      if (stamp) {
+        stamp.textContent = `Päivitetty ${forumDigestsData.generatedAt || ''}${forumDigestsData.slot?.label ? ` · ${forumDigestsData.slot.label}` : ''}`;
+      }
+      renderForumsTab();
+      if (manualClick) showToast('Foorumikoosteet ja mietteet päivitetty!');
+    } catch {
+      if (stamp) stamp.textContent = 'Päivittyy automaattisesti 4×/pv';
+      renderForumsTab();
+      if (manualClick) showToast('Koostetiedostoa ei saatu ladattua nyt.');
+    } finally {
+      if (manualClick && btn) { btn.disabled = false; btn.textContent = '🔄 Päivitä'; }
+    }
+  }
+
+  /* ======================== TAB 6: AUTOMATED LIVE-FORUMS.JSON & BRIEFS ======================== */
   function renderLiveForums() {
     const wrap = document.getElementById('live-forums-container');
     if (!lastLiveForums) { wrap.classList.add('hidden'); return; }
@@ -1681,8 +2274,7 @@
     `;
 
     wrap.querySelector('#btn-save-live-brief').addEventListener('click', () => {
-      const hour = new Date().getHours();
-      const slot = hour < 14 ? 'Aamubrief 08:00' : 'Iltabrief 19:00';
+      const slot = lastLiveForums.slot || (new Date().getHours() < 14 ? 'Aamubrief 08:00' : 'Iltabrief 19:00');
       const body = (lastLiveForums.sources || []).map(src => {
         const lines = (src.items || []).map(it => `  • ${it.title}`).join('\n');
         return `${src.name}:\n${lines || `  (${src.note || 'Ei nostoja'})`}`;
@@ -1811,12 +2403,19 @@
   }
 
   /* ======================== WEB KEYBOARD SHORTCUTS & WIRE-UP ======================== */
-  const TAB_ORDER = ['housemates', 'relations', 'events', 'weeks', 'briefs'];
+  const TAB_ORDER = ['housemates', 'forums', 'relations', 'events', 'weeks', 'briefs'];
 
   function switchTab(tabName) {
     document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tabName));
     document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.toggle('active', panel.id === `panel-${tabName}`));
     if (tabName === 'housemates') renderRankingChart();
+    if (tabName === 'forums') {
+      if (forumDigestsData?.isoTimestamp && state.lastSeenForumIso !== forumDigestsData.isoTimestamp) {
+        state.lastSeenForumIso = forumDigestsData.isoTimestamp;
+        saveState();
+      }
+      renderForumsTab();
+    }
     if (tabName === 'relations') renderRelations();
     if (tabName === 'weeks') renderWeeks();
   }
@@ -1832,8 +2431,17 @@
     if (!modalBackdrop.classList.contains('hidden')) return;
 
     if (e.key === 'n' || e.key === 'N') { e.preventDefault(); openEventModal(); }
-    else if (e.key === '/') { e.preventDefault(); switchTab('housemates'); document.getElementById('housemate-search')?.focus(); }
-    else if (['1', '2', '3', '4', '5'].includes(e.key)) { switchTab(TAB_ORDER[Number(e.key) - 1]); }
+    else if (e.key === '/') {
+      e.preventDefault();
+      const onForums = document.getElementById('panel-forums')?.classList.contains('active');
+      if (onForums) {
+        document.getElementById('forum-search')?.focus();
+      } else {
+        switchTab('housemates');
+        document.getElementById('housemate-search')?.focus();
+      }
+    }
+    else if (['1', '2', '3', '4', '5', '6'].includes(e.key)) { switchTab(TAB_ORDER[Number(e.key) - 1]); }
   });
 
   // Kickoff 1-line quick entry bar
@@ -2096,6 +2704,104 @@
     }
   }
 
+  // Tab 2: Foorumi & Mietteet UI listeners
+  document.getElementById('btn-refresh-digests')?.addEventListener('click', () => loadForumDigests(true));
+  document.getElementById('btn-jump-forums-tab')?.addEventListener('click', () => switchTab('forums'));
+
+  const clipFormEl = document.getElementById('forum-clip-form');
+  document.getElementById('btn-toggle-clip-form')?.addEventListener('click', () => {
+    clipFormEl?.classList.toggle('hidden');
+    if (clipFormEl && !clipFormEl.classList.contains('hidden')) {
+      renderClipHmChips();
+      document.getElementById('clip-text')?.focus();
+    }
+  });
+  document.getElementById('btn-close-clip-form')?.addEventListener('click', () => clipFormEl?.classList.add('hidden'));
+
+  document.getElementById('clip-text')?.addEventListener('input', (e) => {
+    const detected = detectHousematesInText(e.target.value);
+    let changed = false;
+    for (const hm of detected) {
+      if (!clipSelectedHmIds.has(hm.id)) { clipSelectedHmIds.add(hm.id); changed = true; }
+    }
+    if (changed) renderClipHmChips();
+  });
+
+  clipFormEl?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const textEl = document.getElementById('clip-text');
+    const excerpt = textEl.value.trim();
+    if (!excerpt) return;
+    const sourceLabel = document.getElementById('clip-source').value;
+    const kind = document.getElementById('clip-kind').value;
+    const author = document.getElementById('clip-author').value.trim() || 'Anonyymi';
+    const threadTitle = document.getElementById('clip-thread').value.trim();
+    const url = safeHttpUrl(document.getElementById('clip-url').value);
+    const saveAsGem = document.getElementById('clip-as-gem').checked;
+    const now = new Date();
+    const detected = detectHousematesInText(excerpt);
+    const hmIds = Array.from(new Set([...clipSelectedHmIds, ...detected.map(h => h.id)]));
+    const hmMap = Object.fromEntries(state.housemates.map(h => [h.id, h]));
+    const hmNames = hmIds.map(id => hmMap[id]?.name).filter(Boolean);
+
+    const clipObj = {
+      id: uid('clip'),
+      kind,
+      sourceId: 'clip',
+      sourceName: sourceLabel,
+      threadTitle: threadTitle || 'Oma poiminta',
+      author,
+      url,
+      isoTimestamp: now.toISOString(),
+      displayTime: currentHHMM(),
+      displayDate: `${now.getDate()}.${now.getMonth() + 1}.`,
+      title: '',
+      excerpt,
+      charCount: excerpt.length,
+      metrics: { likes: 0, replies: 0 },
+      rankScore: 92,
+      housemates: hmIds,
+      housemateNames: hmNames,
+      suggestedEventTag: 'muu'
+    };
+
+    state.forumClips.unshift(clipObj);
+    if (saveAsGem) state.savedForumGems.unshift({ ...clipObj, savedAt: now.toISOString() });
+    textEl.value = '';
+    document.getElementById('clip-author').value = '';
+    document.getElementById('clip-thread').value = '';
+    document.getElementById('clip-url').value = '';
+    clipSelectedHmIds.clear();
+    clipFormEl.classList.add('hidden');
+    saveState();
+    renderForumsTab();
+    showToast(saveAsGem ? 'Oma poiminta tallennettu & lisätty helmiin!' : 'Oma poiminta tallennettu!');
+  });
+
+  document.querySelectorAll('#forum-kind-filter .seg-btn').forEach(btn => btn.addEventListener('click', () => {
+    forumKindFilter = btn.dataset.fkind;
+    document.querySelectorAll('#forum-kind-filter .seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+    renderForumFeed();
+  }));
+  document.getElementById('forum-source-filter')?.addEventListener('change', (e) => { forumSourceFilter = e.target.value; renderForumFeed(); });
+  document.getElementById('forum-sort-select')?.addEventListener('change', (e) => { forumSort = e.target.value; renderForumFeed(); });
+  document.getElementById('forum-search')?.addEventListener('input', (e) => { forumQuery = e.target.value; renderForumFeed(); });
+  document.getElementById('buzz-window-select')?.addEventListener('change', (e) => { buzzWindow = e.target.value; renderForumBuzz(); });
+  document.getElementById('btn-buzz-show-all')?.addEventListener('click', () => { buzzShowAll = !buzzShowAll; renderForumBuzz(); });
+  document.getElementById('btn-view-all-gems')?.addEventListener('click', () => {
+    forumKindFilter = 'gems';
+    document.querySelectorAll('#forum-kind-filter .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.fkind === 'gems'));
+    renderForumFeed();
+  });
+  document.getElementById('btn-copy-gems-md')?.addEventListener('click', async () => {
+    const gems = state.savedForumGems || [];
+    if (!gems.length) { showToast('Leikekirja on vielä tyhjä.'); return; }
+    const md = `## BB Suomi 2026–2027 — Foorumihelmet (${gems.length})\n\n` +
+      gems.map(g => `> ${g.excerpt || g.title}\n— **${g.author || 'Anonyymi'}** (${g.sourceName}${g.threadTitle ? ` / ${g.threadTitle}` : ''})${g.url ? ` — ${g.url}` : ''}`).join('\n\n');
+    await navigator.clipboard.writeText(md);
+    showToast('Leikekirja kopioitu Markdownina!');
+  });
+
   document.getElementById('btn-sync-cast')?.addEventListener('click', () => syncOfficialCast(true));
   document.getElementById('btn-fetch-forums').addEventListener('click', () => loadLiveForums(true));
   document.getElementById('btn-add-brief').addEventListener('click', openBriefModal);
@@ -2117,6 +2823,7 @@
   function renderAll() {
     updateCounts();
     renderHousemates();
+    renderForumsTab();
     renderRelations();
     renderEvents();
     renderWeeks();
@@ -2125,5 +2832,6 @@
 
   renderAll();
   syncOfficialCast(false);
+  loadForumDigests(false);
   loadLiveForums(false);
 })();

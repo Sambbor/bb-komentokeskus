@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BB-komentokeskus — Big Brother Suomi 2026–2027</title>
   <meta name="description" content="Big Brother Suomi 2026–2027 -komentokeskus: BB-asukasseinä valokuvilla, suhdekartta Selkäänpuukotus-tutkalla, nimeämismatriisi, tapahtumaloki ja automaattisesti päivittyvä Mitä missasin -foorumisyöte." />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20261227c" />
 </head>
 <body>
   <div class="app-shell">
@@ -51,6 +51,11 @@
         <button type="button" class="tab-btn active" data-tab="housemates" id="tab-housemates">
           Asukkaat
           <span class="tab-count" id="count-housemates">14</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="forums" id="tab-forums">
+          <span class="hide-narrow">Foorumi &amp; Mietteet</span><span class="show-narrow">Foorumi</span>
+          <span class="tab-count" id="count-forums">0</span>
+          <span class="tab-unread-dot hidden" id="forums-unread-dot" aria-hidden="true"></span>
         </button>
         <button type="button" class="tab-btn" data-tab="relations" id="tab-relations">
           Suhdekartta
@@ -164,7 +169,131 @@
         </div>
       </section>
 
-      <!-- TAB 2: SUHDEKARTTA 2.0 + SELKÄÄNPUUKOTUS-OVERLAY -->
+      <!-- TAB 2: FOORUMI & MIETTEET -->
+      <section class="tab-panel" id="panel-forums">
+        <div class="panel-header">
+          <div>
+            <h2>Foorumi &amp; Mietteet</h2>
+            <p class="muted panel-desc">Luettavat koosteet, live-raportit ja parhaat mietteet suomalaisilta BB-foorumeilta (BB Plaza, Fanisivut, Tappara.co, Reddit &amp; omat Ylilauta-poiminnat). Automaattipäivitys 4×/pv.</p>
+          </div>
+          <div class="panel-actions">
+            <span class="digest-stamp-pill" id="digest-fetch-stamp">Ladataan koosteita...</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-toggle-clip-form">+ Oma poiminta</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-refresh-digests" title="Lataa uusin GitHub Pages -koostetiedosto">🔄 Päivitä</button>
+          </div>
+        </div>
+
+        <!-- Päivän pääkoosteet (Editorial Digests) -->
+        <div id="digest-hero-wrap" class="digest-hero-wrap"></div>
+
+        <!-- 2-palstainen studioasetelma: vasemmalla mietteet, oikealla asukaspulssi & leikekirja -->
+        <div class="forums-layout">
+          <div class="forums-main-col">
+            <!-- Käsin lisättävä pikapoiminta (esim. Ylilauta /tv tai BB Plaza) -->
+            <form id="forum-clip-form" class="surface-box clip-composer hidden">
+              <div class="surface-header" style="margin-bottom:8px">
+                <h3>+ Lisää oma foorumipoiminta (esim. Ylilauta /tv tai BB Plaza)</h3>
+                <button type="button" class="btn btn-ghost btn-xs" id="btn-close-clip-form">Sulje ✕</button>
+              </div>
+              <div class="clip-composer-row">
+                <select id="clip-source" class="select select-xs">
+                  <option value="Ylilauta /tv">Ylilauta /tv</option>
+                  <option value="BB Plaza">BB Plaza</option>
+                  <option value="Tappara.co">Tappara.co</option>
+                  <option value="Reddit r/Suomi">Reddit r/Suomi</option>
+                  <option value="Muu foorumi">Muu foorumi</option>
+                </select>
+                <select id="clip-kind" class="select select-xs">
+                  <option value="thought">Miete</option>
+                  <option value="live">Live-raportti</option>
+                  <option value="digest">Kooste</option>
+                </select>
+                <input id="clip-author" class="input input-xs-flex" placeholder="Nimimerkki (oletus: Anonyymi)" />
+                <input id="clip-thread" class="input input-xs-flex" placeholder="Ketju (valinnainen)" />
+              </div>
+              <div class="field" style="margin-bottom:8px">
+                <textarea id="clip-text" class="textarea" style="min-height:76px" placeholder="Liitä hyvä kommentti, analyysi tai live-tiivistelmä tähän — asukkaiden nimet tunnistetaan automaattisesti..." required></textarea>
+              </div>
+              <div id="clip-hm-chips" class="nominee-chips" style="margin-bottom:8px"></div>
+              <div class="clip-composer-row" style="align-items:center;justify-content:space-between;margin-bottom:0">
+                <input id="clip-url" class="input input-xs-flex" placeholder="Linkki ketjuun (https://..., valinnainen)" />
+                <label class="checkbox-inline" style="font-size:12px">
+                  <input type="checkbox" id="clip-as-gem" checked />
+                  ★ Tallenna helmeksi
+                </label>
+                <button type="submit" class="btn btn-primary btn-sm">Tallenna poiminta</button>
+              </div>
+            </form>
+
+            <!-- Suodattimet & järjestys -->
+            <div class="forum-controls-bar">
+              <div class="segmented" id="forum-kind-filter">
+                <button type="button" class="seg-btn active" data-fkind="all">Kaikki</button>
+                <button type="button" class="seg-btn" data-fkind="digest">Koosteet</button>
+                <button type="button" class="seg-btn" data-fkind="thought">Mietteet</button>
+                <button type="button" class="seg-btn" data-fkind="live">Live-raportit</button>
+                <button type="button" class="seg-btn" data-fkind="gems">★ Helmet (<span id="gems-tab-count">0</span>)</button>
+              </div>
+              <div class="forum-controls-right">
+                <select id="forum-source-filter" class="select select-xs" title="Suodata lähteen mukaan">
+                  <option value="all">Kaikki lähteet</option>
+                  <option value="bbplaza">BB Plaza</option>
+                  <option value="fanisivut">Fanisivut</option>
+                  <option value="tappara">Tappara.co</option>
+                  <option value="reddit">Reddit</option>
+                  <option value="clip">Omat poiminnat</option>
+                </select>
+                <select id="forum-sort-select" class="select select-xs" title="Järjestys">
+                  <option value="best">Parhaat ensin</option>
+                  <option value="newest">Uusimmat ensin</option>
+                </select>
+                <input type="search" id="forum-search" class="input input-sm" placeholder="Hae mietteistä (/)" />
+              </div>
+            </div>
+
+            <div id="forum-active-hm-bar" class="active-hm-filter-bar hidden"></div>
+            <div id="forum-feed" class="forum-feed"></div>
+          </div>
+
+          <aside class="side-column">
+            <!-- Asukaspulssi (Forum Buzz Heatmap) -->
+            <div class="surface-box">
+              <div class="surface-header">
+                <h3>🔥 Asukaspulssi</h3>
+                <select id="buzz-window-select" class="select select-xs" title="Aikaväli">
+                  <option value="24h">24 h</option>
+                  <option value="7d">7 pv</option>
+                  <option value="all">Kaikki</option>
+                </select>
+              </div>
+              <p class="muted text-xs" style="margin:0 0 8px">Klikkaa asukasta nähdäksesi häntä koskevat foorumimietteet.</p>
+              <div id="forum-buzz-list" class="buzz-list"></div>
+              <button type="button" class="btn btn-ghost btn-xs hidden" id="btn-buzz-show-all" style="width:100%;margin-top:7px">Näytä kaikki 14</button>
+            </div>
+
+            <!-- Oma leikekirja (Tallennetut helmet) -->
+            <div class="surface-box">
+              <div class="surface-header">
+                <h3>★ Leikekirja (<span id="gems-side-count">0</span>)</h3>
+                <button type="button" class="btn btn-ghost btn-xs" id="btn-copy-gems-md" title="Kopioi tallennetut helmet Markdownina">Kopioi MD</button>
+              </div>
+              <div id="forum-gems-preview" class="gem-mini-list"></div>
+              <button type="button" class="btn btn-secondary btn-xs hidden" id="btn-view-all-gems" style="width:100%;margin-top:8px">Näytä kaikki helmet →</button>
+            </div>
+
+            <!-- Lähteiden tila -->
+            <div class="surface-box">
+              <div class="surface-header">
+                <h3>Lähteet &amp; tila</h3>
+                <span class="muted text-xs">4×/pv</span>
+              </div>
+              <div id="forum-source-status" class="source-status-pills"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- TAB 3: SUHDEKARTTA 2.0 + SELKÄÄNPUUKOTUS-OVERLAY -->
       <section class="tab-panel" id="panel-relations">
         <div class="panel-header">
           <div>
@@ -288,14 +417,15 @@
         <div id="weeks-matrix-view" class="hidden"></div>
       </section>
 
-      <!-- TAB 5: MITÄ MISSASIN? -->
+      <!-- TAB 6: MITÄ MISSASIN? -->
       <section class="tab-panel" id="panel-briefs">
         <div class="panel-header">
           <div>
-            <h2>Mitä missasin? — Foorumitutka &amp; arkisto</h2>
-            <p class="muted panel-desc">Automaattinen foorumihaku päivittyy päivittäin klo 08:00 &amp; 19:00 (BB Plaza, BB Fanisivut, Reddit r/Suomi, uutiset &amp; Ylilauta-nostot).</p>
+            <h2>Mitä missasin? — Linkkisyöte &amp; brief-arkisto</h2>
+            <p class="muted panel-desc">Suorat foorumilinkit, raakasyöte (päivittyy 4×/pv) ja tallennettu brief-arkisto. Luettavat koosteet ja mietteet löydät <strong>Foorumi &amp; Mietteet</strong> -välilehdeltä.</p>
           </div>
           <div class="panel-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-jump-forums-tab">Foorumi &amp; Mietteet →</button>
             <button type="button" class="btn btn-primary btn-sm" id="btn-fetch-forums">🔄 Päivitä syöte</button>
             <button type="button" class="btn btn-secondary btn-sm" id="btn-add-brief">+ Liitä oma brief</button>
           </div>
@@ -327,7 +457,7 @@
     </main>
 
     <footer class="app-footer">
-      <span>Pikanäppäimet: <code>N</code> muistiinpano · <code>/</code> haku · <code>1–5</code> välilehdet · <code>Ctrl+V</code> kuva seinäkortille</span>
+      <span>Pikanäppäimet: <code>N</code> muistiinpano · <code>/</code> haku · <code>1–6</code> välilehdet · <code>Ctrl+V</code> kuva seinäkortille</span>
       <span>Data tallentuu yksityisesti omaan selaimeesi</span>
     </footer>
   </div>
@@ -360,6 +490,6 @@
   <!-- TOAST -->
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=20261227c"></script>
 </body>
 </html>

@@ -1,87 +1,87 @@
 {
-  "fetchedAt": "27.12.2026 klo 23:13",
-  "slot": "Iltabrief 19:00",
+  "fetchedAt": "27.12.2026 klo 23:25",
+  "slot": "Yökatsaus 23:30",
   "timezone": "Europe/Helsinki",
-  "isoTimestamp": "2026-12-27T23:13:42+02:00",
+  "isoTimestamp": "2026-12-27T23:25:11+02:00",
   "sources": [
     {
       "id": "bbplaza",
-      "name": "BB Plaza — BB Suomi 2026",
+      "name": "BB Plaza — Live 24/7 & Asukkaat",
       "url": "https://bbplaza.org/forum/viewforum.php?f=217",
       "ok": true,
       "items": [
         {
-          "title": "Emma",
-          "link": "https://bbplaza.org/forum/viewtopic.php?t=8825"
+          "title": "BB Plazalle tulossa uusia hienoja ominaisuuksia",
+          "link": "https://bbplaza.org/forum/viewtopic.php?t=8781"
         },
         {
-          "title": "Luka",
-          "link": "https://bbplaza.org/forum/viewtopic.php?t=8829"
+          "title": "BB Plazan foorumiohjelmisto on päivitetty",
+          "link": "https://bbplaza.org/forum/viewtopic.php?t=8748"
         },
         {
-          "title": "Ville-Markus",
-          "link": "https://bbplaza.org/forum/viewtopic.php?t=8833"
+          "title": "BBPlazan 24/7-liveraportointi: ohjeet ja vinkit",
+          "link": "https://bbplaza.org/forum/viewtopic.php?t=7960"
         },
         {
-          "title": "Zinna",
-          "link": "https://bbplaza.org/forum/viewtopic.php?t=8827"
+          "title": "BBPlazan tulevaisuus - 2022 jne.",
+          "link": "https://bbplaza.org/forum/viewtopic.php?t=7077"
         },
         {
-          "title": "Suosikkilistat 2026-2027",
-          "link": "https://bbplaza.org/forum/viewtopic.php?t=8820"
+          "title": "Foorumin säännöt. Lue ja tajuntasi laajenee. Saat myös karkin.",
+          "link": "https://bbplaza.org/forum/viewtopic.php?t=4263"
         },
         {
-          "title": "Elsa",
-          "link": "https://bbplaza.org/forum/viewtopic.php?t=8835"
+          "title": "Asukas: BB Plazalle tulossa uusia hienoja ominaisuuksia (8 vast.)",
+          "link": "https://bbplaza.org/forum/viewtopic.php?t=8781"
         },
         {
-          "title": "Päivä 1",
-          "link": "https://bbplaza.org/forum/viewtopic.php?t=8738"
+          "title": "Asukas: BB Plazan foorumiohjelmisto on päivitetty (6 vast.)",
+          "link": "https://bbplaza.org/forum/viewtopic.php?t=8748"
         },
         {
-          "title": "Talo 2026-2027",
-          "link": "https://bbplaza.org/forum/viewtopic.php?t=8717"
+          "title": "Asukas: BBPlazan 24/7-liveraportointi: ohjeet ja vinkit (1 vast.)",
+          "link": "https://bbplaza.org/forum/viewtopic.php?t=7960"
         }
       ],
       "note": ""
     },
     {
       "id": "gnews",
-      "name": "Suomen uutiset (MTV, IS, IL, HS)",
+      "name": "Suomen uutiset (IS, IL, MTV)",
       "url": "https://news.google.com/search?q=%22Big+Brother+Suomi%22&hl=fi&gl=FI&ceid=FI:fi",
       "ok": true,
       "items": [
         {
-          "title": "Big Brother Suomi 24/7 - Jakso 2, Kausi 11 - MTV Katsomo",
-          "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxORTVTQWJZOWVzeDNxRlJNLWRKV3NMel9fM0xCN1FjVHVBcWVnQ19vSWtuUGUwSkJ5T09maklkVTYxeGwzYWpQTXNqUXpTSlFuTkVtSFl6OVpnLUVGVllBejNDRWdDUXJFeDlQX0R6QTFEVVBVVnJJbFpnbTlfV0Zld2doVDYzWGhNS1puVDRB?oc=5"
+          "title": "Yksi asukas jakaa mielipiteitä jo nyt – Yleltä tuttu Nooa, 22, asteli energisesti taloon (IS)",
+          "link": "https://www.is.fi/tv-ja-elokuvat/art-2000012504631.html"
         },
         {
-          "title": "Big Brother Suomi valtaa Forumin – Isoveli kutsuu vieraita BB-kuplaan läpi viikon | MTV Oy - STT Info",
-          "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPZUYtNlhkTHVZTjRwMmgzYVdDVzY3T1A1bkI1MENhUkZzMG0wOWl1cGxZZzVmUWNzOEJjRkUwZnB2dDNYTklqX0hsSS1XRU9RUGFBeGpDWjdvVUxIbE9TYW9vVGNUZV8wNlBaYkw5NGRCU0ZJSXNRaTR1NmJKOXhCbWlMM3dTcHFYbTgwNFcxR090ODgxblJNV3ZULXg4LXprZ0plT0RGZV9PTVQ5UmVWSnZqZUZHcjV4Qkg3UnpjbmFCSkNJclltS2pkQ3lpNThmU0l0REZjQVBDVzdFVlVnUndR?oc=5"
+          "title": "Tässä ovat Big Brother -talon uudet asukkaat (IS)",
+          "link": "https://www.is.fi/viihde/art-2000012504261.html"
         },
         {
-          "title": "Tässä ovat Big Brother Suomi -talon asukkaat - mtvuutiset.fi",
-          "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOZE4tanFrbUJlQVAzblFUTGFEYTJ6N3phcGpCLWpaNjBKOUllN2lXVGhYVFdlSkRQenFoRG4xamNJXzM5QVd3bU1vVENiRkgySjFXU1pwOHBOOVk2TDd3aFVaT0Vldm9yd2hXNlgzVlJONjdFSUpLbkFhanJqc0d2ZFI3Ulp5UTV4M3l6b29leTM?oc=5"
+          "title": "Aviomies haki eroa kesken kuvausten – muistatko nämä Big Brother -kohut? (IS)",
+          "link": "https://www.is.fi/tv-ja-elokuvat/art-2000012498250.html"
         },
         {
-          "title": "Big Brother Suomi: Osallistujien henkilöllisyys puhuttaa – ”Yksikin talossa, niin jää katsomatta” - Iltalehti",
-          "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOQS1mSzl0RzlVbXVsRGZMQ0JKWXdQSDNhZ3VMWUhrYXBFQXJuOUZ3N0g5NS1GVDJMZ0lmeWxtWmZvY0VqQVNJdDhPMlNSVzU1NjFuN3o2TzYwYjZZR2x1ZUhFN1NhZW5Vb0tqaWVDcEVLTy1kUnJYMGR1MnpHdUpPYXJ3?oc=5"
+          "title": "Podcast: BB-käsikirjoittaja kertoo suoran mielipiteensä Jenni Poikeluksesta BB-juontajana (IS)",
+          "link": "https://www.is.fi/viihde/art-2000012499221.html"
         },
         {
-          "title": "Yksi heistä on tuleva Big Brother Suomi -asukas - MTV Pressi",
-          "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE50dHpaTkFmRnZXVXhFVmxtcnFCOXJqMTljQXdIdVR3US1HYVIzWlFuMFFOcDZSN29ocmg1RFE3c2J2WTZaNkhBRmgxbE5BcDBaemhMNHpnbUx3WEl3SG9nTU9zS2MybFZiZDlDSEpoQzViUS1HQWxzSk82a0Y?oc=5"
+          "title": "Yksi asukas jakoi katsojat rajusti kahtia – ”Ulos sunnuntaina” (IL)",
+          "link": "https://www.iltalehti.fi/tv-ja-leffat/a/397199a1-e723-4ccf-b5d5-77120a8cf776?utm_source=rss"
         },
         {
-          "title": "Ennennäkemätön käänne: Yksi heistä on tuleva Big Brother Suomi -asukas – katso kuvat! - Seiska.fi",
-          "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOLVdCX3hqcjB3MkNXWkJRTU9CaHUzZTk5REV1MEpOUWpGSEJIWENrSlcyRm8xNHJnazB3UlFodWJ2RUNmS0d4TUtRNHBULUloZWhESFFDdlJTaTJRRmRqV2VDSkN0dklKTi1VY0ZUSnp6WFlVWkNmZUM3TzlIbXZpVnN3MDlPWWdDUnZoRjJYdnIwczlDdC00eXU4MVVFTWt3SkVZYUpzSzFJN2E4VEM0c1NvckRIUTg?oc=5"
+          "title": "Kansa on puhunut! Tässä viimeinen BB-talon asukas (IL)",
+          "link": "https://www.iltalehti.fi/tv-ja-leffat/a/deee2745-48df-4808-970f-eb753b2d1d92?utm_source=rss"
         },
         {
-          "title": "Big Brother Suomi Ma 28.12.2026 klo 23.40 - Ilta-Sanomat",
-          "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFB3SktJMTBUakRlV3RFQWFDemJpZGl1TFF5UEpBMW1wS24wYUN6MmlnclpJLXh2M1JqcGtvSDVqakd4RFVkTzAyLXlnWHczY3J1ZlozMUNpN0QwOWdwMWVyQWFzWFVGTGtsTUtn?oc=5"
+          "title": "Tässä ovat kaikki Big Brother -talon asukkaat (IL)",
+          "link": "https://www.iltalehti.fi/tv-ja-leffat/a/41c3e078-0da5-4903-91ed-9d6a1b74e1b3?utm_source=rss"
         },
         {
-          "title": "Big Brother Suomi -startista iso paljastus: katsojat päättävät viimeisen asukkaan - MTV Pressi",
-          "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNbUFoa21Kd2t3NzZKQzVrTTBVX3VGR0pvSm5xT1ItQWc0NzB5djlvbFpfNGJndFYzZFNJNGxqdS1keXE1eUUyN2RHZ21XZENtbUY2MTduaG16SXRNLWlzVVpITEtOaDEyZmRJeEJuVlN0Xy03UjZjbmt1WjNFQ3JSTzNIMHZZNTQxWVQ4SHpHdlZqYXR0?oc=5"
+          "title": "Tämä BB-voittaja oli “suuri pettymys” (IL)",
+          "link": "https://www.iltalehti.fi/viihdeuutiset/a/92dfe77b-1daa-4aea-8f86-79784c900b73?utm_source=rss"
         }
       ],
       "note": ""
@@ -115,34 +115,18 @@
         {
           "title": "Niko Saarinen on BB Fanisivujen valinta merkittävimmäksi BB-asukkaaksi – katso koko joulukalenterilista",
           "link": "https://www.fanisivut.net/bigbrother/sbb/uutiset/uutiset-kausi-2026/big-brother-fanisivujen-valinta-merkittavimmaksi-bb-asukkaaksi-paljastui-joulukalenterista-katso-koko-lista/17518/"
-        },
-        {
-          "title": "Hyvää joulua ja onnellista uutta vuotta 2027!",
-          "link": "https://www.fanisivut.net/bigbrother/sbb/uutiset/uutiset-kausi-2026/hyvaa-joulua-ja-onnellista-uutta-vuotta-2027/17745/"
-        },
-        {
-          "title": "Vain 13 BB-asukasta valittuna taloon – Katsomo+ -tilaajat valitsevat 14. asukkaan",
-          "link": "https://www.fanisivut.net/bigbrother/sbb/uutiset/uutiset-kausi-2026/vain-13-bb-asukasta-valittuna-taloon-katsomo-tilaajat-valitsevat-14-asukkaan/17794/"
         }
       ],
       "note": ""
     },
     {
-      "id": "reddit",
-      "name": "Reddit r/Suomi",
-      "url": "https://www.reddit.com/r/Suomi/search/?q=Big%20Brother&restrict_sr=1&sort=new",
-      "ok": false,
-      "items": [],
-      "note": "Ei tuoreita r/Suomi BB-ketjuja indeksissä — avaa r/Suomi suoraan linkistä."
-    },
-    {
-      "id": "ylilauta_forums",
-      "name": "Ylilauta /tv & Foorumikeskustelu",
-      "url": "https://ylilauta.org/tv",
+      "id": "tappara",
+      "name": "Tappara.co — BB Suomi 2026",
+      "url": "https://tappara.co/t/big-brother-suomi-2026/51382",
       "ok": true,
       "items": [
         {
-          "title": "Tappara.co #17 (Joni): Mites tua saa imee märkää? Onko väkevät kielletty? Jostain luin että viinaksia ei olis koko kau…",
+          "title": "Tappara.co #17 (Joni): Mites tua saa imee märkää? Onko väkevät kielletty? Jostain luin että viinaksia ei olis kok…",
           "link": "https://tappara.co/t/big-brother-suomi-2026/51382/17"
         },
         {
@@ -150,31 +134,19 @@
           "link": "https://tappara.co/t/big-brother-suomi-2026/51382/16"
         },
         {
-          "title": "Tappara.co #15 (Harald_Hokiman): Onko tuolla kaksi BB-taloa, näyttäs siltä.…",
-          "link": "https://tappara.co/t/big-brother-suomi-2026/51382/15"
-        },
-        {
-          "title": "Tappara.co #14 (Origo): On kyllä niin erikoista porukkaa astellut sisään, että tuskin tulee seurattua. Youtuben puolelt…",
+          "title": "Tappara.co #14 (Origo): On kyllä niin erikoista porukkaa astellut sisään, että tuskin tulee seurattua.\nYoutuben pu…",
           "link": "https://tappara.co/t/big-brother-suomi-2026/51382/14"
-        },
-        {
-          "title": "Tappara.co #13 (NYR): Kohta menee ensimmäinen taloon sisään.…",
-          "link": "https://tappara.co/t/big-brother-suomi-2026/51382/13"
-        },
-        {
-          "title": "Liittoumat ja kuppikunnat BB-talossa - BBPlaza",
-          "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOOEp4cGVoZDZLSXVVdE9EOEZDNkNBdWp6d21VUGlIeHJOdi1DSFlkdkh4Z0YzVVZuMlhhLVYyWmRxclNYSTZ0S1lZSnRrLTRHbmpYZWRNa1NIMExHeXM1MlJFMDRabHhjb3JSdkYydWlPbjNtZGktOEJlVUJnaVlxWVlxcnZFV19nbU13?oc=5"
-        },
-        {
-          "title": "Big Brother ja vedonlyönti - BBPlaza",
-          "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQMFVTR1FiRko4T0pxbG1iN2pETmg2OEVjWTMyUHBrR1FnUjY0cVJCdVByWmptdktBUEp0UU9vNWV3SHJDVFYwVUhYRTdfcGxRN29GQ3pNVnpEcG55VFh5Tm9taXlvU0VJN0hjYUxjNUx0Nm9TcjRqc0R2RS1pQlQxbXo2WFlwb0UwdWw0?oc=5"
-        },
-        {
-          "title": "Dramaattiset tapahtumat talossa - BBPlaza",
-          "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPR21YY1NRRWF4RFhsbUM5dzI3OHRRME9rT3JjZm1LSTR6X18yQXlJZlVEd1JjemE4d2dCR1Rodng3VFo4VHVLZVBLZzdiSVozYy01UlBuQ1BBZFNfSWtKTHo5aFRubXpzM082ai1SWng5VXcwYnR2N1dVaEhKckliZGNZRnFCb3RvbFdF?oc=5"
         }
       ],
       "note": ""
+    },
+    {
+      "id": "ylilauta_direct",
+      "name": "Ylilauta /tv & Reddit r/Suomi",
+      "url": "https://ylilauta.org/tv",
+      "ok": false,
+      "items": [],
+      "note": "Avaa Ylilauta /tv suoraan selaimessa — liitä parhaat helmet Foorumi & Mietteet -välilehdelle!"
     }
   ]
 }

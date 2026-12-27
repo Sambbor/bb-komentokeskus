@@ -1,9 +1,10 @@
-name: Päivitä BB-foorumisyöte (08:00 & 19:00)
+name: Päivitä BB-foorumikoosteet (4×/pv EET)
 
 on:
   schedule:
-    # 08:00 ja 19:00 Suomen talviaikaa (EET = UTC+2)
-    - cron: '0 6,17 * * *'
+    # 08:07, 14:07, 19:07 EET (UTC+2) + 23:30 EET iltalähetyksen jälkeen
+    - cron: '7 6,12,17 * * *'
+    - cron: '30 21 * * *'
   workflow_dispatch:
 
 permissions:
@@ -25,18 +26,18 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Fetch latest BB Suomi forum & news highlights
+      - name: Fetch latest BB Suomi forum digests, thoughts & headlines
         run: python3 scripts/fetch_forums.py
 
-      - name: Commit updated live-forums.json if changed
+      - name: Commit updated forum JSONs if changed
         run: |
           git config user.name "BB-komentokeskus Bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/live-forums.json
+          git add data/live-forums.json data/forum-digests.json
           if git diff --cached --quiet; then
-            echo "Ei muutoksia foorumisyötteessä."
+            echo "Ei muutoksia foorumikoosteissa."
             exit 0
           fi
           STAMP=$(TZ=Europe/Helsinki date +"%d.%m.%Y %H:%M")
-          git commit -m "Päivitä BB-foorumibrief ($STAMP EET)"
+          git commit -m "Päivitä BB-foorumikoosteet ($STAMP EET)"
           git push
