@@ -1,0 +1,168 @@
+{
+  "fetchedAt": "27.12.2026 klo 19:47",
+  "slot": "Iltabrief 19:00",
+  "timezone": "Europe/Helsinki",
+  "isoTimestamp": "2026-12-27T19:47:26+02:00",
+  "sources": [
+    {
+      "id": "bbplaza",
+      "name": "BB Plaza — BB Suomi 2026",
+      "url": "https://bbplaza.org/forum/viewforum.php?f=217",
+      "ok": true,
+      "items": [
+        {
+          "title": "Yleistä keskustelua asukkaista",
+          "link": "https://bbplaza.org/forum/viewtopic.php?t=8737"
+        },
+        {
+          "title": "Päivä 1",
+          "link": "https://bbplaza.org/forum/viewtopic.php?t=8738"
+        },
+        {
+          "title": "Suosikkilistat 2026-2027",
+          "link": "https://bbplaza.org/forum/viewtopic.php?t=8820"
+        },
+        {
+          "title": "Odotusketju - lähtölaskenta kauteen 2026-2027",
+          "link": "https://bbplaza.org/forum/viewtopic.php?t=8816"
+        },
+        {
+          "title": "MTV Katsomo+ 24/7",
+          "link": "https://bbplaza.org/forum/viewtopic.php?t=8740"
+        },
+        {
+          "title": "Asukkaiden suosion kehitys kaudella 2026-2027 – BB Plazan tilastot tueksi",
+          "link": "https://bbplaza.org/forum/viewtopic.php?t=8815"
+        },
+        {
+          "title": "Katsomo+ -tilaajat äänestävät 14. asukkaan BB-taloon",
+          "link": "https://bbplaza.org/forum/viewtopic.php?t=8819"
+        },
+        {
+          "title": "Talo 2026-2027",
+          "link": "https://bbplaza.org/forum/viewtopic.php?t=8717"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "gnews",
+      "name": "Suomen uutiset (MTV, IS, IL, HS)",
+      "url": "https://news.google.com/search?q=%22Big+Brother+Suomi%22&hl=fi&gl=FI&ceid=FI:fi",
+      "ok": true,
+      "items": [
+        {
+          "title": "Big Brother Suomi 24/7 - Jakso 2, Kausi 11 - MTV Katsomo",
+          "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxORTVTQWJZOWVzeDNxRlJNLWRKV3NMel9fM0xCN1FjVHVBcWVnQ19vSWtuUGUwSkJ5T09maklkVTYxeGwzYWpQTXNqUXpTSlFuTkVtSFl6OVpnLUVGVllBejNDRWdDUXJFeDlQX0R6QTFEVVBVVnJJbFpnbTlfV0Zld2doVDYzWGhNS1puVDRB?oc=5"
+        },
+        {
+          "title": "Big Brother Suomi valtaa Forumin – Isoveli kutsuu vieraita BB-kuplaan läpi viikon | MTV Oy - STT Info",
+          "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPZUYtNlhkTHVZTjRwMmgzYVdDVzY3T1A1bkI1MENhUkZzMG0wOWl1cGxZZzVmUWNzOEJjRkUwZnB2dDNYTklqX0hsSS1XRU9RUGFBeGpDWjdvVUxIbE9TYW9vVGNUZV8wNlBaYkw5NGRCU0ZJSXNRaTR1NmJKOXhCbWlMM3dTcHFYbTgwNFcxR090ODgxblJNV3ZULXg4LXprZ0plT0RGZV9PTVQ5UmVWSnZqZUZHcjV4Qkg3UnpjbmFCSkNJclltS2pkQ3lpNThmU0l0REZjQVBDVzdFVlVnUndR?oc=5"
+        },
+        {
+          "title": "Big Brother Suomi: Osallistujien henkilöllisyys puhuttaa – ”Yksikin talossa, niin jää katsomatta” - Iltalehti",
+          "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOQS1mSzl0RzlVbXVsRGZMQ0JKWXdQSDNhZ3VMWUhrYXBFQXJuOUZ3N0g5NS1GVDJMZ0lmeWxtWmZvY0VqQVNJdDhPMlNSVzU1NjFuN3o2TzYwYjZZR2x1ZUhFN1NhZW5Vb0tqaWVDcEVLTy1kUnJYMGR1MnpHdUpPYXJ3?oc=5"
+        },
+        {
+          "title": "Yksi heistä on tuleva Big Brother Suomi -asukas - MTV Pressi",
+          "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE50dHpaTkFmRnZXVXhFVmxtcnFCOXJqMTljQXdIdVR3US1HYVIzWlFuMFFOcDZSN29ocmg1RFE3c2J2WTZaNkhBRmgxbE5BcDBaemhMNHpnbUx3WEl3SG9nTU9zS2MybFZiZDlDSEpoQzViUS1HQWxzSk82a0Y?oc=5"
+        },
+        {
+          "title": "Ennennäkemätön käänne: Yksi heistä on tuleva Big Brother Suomi -asukas – katso kuvat! - Seiska.fi",
+          "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOLVdCX3hqcjB3MkNXWkJRTU9CaHUzZTk5REV1MEpOUWpGSEJIWENrSlcyRm8xNHJnazB3UlFodWJ2RUNmS0d4TUtRNHBULUloZWhESFFDdlJTaTJRRmRqV2VDSkN0dklKTi1VY0ZUSnp6WFlVWkNmZUM3TzlIbXZpVnN3MDlPWWdDUnZoRjJYdnIwczlDdC00eXU4MVVFTWt3SkVZYUpzSzFJN2E4VEM0c1NvckRIUTg?oc=5"
+        },
+        {
+          "title": "Big Brother Suomi Ma 28.12.2026 klo 23.40 - Ilta-Sanomat",
+          "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFB3SktJMTBUakRlV3RFQWFDemJpZGl1TFF5UEpBMW1wS24wYUN6MmlnclpJLXh2M1JqcGtvSDVqakd4RFVkTzAyLXlnWHczY3J1ZlozMUNpN0QwOWdwMWVyQWFzWFVGTGtsTUtn?oc=5"
+        },
+        {
+          "title": "Big Brother Suomi -startista iso paljastus: katsojat päättävät viimeisen asukkaan - MTV Pressi",
+          "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNbUFoa21Kd2t3NzZKQzVrTTBVX3VGR0pvSm5xT1ItQWc0NzB5djlvbFpfNGJndFYzZFNJNGxqdS1keXE1eUUyN2RHZ21XZENtbUY2MTduaG16SXRNLWlzVVpITEtOaDEyZmRJeEJuVlN0Xy03UjZjbmt1WjNFQ3JSTzNIMHZZNTQxWVQ4SHpHdlZqYXR0?oc=5"
+        },
+        {
+          "title": "Nyt Big Brother alkaa – yksi asia erottaa kaikista aiemmista kausista - Seiska.fi",
+          "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNWUo2Z0dsR1NLUktjY2c2UV9ObnZPUWUyVlo4YnhzZ2YwOHdrUzNnck5mVTdWTnRhVzlMZWFfWXRWMlh2UDNjb1B5eEIzVDFTN3dMd0N4b3lCa2ZpNm54M0hzN0tVOHEteHlsV1dSZDMtc1N6S3JNT1oySVNWMl80NW9aTEVrUEdYZjFXSC1zQTEyLUtUb2Z5c1ZNcUVtbTRsRVNaQVJR?oc=5"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "fanisivut",
+      "name": "BB Suomi Fanisivut",
+      "url": "https://www.fanisivut.net/bigbrother/sbb/",
+      "ok": true,
+      "items": [
+        {
+          "title": "Big Brother 2026-2027 alkaa tänään!",
+          "link": "https://www.fanisivut.net/bigbrother/sbb/uutiset/uutiset-kausi-2026/big-brother-2026-2027-alkaa-tanaan/17820/"
+        },
+        {
+          "title": "Lotta, Aksu ja Iris ovat Big Brotherin asukasehdokkaita – kuka heistä BB-taloon sunnuntaina?",
+          "link": "https://www.fanisivut.net/bigbrother/sbb/uutiset/uutiset-kausi-2026/big-brotherin-asukasehdokasaanestys-kayntiin-kuka-heista-bb-taloon-sunnuntaina/17805/"
+        },
+        {
+          "title": "Elä BB-huumassa BB Plazalla – osallistu liveraportointiin ja arvioi asukkaita",
+          "link": "https://www.fanisivut.net/bigbrother/sbb/uutiset/uutiset-kausi-2026/ela-bb-huumassa-bb-plazalla-osallistu-liveraportointiin-ja-arvioi-asukkaita/17830/"
+        },
+        {
+          "title": "Saarisen salahuone: 13 paljastusta uusista asukkaista",
+          "link": "https://www.fanisivut.net/bigbrother/sbb/uutiset/uutiset-kausi-2026/saarisen-salahuone-13-paljastusta-uusista-asukkaista/17801/"
+        },
+        {
+          "title": "Niko Saarinen on BB Fanisivujen valinta merkittävimmäksi BB-asukkaaksi – katso koko joulukalenterilista",
+          "link": "https://www.fanisivut.net/bigbrother/sbb/uutiset/uutiset-kausi-2026/big-brother-fanisivujen-valinta-merkittavimmaksi-bb-asukkaaksi-paljastui-joulukalenterista-katso-koko-lista/17518/"
+        },
+        {
+          "title": "Hyvää joulua ja onnellista uutta vuotta 2027!",
+          "link": "https://www.fanisivut.net/bigbrother/sbb/uutiset/uutiset-kausi-2026/hyvaa-joulua-ja-onnellista-uutta-vuotta-2027/17745/"
+        },
+        {
+          "title": "Vain 13 BB-asukasta valittuna taloon – Katsomo+ -tilaajat valitsevat 14. asukkaan",
+          "link": "https://www.fanisivut.net/bigbrother/sbb/uutiset/uutiset-kausi-2026/vain-13-bb-asukasta-valittuna-taloon-katsomo-tilaajat-valitsevat-14-asukkaan/17794/"
+        },
+        {
+          "title": "Botit häiritsevät BB Plazan toimintaa – toimenpiteitä tehdään ongelmien hillitsemiseksi",
+          "link": "https://www.fanisivut.net/bigbrother/sbb/uutiset/uutiset-kausi-2026/botit-hairitsevat-bb-plazan-toimintaa-toimenpiteita-tehdaan-ongelmien-hillitsemiseksi/17771/"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "reddit",
+      "name": "Reddit r/Suomi",
+      "url": "https://www.reddit.com/r/Suomi/search/?q=Big%20Brother&restrict_sr=1&sort=new",
+      "ok": false,
+      "items": [],
+      "note": "Ei tuoreita r/Suomi BB-ketjuja indeksissä — avaa r/Suomi suoraan linkistä."
+    },
+    {
+      "id": "ylilauta_forums",
+      "name": "Ylilauta /tv & Foorumikeskustelu",
+      "url": "https://ylilauta.org/tv",
+      "ok": true,
+      "items": [
+        {
+          "title": "Tappara.co #12 (tonni): BB alkaa 27.12.2026…",
+          "link": "https://tappara.co/t/big-brother-suomi-2026/51382/12"
+        },
+        {
+          "title": "Tappara.co #11 (Desperado): Ilta-Sanomat – 16 Oct 26 Jenni Poikelus on uusi Big Brother -juontaja Big Brother nähdään syksy…",
+          "link": "https://tappara.co/t/big-brother-suomi-2026/51382/11"
+        },
+        {
+          "title": "Tappara.co #10 (tonni): Big Brother alkaa Maikkarilla joulukuussa. https://www.mtvuutiset.fi/artikkeli/uutta-tietoa-big…",
+          "link": "https://tappara.co/t/big-brother-suomi-2026/51382/10"
+        },
+        {
+          "title": "Tappara.co #9 (Vekki-Keke): Tuskin tulee seurauttua, mutta ilolla tervehdin sitä, että hakevat castingin kautta taviksia mu…",
+          "link": "https://tappara.co/t/big-brother-suomi-2026/51382/9"
+        },
+        {
+          "title": "Tappara.co #8 (axe): Big Brotheriin tuli alkuhurjailun jälkeen paljon paskoja muutoksia. Jätettiin esim. pois kaikki…",
+          "link": "https://tappara.co/t/big-brother-suomi-2026/51382/8"
+        }
+      ],
+      "note": ""
+    }
+  ]
+}

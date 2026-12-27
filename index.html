@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BB-komentokeskus — Big Brother Suomi 2026–2027</title>
+  <meta name="description" content="Big Brother Suomi 2026–2027 -komentokeskus: BB-asukasseinä valokuvilla, suhdekartta Selkäänpuukotus-tutkalla, nimeämismatriisi, tapahtumaloki ja automaattisesti päivittyvä Mitä missasin -foorumisyöte." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Broadcast Studio Header -->
+    <header class="topbar">
+      <div class="topbar-brand">
+        <div class="eye-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 24" width="26" height="17" fill="none">
+            <path d="M2 12C6.5 4.8 12.2 2 18 2C23.8 2 29.5 4.8 34 12C29.5 19.2 23.8 22 18 22C12.2 22 6.5 19.2 2 12Z" stroke="currentColor" stroke-width="2.2" />
+            <circle cx="18" cy="12" r="5.2" stroke="currentColor" stroke-width="2" />
+            <circle cx="18" cy="12" r="2.2" fill="currentColor" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title">BB-komentokeskus</h1>
+          <p class="brand-sub">Big Brother Suomi 2026–2027 · Talvikausi</p>
+        </div>
+      </div>
+
+      <div class="topbar-meta">
+        <button type="button" class="season-counter" id="season-counter" title="Muokkaa kauden päivää">
+          <span class="counter-label">Kausi</span>
+          <span class="counter-value" id="season-day-display">Startti 27.12.</span>
+        </button>
+        <div class="topbar-actions">
+          <a class="btn btn-secondary btn-sm hide-narrow" href="https://www.mtv.fi/ohjelma/big-brother-suomi" target="_blank" rel="noopener">📺 Katsomo ↗</a>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-theme" title="Vaihda teema">
+            <span id="theme-icon">☀</span>
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-export-modal" title="Jaa tai varmuuskopioi JSON">
+            <span class="hide-narrow">Jaa / JSON</span><span class="show-narrow">JSON</span>
+          </button>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-quick-note-top" title="Uusi merkintä (pikanäppäin N)">
+            +<span class="hide-narrow"> Muistiinpano</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Primary Tab Navigation -->
+    <div class="tabbar-wrap">
+      <nav class="tabbar" aria-label="Päävalikko">
+        <button type="button" class="tab-btn active" data-tab="housemates" id="tab-housemates">
+          Asukkaat
+          <span class="tab-count" id="count-housemates">0</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="relations" id="tab-relations">
+          Suhdekartta
+          <span class="tab-count" id="count-relations">0</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="events" id="tab-events">
+          Loki
+          <span class="tab-count" id="count-events">0</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="weeks" id="tab-weeks">
+          Nimeämiset
+          <span class="tab-count" id="count-weeks">1</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="briefs" id="tab-briefs">
+          Mitä missasin?
+          <span class="tab-count" id="count-briefs">0</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- TAB 1: ASUKKAAT & BB-SEINÄ -->
+      <section class="tab-panel active" id="panel-housemates">
+        <div class="panel-header">
+          <div>
+            <h2>Asukkaat &amp; BB-seinä</h2>
+            <p class="muted panel-desc">Raahaa kortteja järjestykseen, vie hiiri kortille ja paina <strong>Ctrl+V</strong> liittääksesi kuvakaappauksen, tai klikkaa profiili auki.</p>
+          </div>
+          <div class="panel-actions">
+            <div class="segmented" id="view-mode-toggle" title="Vaihda näkymä">
+              <button type="button" class="seg-btn active" data-view="wall">BB-seinä</button>
+              <button type="button" class="seg-btn" data-view="list">Lista</button>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-share-png">🖼 PNG-kortti</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-snapshot-ranking">Tallenna vk</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-bulk-add">Pikalisäys</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-add-housemate">+ Asukas</button>
+          </div>
+        </div>
+
+        <!-- 1-Line Kickoff Turbo Entry Bar -->
+        <form id="kickoff-quick-form" class="kickoff-bar surface-box">
+          <span class="kickoff-label">⚡ Pikasyöttö</span>
+          <input id="kq-name" class="input kq-input-name" placeholder="Asukkaan nimi *" required autocomplete="off" />
+          <input id="kq-age" class="input kq-input-age" placeholder="Ikä" autocomplete="off" />
+          <input id="kq-city" class="input kq-input-city" placeholder="Kaupunki" autocomplete="off" />
+          <button type="submit" class="btn btn-primary btn-sm">+ Taloon</button>
+        </form>
+
+        <div class="filter-bar">
+          <div class="segmented" id="housemate-status-filter">
+            <button type="button" class="seg-btn active" data-filter="all">Kaikki</button>
+            <button type="button" class="seg-btn" data-filter="active">Talossa</button>
+            <button type="button" class="seg-btn" data-filter="nominated">Häätö</button>
+            <button type="button" class="seg-btn" data-filter="candidate">Ehdokkaat</button>
+            <button type="button" class="seg-btn" data-filter="evicted">Häädetyt</button>
+          </div>
+          <div class="filter-right">
+            <button type="button" class="btn btn-ghost btn-sm hide-narrow" id="btn-copy-ranking">Kopioi tekstinä</button>
+            <input type="search" id="housemate-search" class="input input-sm" placeholder="Hae (/)" />
+          </div>
+        </div>
+
+        <div class="housemates-layout">
+          <div id="housemates-container" class="housemates-container"></div>
+
+          <aside class="side-column">
+            <div class="surface-box">
+              <div class="surface-header">
+                <h3>Suosikkikäyrä</h3>
+                <div style="display:flex;align-items:center;gap:6px">
+                  <select id="chart-scope" class="select select-xs" title="Näytettävät asukkaat">
+                    <option value="top6">Top 6 talossa</option>
+                    <option value="active">Kaikki talossa</option>
+                    <option value="all">Kaikki</option>
+                  </select>
+                  <span class="muted text-xs" id="snapshot-meta">0 vk</span>
+                </div>
+              </div>
+              <div class="chart-wrap">
+                <canvas id="ranking-chart" width="380" height="215"></canvas>
+              </div>
+              <div id="chart-legend" class="chart-legend"></div>
+            </div>
+
+            <div class="surface-box">
+              <div class="surface-header">
+                <h3>Kauden tilanne</h3>
+              </div>
+              <dl class="stats-grid" id="season-quick-stats">
+                <div class="stat-item">
+                  <dt>Talossa</dt>
+                  <dd id="stat-in-house">0</dd>
+                </div>
+                <div class="stat-item">
+                  <dt>Häädetty</dt>
+                  <dd id="stat-evicted">0</dd>
+                </div>
+                <div class="stat-item">
+                  <dt>Ykkössuosikki</dt>
+                  <dd id="stat-top-pick">—</dd>
+                </div>
+                <div class="stat-item" title="Talossa olevien keräämät nimeämispisteet">
+                  <dt>Eniten nimeämisp. (talossa)</dt>
+                  <dd id="stat-most-noms">—</dd>
+                </div>
+              </dl>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- TAB 2: SUHDEKARTTA 2.0 + SELKÄÄNPUUKOTUS-OVERLAY -->
+      <section class="tab-panel" id="panel-relations">
+        <div class="panel-header">
+          <div>
+            <h2>Suhde- &amp; liittoumakartta</h2>
+            <p class="muted panel-desc">Klikkaa solmua fokusoidaksesi, raahaa siirtääksesi, yhdistä klikkaamalla tai näytä toteutuneet nimeämiset (Selkäänpuukotus-tutka).</p>
+          </div>
+          <div class="panel-actions">
+            <label class="checkbox-inline">
+              <input type="checkbox" id="toggle-hide-evicted-graph" checked />
+              Piilota häädetyt
+            </label>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-noms-overlay">🔪 Nimeämis-overlay</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-connect-mode">🔗 Yhdistä</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-auto-layout">Kehä</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-add-relation">+ Suhde</button>
+          </div>
+        </div>
+
+        <div id="graph-status-banner" class="graph-banner hidden"></div>
+        <div id="backstab-alert" class="backstab-banner hidden"></div>
+
+        <div class="relations-layout">
+          <div class="graph-stage surface-box">
+            <div class="graph-legend-bar">
+              <span class="legend-chip"><i class="dot dot-ally"></i> Liittolainen</span>
+              <span class="legend-chip"><i class="dot dot-spark"></i> Kipinöi</span>
+              <span class="legend-chip"><i class="dot dot-conflict"></i> Kitkaa</span>
+              <span class="legend-chip"><i class="dot dot-tactical"></i> Taktinen</span>
+              <span class="legend-chip hidden" id="legend-nom-chip"><i class="dot dot-backstab"></i> 2p/1p nimeäminen / Selkäänpuukotus</span>
+            </div>
+            <svg id="relations-svg" viewBox="0 0 760 490" role="img" aria-label="Asukkaiden suhdekartta"></svg>
+          </div>
+
+          <aside class="surface-box relations-sidebar">
+            <div class="surface-header">
+              <h3>Kirjatut suhteet</h3>
+              <span class="muted text-xs" id="relations-count-label">0 suhdetta</span>
+            </div>
+            <div id="relations-list" class="relations-list"></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- TAB 3: TAPAHTUMALOKI -->
+      <section class="tab-panel" id="panel-events">
+        <div class="panel-header">
+          <div>
+            <h2>Tapahtumaloki &amp; pikamuistiinpanot</h2>
+            <p class="muted panel-desc">Kirjaa 24/7-tapahtumat kellonajalla (pikanäppäin <code>N</code> mistä tahansa välilehdestä) ja kopioi yhdellä klikkauksella BB Plazalle tai kaverille.</p>
+          </div>
+          <div class="panel-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="btn-add-event">+ Laajempi merkintä</button>
+          </div>
+        </div>
+
+        <!-- Inline Quick Event Composer -->
+        <form id="inline-event-form" class="surface-box inline-ev-box">
+          <div class="inline-ev-top">
+            <select id="iev-tag" class="select select-xs">
+              <option value="draama">Draama</option>
+              <option value="tehtava">Viikkotehtävä</option>
+              <option value="bileet">Bileet</option>
+              <option value="juonittelu">Juonittelu</option>
+              <option value="hauska">Hauska</option>
+              <option value="rikkomus">Rikkomus</option>
+              <option value="muu">Muu</option>
+            </select>
+            <select id="iev-stream" class="select select-xs">
+              <option value="24/7 DC1">24/7 DC1</option>
+              <option value="24/7 DC2">24/7 DC2</option>
+              <option value="Suora lähetys">Suora lähetys</option>
+              <option value="Kooste">Kooste</option>
+              <option value="Foorumi">Foorumi</option>
+            </select>
+            <input id="iev-hms" class="input input-xs-flex" placeholder="Asukkaat (klikkaa alta tai kirjoita)..." />
+          </div>
+          <div id="iev-hm-chips" class="nominee-chips"></div>
+          <div class="inline-ev-bottom">
+            <input id="iev-text" class="input" placeholder="Mitä talossa tapahtuu nyt? (Enter tallentaa)" required autocomplete="off" />
+            <button type="submit" class="btn btn-primary btn-sm">Tallenna</button>
+          </div>
+        </form>
+
+        <div class="filter-bar">
+          <div class="segmented" id="event-tag-filter">
+            <button type="button" class="seg-btn active" data-tag="all">Kaikki</button>
+            <button type="button" class="seg-btn" data-tag="draama">Draama</button>
+            <button type="button" class="seg-btn" data-tag="tehtava">Tehtävä</button>
+            <button type="button" class="seg-btn" data-tag="bileet">Bileet</button>
+            <button type="button" class="seg-btn" data-tag="juonittelu">Juonittelu</button>
+            <button type="button" class="seg-btn" data-tag="hauska">Hauska</button>
+            <button type="button" class="seg-btn" data-tag="rikkomus">Rikkomus</button>
+          </div>
+          <input type="search" id="event-search" class="input input-sm" placeholder="Hae tapahtumista..." />
+        </div>
+
+        <div id="events-feed" class="events-feed"></div>
+      </section>
+
+      <!-- TAB 4: NIMEÄMISET, HÄÄDÖT & MATRIISI -->
+      <section class="tab-panel" id="panel-weeks">
+        <div class="panel-header">
+          <div>
+            <h2>Nimeämiset, häädöt &amp; matriisi</h2>
+            <p class="muted panel-desc">ID-pohjaiset 2p/1p-nimeämiset, kauden ristiintaulukko, häätöselviytymiset ja automaattinen tilasynkka BB-seinälle.</p>
+          </div>
+          <div class="panel-actions">
+            <div class="segmented" id="weeks-view-toggle">
+              <button type="button" class="seg-btn active" data-wview="week">Viikkonäkymä</button>
+              <button type="button" class="seg-btn" data-wview="matrix">📊 Matriisi</button>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-add-week">+ Uusi viikko</button>
+          </div>
+        </div>
+
+        <div id="weeks-week-view">
+          <div class="weeks-selector" id="weeks-selector"></div>
+          <div id="week-detail" class="week-detail"></div>
+        </div>
+
+        <div id="weeks-matrix-view" class="hidden"></div>
+      </section>
+
+      <!-- TAB 5: MITÄ MISSASIN? -->
+      <section class="tab-panel" id="panel-briefs">
+        <div class="panel-header">
+          <div>
+            <h2>Mitä missasin? — Foorumitutka &amp; arkisto</h2>
+            <p class="muted panel-desc">Automaattinen foorumihaku päivittyy päivittäin klo 08:00 &amp; 19:00 (BB Plaza, BB Fanisivut, Reddit r/Suomi, uutiset &amp; Ylilauta-nostot).</p>
+          </div>
+          <div class="panel-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="btn-fetch-forums">🔄 Päivitä syöte</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-add-brief">+ Liitä oma brief</button>
+          </div>
+        </div>
+
+        <div class="forum-links-bar surface-box">
+          <div class="forum-links-head">
+            <span class="forum-links-title">Suorat linkit foorumeille &amp; uutisiin</span>
+            <span class="muted text-xs" id="live-fetch-stamp">Ladataan syötettä...</span>
+          </div>
+          <div class="forum-links-row">
+            <a class="forum-chip" href="https://bbplaza.org/forum/viewforum.php?f=217" target="_blank" rel="noopener">BB Plaza 2026–2027 ↗</a>
+            <a class="forum-chip" href="https://ylilauta.org/tv" target="_blank" rel="noopener">Ylilauta /tv ↗</a>
+            <a class="forum-chip" href="https://www.fanisivut.net/bigbrother/sbb/" target="_blank" rel="noopener">BB Suomi Fanisivut ↗</a>
+            <a class="forum-chip" href="https://www.mtv.fi/ohjelma/big-brother-suomi" target="_blank" rel="noopener">MTV Katsomo BB ↗</a>
+            <a class="forum-chip" href="https://tappara.co/t/big-brother-suomi-2026/51382" target="_blank" rel="noopener">Tappara.co BB-ketju ↗</a>
+            <a class="forum-chip" href="https://www.reddit.com/r/Suomi/search/?q=Big+Brother&sort=new" target="_blank" rel="noopener">Reddit r/Suomi ↗</a>
+            <a class="forum-chip" href="https://www.mtvuutiset.fi/haku?q=Big+Brother" target="_blank" rel="noopener">MTV Uutiset BB ↗</a>
+          </div>
+        </div>
+
+        <div id="live-forums-container" class="live-forums-container hidden"></div>
+
+        <div class="section-divider-head">
+          <h3>Tallennetut briefit</h3>
+        </div>
+        <div id="briefs-list" class="briefs-list"></div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>Pikanäppäimet: <code>N</code> muistiinpano · <code>/</code> haku · <code>1–5</code> välilehdet · <code>Ctrl+V</code> kuva seinäkortille</span>
+      <span>Data tallentuu yksityisesti omaan selaimeesi</span>
+    </footer>
+  </div>
+
+  <!-- HOUSEMATE PROFILE SLIDE-OVER DRAWER -->
+  <div id="drawer-backdrop" class="drawer-backdrop hidden" aria-hidden="true">
+    <aside class="profile-drawer" id="profile-drawer" role="dialog" aria-label="Asukkaan profiili">
+      <div class="drawer-head">
+        <h3 id="drawer-title">Asukasprofiili</h3>
+        <div class="drawer-head-actions">
+          <button type="button" class="btn btn-secondary btn-xs" id="drawer-edit-btn">Muokkaa</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="drawer-close" aria-label="Sulje">✕</button>
+        </div>
+      </div>
+      <div class="drawer-body" id="drawer-body"></div>
+    </aside>
+  </div>
+
+  <!-- MODAL BACKDROP -->
+  <div class="modal-backdrop hidden" id="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-dialog" id="modal-dialog">
+      <div class="modal-head">
+        <h3 id="modal-title">Otsikko</h3>
+        <button type="button" class="btn btn-ghost btn-sm" id="modal-close" aria-label="Sulje">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
