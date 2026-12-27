@@ -5,7 +5,7 @@ Julkinen, selaimessa toimiva seurantakeskus Big Brother Suomi 2026–2027 -talvi
 **Live-sivu:** https://sambbor.github.io/bb-komentokeskus/
 
 ## Ominaisuudet
-- **Kickoff-pikasyöttö:** Lisää uudet asukkaat kerralla (nimi, ikä, kaupunki, esittely) yhdeltä riviltä kun he astuvat taloon, ja nosta katsojaäänestyksen voittaja (**Lotta / Aksu / Iris**) suoraan 14. asukkaaksi yhdellä napilla.
+- **Viralliset 14 asukasta & automaattinen synkronointi:** Kauden kaikki 14 asukasta (ja jatkossa häädöt / kesken kauden saapuvat asukkaat) päivittyvät tiedostosta `data/cast.json` suoraan selaimeesi **pyyhkimättä omia muistiinpanojasi, kuviasi tai ranking-järjestystäsi**.
 - **BB-seinä & Drag & Drop -ranking:** Järjestä asukkaat suosikista inhokkiin vetämällä, liitä kuvakaappaus suoraan korttiin (`Ctrl+V` kortin päällä) ja vie jaettava PNG-rankingkortti (`▲/▼` muutoksilla).
 - **Suhdekartta 2.0 & `🔪` Selkäänpuukotus-tutka:** Piirrä liitot, kipinät, riidat ja taktiset kuviot ja näytä yhdellä napilla ketkä nimesivät omat liittolaisensa selän takana.
 - **Nimeämiset & Kauden nimeämismatriisi:** Kirjaa 2p ja 1p nimeämiset viikoittain, seuraa kuka antoi pisteitä kenelle koko kauden matriisissa ja tarkista asukaskortista selviytymiset häätöäänestyksistä.
