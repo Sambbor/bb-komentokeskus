@@ -159,9 +159,10 @@
   let selectedDigestId = null;
   let forumKindFilter = 'all';
   let forumSourceFilter = 'all';
-  let forumSort = 'best';
+  let forumSort = 'newest';
   let forumHmFilterId = '';
   let forumQuery = '';
+  let forumVisibleLimit = 30;
   let buzzWindow = '24h';
   let buzzShowAll = false;
   const expandedForumIds = new Set();
@@ -2021,6 +2022,55 @@
     if (viewAllBtn) viewAllBtn.classList.toggle('hidden', gems.length === 0);
   }
 
+  function renderPlazaBarometer() {
+    const box = document.getElementById('plaza-barometer-box');
+    const listEl = document.getElementById('plaza-barometer-list');
+    const metaEl = document.getElementById('plaza-barometer-meta');
+    if (!box || !listEl) return;
+    const bar = forumDigestsData?.plazaBarometer;
+    if (!bar || !Array.isArray(bar.ranking) || !bar.ranking.length) {
+      box.classList.add('hidden');
+      return;
+    }
+    box.classList.remove('hidden');
+    if (metaEl) metaEl.textContent = `${bar.listCount} listaa ↗`;
+
+    const hmMap = Object.fromEntries(state.housemates.map((h, i) => [h.id, { hm: h, ownRank: i + 1 }]));
+    const maxPts = Math.max(1, bar.ranking[0]?.points || 1);
+
+    listEl.innerHTML = bar.ranking.slice(0, 10).map((r, idx) => {
+      const info = hmMap[r.id];
+      const col = info?.hm?.color || '#38bdf8';
+      const ownRank = info?.ownRank;
+      const barW = Math.max(8, Math.round((r.points / maxPts) * 100));
+      const isAct = forumHmFilterId === r.id;
+      return `
+        <button type="button" class="buzz-row ${isAct ? 'active' : ''}" data-bar-hm="${esc(r.id)}">
+          <div class="buzz-row-top">
+            <span class="buzz-name">
+              <span class="muted" style="font-family:var(--font-mono);min-width:18px">#${idx + 1}</span>
+              <span class="fq-hm-dot" style="background:${esc(col)}"></span>
+              ${esc(r.name)}
+              ${ownRank ? `<span class="buzz-rank-hint">oma #${ownRank}</span>` : ''}
+            </span>
+            <span class="buzz-count">${r.points} p${r.firstPlaces ? ` · 🥇${r.firstPlaces}` : ''}</span>
+          </div>
+          <div class="buzz-bar-track">
+            <div class="buzz-bar-fill" style="width:${barW}%;background:${esc(col)}"></div>
+          </div>
+        </button>
+      `;
+    }).join('');
+
+    listEl.querySelectorAll('[data-bar-hm]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        forumHmFilterId = forumHmFilterId === btn.dataset.barHm ? '' : btn.dataset.barHm;
+        forumVisibleLimit = 30;
+        renderForumsTab();
+      });
+    });
+  }
+
   function renderSourceStatusSidebar() {
     const wrap = document.getElementById('forum-source-status');
     if (!wrap) return;
@@ -2042,6 +2092,7 @@
   function renderForumFeed() {
     const feedEl = document.getElementById('forum-feed');
     const activeHmBar = document.getElementById('forum-active-hm-bar');
+    const loadMoreBtn = document.getElementById('btn-forum-load-more');
     if (!feedEl) return;
 
     const hmMap = Object.fromEntries(state.housemates.map(h => [h.id, h]));
@@ -2055,6 +2106,7 @@
         `;
         activeHmBar.querySelector('#btn-clear-hm-filter').addEventListener('click', () => {
           forumHmFilterId = '';
+          forumVisibleLimit = 30;
           renderForumsTab();
         });
       } else {
@@ -2095,11 +2147,23 @@
     });
 
     if (!pool.length) {
+      loadMoreBtn?.classList.add('hidden');
       feedEl.innerHTML = `<div class="empty-box">${forumKindFilter === 'gems' ? 'Et ole vielä tallentanut helmiä leikekirjaan. Klikkaa ★ Tallenna helmi hyvän kommentin kohdalla!' : 'Ei osumia valituilla suodattimilla. Kokeile tyhjentää haku tai vaihda lähdettä.'}</div>`;
       return;
     }
 
-    feedEl.innerHTML = pool.map(it => {
+    const visiblePool = pool.slice(0, forumVisibleLimit);
+    if (loadMoreBtn) {
+      const remaining = pool.length - visiblePool.length;
+      if (remaining > 0) {
+        loadMoreBtn.classList.remove('hidden');
+        loadMoreBtn.textContent = `Näytä lisää (${remaining} viestiä jäljellä)`;
+      } else {
+        loadMoreBtn.classList.add('hidden');
+      }
+    }
+
+    feedEl.innerHTML = visiblePool.map(it => {
       const kmeta = KIND_META[it.kind] || KIND_META.thought;
       const isClip = it.sourceId === 'clip';
       const srcCls = isClip ? 'src-clip' : `src-${esc(it.sourceId || 'other')}`;
@@ -2162,7 +2226,7 @@
       `;
     }).join('');
 
-    const itemById = new Map(pool.map(it => [it.id, it]));
+    const itemById = new Map(visiblePool.map(it => [it.id, it]));
     feedEl.querySelectorAll('[data-expand-fi]').forEach(btn => {
       btn.addEventListener('click', () => {
         const id = btn.dataset.expandFi;
@@ -2174,6 +2238,7 @@
     feedEl.querySelectorAll('[data-filter-hm]').forEach(btn => {
       btn.addEventListener('click', () => {
         forumHmFilterId = forumHmFilterId === btn.dataset.filterHm ? '' : btn.dataset.filterHm;
+        forumVisibleLimit = 30;
         renderForumsTab();
       });
     });
@@ -2214,6 +2279,7 @@
     renderDigestHero();
     renderForumFeed();
     renderForumBuzz();
+    renderPlazaBarometer();
     renderGemsSidebar();
     renderSourceStatusSidebar();
     renderClipHmChips();
@@ -2234,7 +2300,7 @@
       renderForumsTab();
       if (manualClick) showToast('Foorumikoosteet ja mietteet päivitetty!');
     } catch {
-      if (stamp) stamp.textContent = 'Päivittyy automaattisesti 4×/pv';
+      if (stamp) stamp.textContent = 'Päivittyy automaattisesti ~2 h välein';
       renderForumsTab();
       if (manualClick) showToast('Koostetiedostoa ei saatu ladattua nyt.');
     } finally {
@@ -2780,12 +2846,14 @@
 
   document.querySelectorAll('#forum-kind-filter .seg-btn').forEach(btn => btn.addEventListener('click', () => {
     forumKindFilter = btn.dataset.fkind;
+    forumVisibleLimit = 30;
     document.querySelectorAll('#forum-kind-filter .seg-btn').forEach(b => b.classList.toggle('active', b === btn));
     renderForumFeed();
   }));
-  document.getElementById('forum-source-filter')?.addEventListener('change', (e) => { forumSourceFilter = e.target.value; renderForumFeed(); });
-  document.getElementById('forum-sort-select')?.addEventListener('change', (e) => { forumSort = e.target.value; renderForumFeed(); });
-  document.getElementById('forum-search')?.addEventListener('input', (e) => { forumQuery = e.target.value; renderForumFeed(); });
+  document.getElementById('forum-source-filter')?.addEventListener('change', (e) => { forumSourceFilter = e.target.value; forumVisibleLimit = 30; renderForumFeed(); });
+  document.getElementById('forum-sort-select')?.addEventListener('change', (e) => { forumSort = e.target.value; forumVisibleLimit = 30; renderForumFeed(); });
+  document.getElementById('forum-search')?.addEventListener('input', (e) => { forumQuery = e.target.value; forumVisibleLimit = 30; renderForumFeed(); });
+  document.getElementById('btn-forum-load-more')?.addEventListener('click', () => { forumVisibleLimit += 30; renderForumFeed(); });
   document.getElementById('buzz-window-select')?.addEventListener('change', (e) => { buzzWindow = e.target.value; renderForumBuzz(); });
   document.getElementById('btn-buzz-show-all')?.addEventListener('click', () => { buzzShowAll = !buzzShowAll; renderForumBuzz(); });
   document.getElementById('btn-view-all-gems')?.addEventListener('click', () => {

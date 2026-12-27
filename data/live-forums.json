@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "27.12.2026 klo 23:25",
-  "slot": "Yökatsaus 23:30",
+  "fetchedAt": "27.12.2026 klo 23:36",
+  "slot": "Yökatsaus",
   "timezone": "Europe/Helsinki",
-  "isoTimestamp": "2026-12-27T23:25:11+02:00",
+  "isoTimestamp": "2026-12-27T23:36:34+02:00",
   "sources": [
     {
       "id": "bbplaza",
@@ -27,23 +27,23 @@
           "link": "https://bbplaza.org/forum/viewtopic.php?t=7077"
         },
         {
-          "title": "Foorumin säännöt. Lue ja tajuntasi laajenee. Saat myös karkin.",
-          "link": "https://bbplaza.org/forum/viewtopic.php?t=4263"
+          "title": "Asukas: Nooa (17 vast.)",
+          "link": "https://bbplaza.org/forum/viewtopic.php?t=8832"
         },
         {
-          "title": "Asukas: BB Plazalle tulossa uusia hienoja ominaisuuksia (8 vast.)",
-          "link": "https://bbplaza.org/forum/viewtopic.php?t=8781"
+          "title": "Asukas: Iris (20 vast.)",
+          "link": "https://bbplaza.org/forum/viewtopic.php?t=8823"
         },
         {
-          "title": "Asukas: BB Plazan foorumiohjelmisto on päivitetty (6 vast.)",
-          "link": "https://bbplaza.org/forum/viewtopic.php?t=8748"
+          "title": "Asukas: Emma (11 vast.)",
+          "link": "https://bbplaza.org/forum/viewtopic.php?t=8825"
         },
         {
-          "title": "Asukas: BBPlazan 24/7-liveraportointi: ohjeet ja vinkit (1 vast.)",
-          "link": "https://bbplaza.org/forum/viewtopic.php?t=7960"
+          "title": "Asukas: Elsa (9 vast.)",
+          "link": "https://bbplaza.org/forum/viewtopic.php?t=8835"
         }
       ],
-      "note": ""
+      "note": "BB Plaza 429-raja tuli vastaan — haettu osa ketjuista."
     },
     {
       "id": "gnews",
@@ -52,36 +52,36 @@
       "ok": true,
       "items": [
         {
-          "title": "Yksi asukas jakaa mielipiteitä jo nyt – Yleltä tuttu Nooa, 22, asteli energisesti taloon (IS)",
+          "title": "Yksi asukas jakaa mielipiteitä jo nyt – Yleltä tuttu Nooa, 22, asteli energisesti taloon (Ilta-Sanomat)",
           "link": "https://www.is.fi/tv-ja-elokuvat/art-2000012504631.html"
         },
         {
-          "title": "Tässä ovat Big Brother -talon uudet asukkaat (IS)",
+          "title": "Tässä ovat Big Brother -talon uudet asukkaat (Ilta-Sanomat)",
           "link": "https://www.is.fi/viihde/art-2000012504261.html"
         },
         {
-          "title": "Aviomies haki eroa kesken kuvausten – muistatko nämä Big Brother -kohut? (IS)",
+          "title": "Aviomies haki eroa kesken kuvausten – muistatko nämä Big Brother -kohut? (Ilta-Sanomat)",
           "link": "https://www.is.fi/tv-ja-elokuvat/art-2000012498250.html"
         },
         {
-          "title": "Podcast: BB-käsikirjoittaja kertoo suoran mielipiteensä Jenni Poikeluksesta BB-juontajana (IS)",
+          "title": "Podcast: BB-käsikirjoittaja kertoo suoran mielipiteensä Jenni Poikeluksesta BB-juontajana (Ilta-Sanomat)",
           "link": "https://www.is.fi/viihde/art-2000012499221.html"
         },
         {
-          "title": "Yksi asukas jakoi katsojat rajusti kahtia – ”Ulos sunnuntaina” (IL)",
+          "title": "Näin katsojat reagoivat BB-kisaehdokkaisiin – ”En halua ketään somettajia sinne!” (Ilta-Sanomat)",
+          "link": "https://www.is.fi/viihde/art-2000012503408.html"
+        },
+        {
+          "title": "Yksi asukas jakoi katsojat rajusti kahtia – ”Ulos sunnuntaina” (Iltalehti)",
           "link": "https://www.iltalehti.fi/tv-ja-leffat/a/397199a1-e723-4ccf-b5d5-77120a8cf776?utm_source=rss"
         },
         {
-          "title": "Kansa on puhunut! Tässä viimeinen BB-talon asukas (IL)",
+          "title": "Kansa on puhunut! Tässä viimeinen BB-talon asukas (Iltalehti)",
           "link": "https://www.iltalehti.fi/tv-ja-leffat/a/deee2745-48df-4808-970f-eb753b2d1d92?utm_source=rss"
         },
         {
-          "title": "Tässä ovat kaikki Big Brother -talon asukkaat (IL)",
+          "title": "Tässä ovat kaikki Big Brother -talon asukkaat (Iltalehti)",
           "link": "https://www.iltalehti.fi/tv-ja-leffat/a/41c3e078-0da5-4903-91ed-9d6a1b74e1b3?utm_source=rss"
-        },
-        {
-          "title": "Tämä BB-voittaja oli “suuri pettymys” (IL)",
-          "link": "https://www.iltalehti.fi/viihdeuutiset/a/92dfe77b-1daa-4aea-8f86-79784c900b73?utm_source=rss"
         }
       ],
       "note": ""
@@ -115,6 +115,14 @@
         {
           "title": "Niko Saarinen on BB Fanisivujen valinta merkittävimmäksi BB-asukkaaksi – katso koko joulukalenterilista",
           "link": "https://www.fanisivut.net/bigbrother/sbb/uutiset/uutiset-kausi-2026/big-brother-fanisivujen-valinta-merkittavimmaksi-bb-asukkaaksi-paljastui-joulukalenterista-katso-koko-lista/17518/"
+        },
+        {
+          "title": "Hyvää joulua ja onnellista uutta vuotta 2027!",
+          "link": "https://www.fanisivut.net/bigbrother/sbb/uutiset/uutiset-kausi-2026/hyvaa-joulua-ja-onnellista-uutta-vuotta-2027/17745/"
+        },
+        {
+          "title": "Kommentti: BB-huuma nousussa",
+          "link": "https://www.fanisivut.net/bigbrother/sbb/mielipide/mielipide-kausi-2026/kommentti-bb-huuma-nousussa/17784/"
         }
       ],
       "note": ""
@@ -132,6 +140,10 @@
         {
           "title": "Tappara.co #16 (NYR): Kahtia jako joo. Saas nähä kuinka tää lähtee. Ny O erikoista porukkaa Huhu.…",
           "link": "https://tappara.co/t/big-brother-suomi-2026/51382/16"
+        },
+        {
+          "title": "Tappara.co #15 (Harald_Hokiman): Onko tuolla kaksi BB-taloa, näyttäs siltä.…",
+          "link": "https://tappara.co/t/big-brother-suomi-2026/51382/15"
         },
         {
           "title": "Tappara.co #14 (Origo): On kyllä niin erikoista porukkaa astellut sisään, että tuskin tulee seurattua.\nYoutuben pu…",

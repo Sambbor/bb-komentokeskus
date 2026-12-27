@@ -1,10 +1,12 @@
-name: Päivitä BB-foorumikoosteet (4×/pv EET)
+name: Päivitä BB-foorumikoosteet (~2 h välein EET)
 
 on:
   schedule:
-    # 08:07, 14:07, 19:07 EET (UTC+2) + 23:30 EET iltalähetyksen jälkeen
-    - cron: '7 6,12,17 * * *'
-    - cron: '30 21 * * *'
+    # 08:07, 10:07, 12:07, 14:07, 16:07, 18:07, 20:07 EET (UTC+2)
+    - cron: '7 6,8,10,12,14,16,18 * * *'
+    # Ilta- ja yökierrokset: 21:30, 23:00 ja 00:30 EET
+    - cron: '30 19,22 * * *'
+    - cron: '0 21 * * *'
   workflow_dispatch:
 
 permissions:
@@ -26,7 +28,7 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Fetch latest BB Suomi forum digests, thoughts & headlines
+      - name: Fetch latest BB Suomi forum digests, thoughts & barometer
         run: python3 scripts/fetch_forums.py
 
       - name: Commit updated forum JSONs if changed

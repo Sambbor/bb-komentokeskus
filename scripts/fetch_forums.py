@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """
-BB-komentokeskus 2026-2027 — Foorumikoosteiden, live-raporttien ja mietteiden kerääjä (4×/pv EET).
+BB-komentokeskus 2026-2027 — Foorumikoosteiden, live-raporttien, mietteiden ja BB Plaza -barometrin kerääjä.
 
+Päivittyy automaattisesti ~2 h välein (08:07–00:30 EET) GitHub Actionsissa.
 Kirjoittaa kaksi tiedostoa GitHub Pages -sivustoa varten:
-  1. data/forum-digests.json — Luettavat pääkoosteet, BB Plazan live-raportit & mietteet,
-     Fanisivujen täyspitkät uutis-/mielipidekoosteet, Tappara.co:n uusimmat kommentit ja asukaspulssi.
+  1. data/forum-digests.json — Luettavat pääkoosteet, BB Plazan live-raportit & mietteet
+     (Live 24/7, pääketjut ja aktiivisimmat asukasketjut), Fanisivujen uutis-/mielipidekoosteet,
+     Tappara.co:n uusimmat kommentit, IS/IL-nostot ja BB Plaza -suosikkibarometri (t=8820).
   2. data/live-forums.json   — Otsikko- ja linkkisyöte Mitä missasin? -välilehdelle.
 
-Käyttää vain Python 3 -standardikirjastoa. Kunnioittaa robots.txt-sääntöjä (BB Plaza Crawl-delay >= 5.5s).
+Käyttää vain Python 3 -standardikirjastoa. Kunnioittaa BB Plazan robots.txt Crawl-delay: 5 -rajaa.
 """
 
 from __future__ import annotations
@@ -23,6 +25,7 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -33,14 +36,15 @@ DIGEST_OUT = ROOT / "data" / "forum-digests.json"
 
 TZ = ZoneInfo("Europe/Helsinki")
 TIMEOUT = 15
-BBPLAZA_DELAY_SEC = 5.5
+BBPLAZA_DELAY_SEC = 5.8
 SEASON_START_UTC = datetime(2026, 12, 27, 17, 0, 0, tzinfo=timezone.utc)
 RETENTION_DAYS = 7
+MAX_STORED_ITEMS = 220
 
 UA = (
     "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 "
-    "(BB-komentokeskus/2.0; +https://github.com/Sambbor/bb-komentokeskus)"
+    "(BB-komentokeskus/2.1; +https://github.com/Sambbor/bb-komentokeskus)"
 )
 
 _last_bbplaza_req = 0.0
@@ -75,7 +79,6 @@ def fetch_text(url: str, accept: str = "text/html,application/xhtml+xml,applicat
 
 
 def strip_tag_blocks(markup: str, tag: str, attr_hint: str | None = None) -> str:
-    """Remove nested <tag ...>...</tag> blocks cleanly using depth counting."""
     open_re = re.compile(
         rf"<{tag}\b[^>]*>" if not attr_hint else rf"<{tag}\b[^>]*{attr_hint}[^>]*>",
         re.IGNORECASE,
@@ -111,7 +114,6 @@ def strip_tag_blocks(markup: str, tag: str, attr_hint: str | None = None) -> str
 
 
 def extract_div_inner_by_class(markup: str, class_name: str) -> str:
-    """Extract inner HTML of the first <div ... class="...class_name..."> using div depth counting."""
     start_re = re.compile(rf'<div\b[^>]*class="[^"]*\b{re.escape(class_name)}\b[^"]*"[^>]*>', re.IGNORECASE)
     m = start_re.search(markup)
     if not m:
@@ -142,7 +144,6 @@ def html_to_clean_text(raw_html: str) -> str:
     text = re.sub(r"</p\s*>", "\n\n", text, flags=re.IGNORECASE)
     text = re.sub(r"<[^>]+>", " ", text)
     text = html.unescape(text)
-    # Strip raw URLs & standalone image filenames
     text = re.sub(r"https?://\S+", "", text)
     text = re.sub(r"\b[\w-]+\.(?:jpg|jpeg|png|gif|webp)\b", "", text, flags=re.IGNORECASE)
     lines = [re.sub(r"[ \t]+", " ", ln).strip() for ln in text.splitlines()]
@@ -181,15 +182,14 @@ def build_housemate_matchers(housemates: list[dict]) -> list[tuple[str, str, re.
             continue
         low = name.lower()
         stems = {low}
-        # Finnish consonant gradation / inflection stems
         if low.endswith("is"):
-            stems.add(low[:-1] + "ks")  # Iris -> Iriks-
+            stems.add(low[:-1] + "ks")
         if low.endswith("us"):
-            stems.add(low[:-1] + "ks")  # Ville-Markus -> Ville-Markuks-
+            stems.add(low[:-1] + "ks")
         if low.endswith("tti"):
-            stems.add(low[:-2] + "i")   # Antti -> Anti-
+            stems.add(low[:-2] + "i")
         if low.endswith("ka"):
-            stems.add(low[:-2] + "k")   # Luka -> Luk-
+            stems.add(low[:-2] + "k")
         pat = "|".join(re.escape(s) for s in sorted(stems, key=len, reverse=True))
         regex = re.compile(rf"(?<![a-zäöåA-ZÄÖÅ])(?:{pat})[a-zäöå]{{0,5}}(?![a-zäöåA-ZÄÖÅ])", re.IGNORECASE)
         matchers.append((hm_id, name, regex))
@@ -248,19 +248,21 @@ def score_item(kind: str, text: str, hm_count: int, likes: int = 0, replies: int
             if kw in low:
                 score += 3
 
-    if 140 <= length <= 650:
+    if 120 <= length <= 650:
         score += 12
     elif length > 650:
-        score += 8
-    elif length < 100:
-        score -= 10
+        score += 9
+    elif length < 75:
+        score -= 6
 
     score += min(12, hm_count * 4)
     score += min(15, likes * 3 + replies * 2)
-    if age_hours <= 6:
-        score += 8
+    if age_hours <= 4:
+        score += 10
+    elif age_hours <= 12:
+        score += 6
     elif age_hours <= 24:
-        score += 4
+        score += 3
     else:
         score -= min(12, int(age_hours // 24) * 3)
     return max(10, min(99, score))
@@ -303,10 +305,9 @@ def is_bb_relevant(title: str) -> bool:
     )
 
 
-# ---------------- BB PLAZA SCRAPER (POLITE CRAWL-DELAY 5.5s) ----------------
+# ---------------- BB PLAZA SCRAPER (POLITE CRAWL-DELAY 5.8s) ----------------
 def parse_phpbb_forum_topics(page_html: str) -> list[dict]:
     topics: list[dict] = []
-    # Split by topic list rows <li class="row ...">
     rows = re.split(r'<li\s+class="row\b', page_html)
     for row in rows[1:]:
         m_link = re.search(
@@ -342,7 +343,6 @@ def parse_phpbb_forum_topics(page_html: str) -> list[dict]:
 
 def parse_phpbb_posts(page_html: str, topic_title: str, tid: int) -> list[dict]:
     posts: list[dict] = []
-    # Split at each post container <div id="p12345" class="post ...">
     blocks = re.split(r'(?=<div\s+id="p\d+"\s+class="post\b)', page_html)
     for blk in blocks:
         m_pid = re.match(r'<div\s+id="p(\d+)"\s+class="post\b', blk)
@@ -379,13 +379,73 @@ def parse_phpbb_posts(page_html: str, topic_title: str, tid: int) -> list[dict]:
     return posts
 
 
-def fetch_bbplaza_rich(matchers: list[tuple[str, str, re.Pattern]], now: datetime) -> tuple[list[dict], list[dict], dict]:
+def parse_plaza_favorite_lists(posts: list[dict], housemates: list[dict]) -> dict | None:
+    """Compute Borda-count BB Plaza favorite ranking barometer from t=8820 posts."""
+    hm_lookup = {h["name"].lower(): h for h in housemates}
+    # Keep latest list per author
+    latest_by_author: dict[str, list[str]] = {}
+    for p in sorted(posts, key=lambda x: x["dt"]):
+        found_order: list[str] = []
+        seen: set[str] = set()
+        for line in p["text"].splitlines():
+            m = re.match(r"^\s*(\d{1,2})\.\s*([A-ZÄÖÅa-zäöå\-]+)", line)
+            if not m:
+                continue
+            cand = m.group(2).strip().lower()
+            if cand in hm_lookup and cand not in seen:
+                seen.add(cand)
+                found_order.append(hm_lookup[cand]["id"])
+        if len(found_order) >= 5:
+            latest_by_author[p["author"]] = found_order
+
+    if not latest_by_author:
+        return None
+
+    n_hm = max(14, len(housemates))
+    scores: dict[str, int] = {h["id"]: 0 for h in housemates}
+    first_places: dict[str, int] = {h["id"]: 0 for h in housemates}
+    appearances: dict[str, int] = {h["id"]: 0 for h in housemates}
+
+    for order in latest_by_author.values():
+        for idx, hid in enumerate(order):
+            pts = max(1, n_hm - idx)
+            scores[hid] = scores.get(hid, 0) + pts
+            appearances[hid] = appearances.get(hid, 0) + 1
+            if idx == 0:
+                first_places[hid] = first_places.get(hid, 0) + 1
+
+    ranking = []
+    for h in housemates:
+        hid = h["id"]
+        app = appearances.get(hid, 0)
+        ranking.append(
+            {
+                "id": hid,
+                "name": h["name"],
+                "points": scores.get(hid, 0),
+                "avgRank": round((n_hm + 1) - (scores.get(hid, 0) / app), 1) if app else None,
+                "firstPlaces": first_places.get(hid, 0),
+                "votes": app,
+            }
+        )
+    ranking.sort(key=lambda r: (-r["points"], -(r["firstPlaces"])))
+    return {
+        "listCount": len(latest_by_author),
+        "url": "https://bbplaza.org/forum/viewtopic.php?t=8820",
+        "ranking": ranking,
+    }
+
+
+def fetch_bbplaza_rich(matchers: list[tuple[str, str, re.Pattern]], housemates: list[dict], now: datetime) -> tuple[list[dict], list[dict], dict, dict | None]:
     """
-    Fetches BB Plaza Live 24/7 (f=260) + Asukkaat (f=259) politely (<= 6 requests, 5.5s delay).
-    Returns: (rich_items, headline_links_for_live_forums, source_status)
+    Polite high-yield BB Plaza fetcher (up to 13 requests @ 5.8s Crawl-delay = ~75s max):
+      - f=260 (Live 24/7): Päivä N + Keskustelua livetapahtumista
+      - f=217 (Main BB 2026): Big Brother Suomi Live (t=8809) + Yleistä keskustelua kaudesta + Suosikkilistat (t=8820)
+      - f=259 (Asukkaat): top 5 most active housemate threads (rotates naturally as threads update!)
     """
     rich_items: list[dict] = []
     headline_links: list[dict] = []
+    plaza_barometer: dict | None = None
     status = {
         "id": "bbplaza",
         "name": "BB Plaza",
@@ -396,45 +456,69 @@ def fetch_bbplaza_rich(matchers: list[tuple[str, str, re.Pattern]], now: datetim
         "note": "",
     }
     hm_by_lower = {name.lower(): (hm_id, name) for hm_id, name, _ in matchers}
-    req_budget = 6
+    req_budget = 13
+    seen_tids: set[int] = set()
+    targets: list[tuple[dict, str, str, str]] = []
+
+    def queue_target(topic: dict, kind: str, inh_id: str = "", inh_name: str = "") -> None:
+        if topic["tid"] in seen_tids:
+            return
+        seen_tids.add(topic["tid"])
+        targets.append((topic, kind, inh_id, inh_name))
 
     try:
-        # Request 1: f=260 (Live 24/7)
+        # 1. f=260 (Live 24/7)
         f260_html = fetch_text("https://bbplaza.org/forum/viewforum.php?f=260", polite_bbplaza=True)
         req_budget -= 1
         f260_topics = parse_phpbb_forum_topics(f260_html)
-        for t in f260_topics[:5]:
+        for t in f260_topics[:4]:
             headline_links.append({"title": t["title"], "link": t["url"]})
 
-        # Pick freshest "Päivä N" live reporting thread and "Keskustelua livetapahtumista" thread
         day_topic = next((t for t in f260_topics if re.match(r"^Päivä\s+\d+", t["title"], re.IGNORECASE)), None)
         week_chat_topic = next((t for t in f260_topics if "livetapahtumista" in t["title"].lower()), None)
-
-        targets: list[tuple[dict, str, str, str]] = []
         if day_topic:
-            targets.append((day_topic, "live", "", ""))
+            queue_target(day_topic, "live")
         if week_chat_topic:
-            targets.append((week_chat_topic, "thought", "", ""))
+            queue_target(week_chat_topic, "thought")
 
-        # Request 2: f=259 (Asukkaat) — pick top 2 most active housemate threads
+        # 2. f=217 (Main BB 2026 index: Live show, general season discussion, favorite lists)
+        fav_topic: dict | None = None
+        if req_budget >= 4:
+            f217_html = fetch_text("https://bbplaza.org/forum/viewforum.php?f=217", polite_bbplaza=True)
+            req_budget -= 1
+            f217_topics = parse_phpbb_forum_topics(f217_html)
+            for t in f217_topics:
+                low_t = t["title"].lower()
+                if "suosikkilista" in low_t:
+                    fav_topic = t
+                    continue
+                if t["tid"] not in seen_tids and t["replies"] >= 3 and any(
+                    k in low_t for k in ("big brother suomi live", "yleistä keskustelua kaudesta", "tehtävät", "liittoumat", "dramaattiset", "talo 2026")
+                ):
+                    queue_target(t, "thought")
+                    if len(targets) >= 4:
+                        break
+
+        # 3. f=259 (Asukkaat — pick top 5 most recently active housemate threads)
         if req_budget >= 3:
             f259_html = fetch_text("https://bbplaza.org/forum/viewforum.php?f=259", polite_bbplaza=True)
             req_budget -= 1
             f259_topics = parse_phpbb_forum_topics(f259_html)
-            for t in f259_topics[:4]:
-                headline_links.append({"title": f"Asukas: {t['title']} ({t['replies']} vast.)", "link": t["url"]})
             hm_topics = []
             for t in f259_topics:
                 key = t["title"].strip().lower()
-                if key in hm_by_lower and t["replies"] >= 3:
+                if key in hm_by_lower and t["replies"] >= 2:
                     hm_topics.append((t, hm_by_lower[key]))
-            # Sort by latest activity then replies
+            # Sort by latest post timestamp so threads with fresh chatter rotate to the front automatically
             hm_topics.sort(key=lambda pair: (pair[0].get("last_iso", ""), pair[0]["replies"]), reverse=True)
-            for t, (hm_id, hm_name) in hm_topics[:2]:
-                targets.append((t, "thought", hm_id, hm_name))
+            for t, (hm_id, hm_name) in hm_topics[:5]:
+                headline_links.append({"title": f"Asukas: {t['title']} ({t['replies']} vast.)", "link": t["url"]})
+                queue_target(t, "thought", hm_id, hm_name)
 
-        # Fetch last page of each selected target (respecting req_budget & 5.5s delay)
+        # Fetch last page of each queued thread
         for topic, kind, inh_id, inh_name in targets:
+            if req_budget <= 1 and fav_topic:
+                break
             if req_budget <= 0:
                 break
             start = (topic["replies"] // 22) * 22
@@ -444,7 +528,7 @@ def fetch_bbplaza_rich(matchers: list[tuple[str, str, re.Pattern]], now: datetim
                 req_budget -= 1
             except urllib.error.HTTPError as he:
                 if he.code == 429:
-                    status["note"] = "BB Plaza rajoitti pyyntöjä (429) — osa ketjuista haettiin."
+                    status["note"] = "BB Plaza 429-raja tuli vastaan — haettu osa ketjuista."
                     break
                 continue
             except Exception:
@@ -454,17 +538,17 @@ def fetch_bbplaza_rich(matchers: list[tuple[str, str, re.Pattern]], now: datetim
             for p in posts:
                 txt = p["text"]
                 word_count = len(txt.split())
-                if kind == "live" and len(txt) < 130:
+                if kind == "live" and (len(txt) < 55 or word_count < 7):
                     continue
-                if kind == "thought" and (len(txt) < 95 or word_count < 12):
+                if kind == "thought" and (len(txt) < 55 or word_count < 8):
                     continue
-                # Skip copy-pasted ranking lists in thought threads
-                if re.search(r"1\.\s+\S+.*2\.\s+\S+.*3\.\s+\S+", txt, re.DOTALL) and len(txt) < 260:
+                # Skip copy-pasted pure ranking lists in discussion threads
+                if re.search(r"1\.\s+\S+.*2\.\s+\S+.*3\.\s+\S+.*4\.\s+\S+", txt, re.DOTALL) and len(txt) < 320:
                     continue
 
                 hm_ids, hm_names = detect_housemates(txt, matchers, inh_id, inh_name)
                 age_h = max(0.1, (now - p["dt"]).total_seconds() / 3600.0)
-                excerpt = txt[:680].rstrip() + ("…" if len(txt) > 680 else "")
+                excerpt = txt[:720].rstrip() + ("…" if len(txt) > 720 else "")
                 rich_items.append(
                     {
                         "id": make_id("bbp", f"{p['pid']}"),
@@ -488,6 +572,25 @@ def fetch_bbplaza_rich(matchers: list[tuple[str, str, re.Pattern]], now: datetim
                     }
                 )
 
+        # Optional final request: Suosikkilistat (t=8820) for BB Plaza community barometer
+        if not fav_topic:
+            fav_topic = {"tid": 8820, "title": "Suosikkilistat 2026-2027", "replies": 22}
+        if fav_topic and req_budget >= 1:
+            try:
+                base_url = f"https://bbplaza.org/forum/viewtopic.php?t={fav_topic['tid']}"
+                p1_html = fetch_text(base_url, polite_bbplaza=True)
+                req_budget -= 1
+                fav_posts = parse_phpbb_posts(p1_html, fav_topic["title"], fav_topic["tid"])
+                starts = [int(x) for x in re.findall(r"start=(\d+)", p1_html)]
+                last_start = max(starts) if starts else 0
+                if last_start > 0 and req_budget >= 1:
+                    last_html = fetch_text(f"{base_url}&start={last_start}", polite_bbplaza=True)
+                    req_budget -= 1
+                    fav_posts.extend(parse_phpbb_posts(last_html, fav_topic["title"], fav_topic["tid"]))
+                plaza_barometer = parse_plaza_favorite_lists(fav_posts, housemates)
+            except Exception:
+                pass
+
         status["count"] = len(rich_items)
         status["ok"] = len(rich_items) > 0 or len(headline_links) > 0
         if not rich_items and not status["note"]:
@@ -497,13 +600,13 @@ def fetch_bbplaza_rich(matchers: list[tuple[str, str, re.Pattern]], now: datetim
     except Exception as exc:
         status["note"] = f"BB Plaza ei vastannut ({type(exc).__name__})."
 
-    return rich_items, headline_links, status
+    return rich_items, headline_links, status, plaza_barometer
 
 
 def fetch_fanisivut_rich(matchers: list[tuple[str, str, re.Pattern]], now: datetime) -> tuple[list[dict], list[dict], dict]:
     api_url = (
         "https://www.fanisivut.net/bigbrother/sbb/wp-json/wp/v2/posts"
-        "?categories=1179,1194&per_page=6&_fields=id,date_gmt,title,excerpt,content,categories,link"
+        "?categories=1179,1194&per_page=8&_fields=id,date_gmt,title,excerpt,content,categories,link"
     )
     rich_items: list[dict] = []
     headline_links: list[dict] = []
@@ -527,14 +630,13 @@ def fetch_fanisivut_rich(matchers: list[tuple[str, str, re.Pattern]], now: datet
             dt = parse_iso_dt((p.get("date_gmt") or "") + "Z") or now
             if title and link:
                 headline_links.append({"title": title, "link": link})
-            # Keep recent posts (within 7 days) as rich readable digests
             if (now - dt).total_seconds() > RETENTION_DAYS * 86400:
                 continue
             body_html = p.get("content", {}).get("rendered", "") or p.get("excerpt", {}).get("rendered", "")
             body_txt = html_to_clean_text(body_html)
             if not body_txt:
                 continue
-            excerpt = body_txt[:620].rstrip() + ("…" if len(body_txt) > 620 else "")
+            excerpt = body_txt[:650].rstrip() + ("…" if len(body_txt) > 650 else "")
             hm_ids, hm_names = detect_housemates(f"{title}\n{body_txt}", matchers)
             age_h = max(0.1, (now - dt).total_seconds() / 3600.0)
             rich_items.append(
@@ -583,14 +685,14 @@ def fetch_tappara_rich(matchers: list[tuple[str, str, re.Pattern]], now: datetim
         raw = fetch_text(api_url, accept="application/json")
         data = json.loads(raw)
         posts = data.get("post_stream", {}).get("posts", [])
-        for p in reversed(posts[-15:]):
+        for p in reversed(posts[-20:]):
             dt = parse_iso_dt(p.get("created_at", ""))
             if not dt or dt < SEASON_START_UTC:
                 continue
             cooked = p.get("cooked", "")
             no_quotes = strip_tag_blocks(cooked, "aside", attr_hint='class="[^"]*quote')
             txt = html_to_clean_text(no_quotes)
-            if len(txt) < 60:
+            if len(txt) < 40:
                 continue
             user = p.get("username", "käyttäjä")
             pnum = p.get("post_number", 1)
@@ -602,7 +704,7 @@ def fetch_tappara_rich(matchers: list[tuple[str, str, re.Pattern]], now: datetim
             replies = int(p.get("reply_count") or 0)
             hm_ids, hm_names = detect_housemates(txt, matchers)
             age_h = max(0.1, (now - dt).total_seconds() / 3600.0)
-            excerpt = txt[:560].rstrip() + ("…" if len(txt) > 560 else "")
+            excerpt = txt[:580].rstrip() + ("…" if len(txt) > 580 else "")
 
             headline_links.append({"title": f"Tappara.co #{pnum} ({user}): {txt[:90]}…", "link": link})
             rich_items.append(
@@ -630,7 +732,7 @@ def fetch_tappara_rich(matchers: list[tuple[str, str, re.Pattern]], now: datetim
         status["count"] = len(rich_items)
         status["ok"] = True
         if not rich_items:
-            status["note"] = "Ei uusia yli 60 merkin viestejä vielä."
+            status["note"] = "Ei uusia viestejä vielä."
     except Exception as exc:
         status["note"] = f"Tappara.co ei vastannut ({type(exc).__name__})."
     return rich_items, headline_links, status
@@ -645,6 +747,13 @@ def parse_rss_items(url: str, filter_bb: bool = False, limit: int = 8) -> list[d
         title = clean_inline(item.findtext("title") or "")
         link = (item.findtext("link") or "").strip()
         desc = clean_inline(item.findtext("description") or "")
+        pub_raw = (item.findtext("pubDate") or "").strip()
+        dt = None
+        if pub_raw:
+            try:
+                dt = parsedate_to_datetime(pub_raw).astimezone(TZ)
+            except Exception:
+                dt = None
         if not title or not link:
             continue
         if filter_bb and not is_bb_relevant(f"{title} {desc}"):
@@ -653,32 +762,61 @@ def parse_rss_items(url: str, filter_bb: bool = False, limit: int = 8) -> list[d
         if key in seen:
             continue
         seen.add(key)
-        out.append({"title": title[:140], "link": link, "desc": desc[:320]})
+        out.append({"title": title[:140], "link": link, "desc": desc[:380], "dt": dt})
         if len(out) >= limit:
             break
     return out
 
 
-def fetch_news_and_media() -> dict:
+def fetch_media_rich(matchers: list[tuple[str, str, re.Pattern]], now: datetime) -> tuple[list[dict], dict]:
     search_url = "https://news.google.com/search?q=%22Big+Brother+Suomi%22&hl=fi&gl=FI&ceid=FI:fi"
-    items: list[dict] = []
+    headline_items: list[dict] = []
+    rich_media_items: list[dict] = []
     seen: set[str] = set()
 
-    # IS & IL Viihde-RSS (fast, direct Finnish media)
-    for rss_url, suffix in (
-        ("https://www.is.fi/rss/viihde.xml", "IS"),
-        ("https://www.iltalehti.fi/rss/viihde.xml", "IL"),
+    for rss_url, source_label in (
+        ("https://www.is.fi/rss/viihde.xml", "Ilta-Sanomat"),
+        ("https://www.iltalehti.fi/rss/viihde.xml", "Iltalehti"),
     ):
         try:
-            for it in parse_rss_items(rss_url, filter_bb=True, limit=4):
+            for it in parse_rss_items(rss_url, filter_bb=True, limit=5):
                 key = it["title"].lower()
-                if key not in seen:
-                    seen.add(key)
-                    items.append({"title": f"{it['title']} ({suffix})", "link": it["link"]})
+                if key in seen:
+                    continue
+                seen.add(key)
+                headline_items.append({"title": f"{it['title']} ({source_label})", "link": it["link"]})
+                dt = it["dt"] or now
+                if dt < SEASON_START_UTC - timedelta(hours=24):
+                    continue
+                desc = it["desc"]
+                if len(desc) >= 40:
+                    hm_ids, hm_names = detect_housemates(f"{it['title']} {desc}", matchers)
+                    age_h = max(0.1, (now - dt).total_seconds() / 3600.0)
+                    rich_media_items.append(
+                        {
+                            "id": make_id("med", it["link"]),
+                            "kind": "digest",
+                            "sourceId": "media",
+                            "sourceName": source_label,
+                            "threadTitle": "Viihdeuutinen",
+                            "author": source_label,
+                            "url": it["link"],
+                            "isoTimestamp": dt.isoformat(timespec="seconds"),
+                            "displayTime": dt.strftime("%H:%M"),
+                            "displayDate": f"{dt.day}.{dt.month}.",
+                            "title": it["title"],
+                            "excerpt": desc,
+                            "charCount": len(desc),
+                            "metrics": {"likes": 0, "replies": 0},
+                            "rankScore": score_item("digest", desc, len(hm_ids), age_hours=age_h) - 6,
+                            "housemates": hm_ids,
+                            "housemateNames": hm_names,
+                            "suggestedEventTag": guess_event_tag(f"{it['title']} {desc}"),
+                        }
+                    )
         except Exception:
             pass
 
-    # Google News FI fallback/supplement
     try:
         g_url = (
             "https://news.google.com/rss/search?q="
@@ -689,34 +827,34 @@ def fetch_news_and_media() -> dict:
             key = it["title"].lower()
             if key not in seen:
                 seen.add(key)
-                items.append({"title": it["title"], "link": it["link"]})
+                headline_items.append({"title": it["title"], "link": it["link"]})
     except Exception:
         pass
 
-    return {
+    news_source = {
         "id": "gnews",
         "name": "Suomen uutiset (IS, IL, MTV)",
         "url": search_url,
-        "ok": bool(items),
-        "items": items[:8],
-        "note": "" if items else "Ei uusia uutisnostoja juuri nyt.",
+        "ok": bool(headline_items),
+        "items": headline_items[:8],
+        "note": "" if headline_items else "Ei uusia uutisnostoja juuri nyt.",
     }
+    return rich_media_items, news_source
 
 
 def get_slot_meta(now: datetime) -> dict:
     h = now.hour
     if h < 11:
-        return {"id": "morning", "label": "Aamukooste 08:00", "windowLabel": "yö & aamu", "windowHours": 9}
+        return {"id": "morning", "label": "Aamukooste", "windowLabel": "yö & aamu", "windowHours": 8}
     if h < 17:
-        return {"id": "midday", "label": "Päiväkatsaus 14:00", "windowLabel": "klo 08–14", "windowHours": 6}
+        return {"id": "midday", "label": "Päiväkatsaus", "windowLabel": "päivä", "windowHours": 6}
     if h < 21:
-        return {"id": "evening", "label": "Iltakooste 19:00", "windowLabel": "klo 14–19", "windowHours": 5}
-    return {"id": "night", "label": "Yökatsaus 23:30", "windowLabel": "ilta & lähetys", "windowHours": 5}
+        return {"id": "evening", "label": "Iltakooste", "windowLabel": "alkuilta", "windowHours": 4}
+    return {"id": "night", "label": "Yökatsaus", "windowLabel": "ilta & live", "windowHours": 4}
 
 
-def build_editorial_digest(now: datetime, slot: dict, all_items: list[dict], housemates: list[dict]) -> dict:
+def build_editorial_digest(now: datetime, slot: dict, all_items: list[dict], housemates: list[dict], plaza_barometer: dict | None) -> dict:
     hm_name_map = {h["id"]: h["name"] for h in housemates}
-    # Count housemate mentions in last 24h
     cutoff_24h = now - timedelta(hours=24)
     mention_counts: dict[str, int] = {}
     recent_items: list[dict] = []
@@ -728,20 +866,18 @@ def build_editorial_digest(now: datetime, slot: dict, all_items: list[dict], hou
                 mention_counts[hid] = mention_counts.get(hid, 0) + 1
 
     if not recent_items:
-        recent_items = all_items[:12]
+        recent_items = all_items[:20]
 
-    top_hms = sorted(mention_counts.items(), key=lambda kv: kv[1], reverse=True)[:4]
+    top_hms = sorted(mention_counts.items(), key=lambda kv: kv[1], reverse=True)[:5]
     top_hm_ids = [hid for hid, _ in top_hms if hid in hm_name_map]
     top_hm_names = [hm_name_map[hid] for hid in top_hm_ids]
 
-    # Pick lead Fanisivut digest + top live report + top thoughts for crisp bullet highlights
     fani_digests = [it for it in recent_items if it.get("sourceId") == "fanisivut"]
-    live_reports = sorted([it for it in recent_items if it.get("kind") == "live"], key=lambda x: x.get("rankScore", 0), reverse=True)
-    thoughts = sorted([it for it in recent_items if it.get("kind") == "thought"], key=lambda x: x.get("rankScore", 0), reverse=True)
+    live_reports = sorted([it for it in recent_items if it.get("kind") == "live"], key=lambda x: (x.get("rankScore", 0), x.get("isoTimestamp", "")), reverse=True)
+    thoughts = sorted([it for it in recent_items if it.get("kind") == "thought"], key=lambda x: (x.get("rankScore", 0), x.get("isoTimestamp", "")), reverse=True)
 
     if top_hm_names:
-        lead_names = ", ".join(top_hm_names[:3])
-        title = f"{slot['label']}: {lead_names} puhuttavat eniten foorumeilla"
+        title = f"{slot['label']}: {', '.join(top_hm_names[:3])} puhuttavat eniten foorumeilla"
     elif fani_digests:
         title = f"{slot['label']}: {fani_digests[0].get('title', 'BB-talon tuoreimmat käänteet')}"
     else:
@@ -751,18 +887,18 @@ def build_editorial_digest(now: datetime, slot: dict, all_items: list[dict], hou
     if fani_digests:
         first_para = (fani_digests[0].get("excerpt") or "").split("\n")[0].strip()
         if first_para:
-            summary_parts.append(first_para[:280].rstrip() + ("…" if len(first_para) > 280 else ""))
+            summary_parts.append(first_para[:260].rstrip() + ("…" if len(first_para) > 260 else ""))
     if top_hms:
-        buzz_str = ", ".join(f"{hm_name_map[hid]} ({cnt})" for hid, cnt in top_hms[:3] if hid in hm_name_map)
-        summary_parts.append(f"Viimeisen 24 tunnin eniten mainitut asukkaat foorumipoiminnoissa: {buzz_str}.")
-    if not summary_parts:
-        summary_parts.append(f"Kerätty {len(recent_items)} tuoretta foorumipoimintaa ja live-raporttia BB Plazalta, Fanisivuilta ja Tappara.co:sta.")
+        buzz_str = ", ".join(f"{hm_name_map[hid]} ({cnt})" for hid, cnt in top_hms[:4] if hid in hm_name_map)
+        summary_parts.append(f"Viimeisen 24 tunnin puhutuimmat asukkaat ({len(recent_items)} poimintaa): {buzz_str}.")
+    if plaza_barometer and plaza_barometer.get("ranking"):
+        top3_bar = ", ".join(r["name"] for r in plaza_barometer["ranking"][:3])
+        summary_parts.append(f"BB Plazan suosikkilistojen ({plaza_barometer['listCount']} listaa) kärkikolmikko juuri nyt: {top3_bar}.")
 
     highlights: list[str] = []
-    if live_reports:
-        lr = live_reports[0]
+    for lr in live_reports[:2]:
         snippet = lr["excerpt"].replace("\n", " ")[:185].rstrip()
-        highlights.append(f"Live 24/7 ({lr['author']} / {lr['threadTitle']}): {snippet}…")
+        highlights.append(f"Live 24/7 ({lr['author']} · {lr['threadTitle']}): {snippet}…")
     for th in thoughts[:3]:
         snippet = th["excerpt"].replace("\n", " ")[:175].rstrip()
         highlights.append(f"{th['sourceName']} ({th['author']} · {th['threadTitle']}): {snippet}…")
@@ -779,13 +915,13 @@ def build_editorial_digest(now: datetime, slot: dict, all_items: list[dict], hou
     return {
         "id": digest_id,
         "date": f"{now.day}.{now.month}.{now.year}",
-        "slotLabel": slot["label"],
+        "slotLabel": f"{slot['label']} ({now.strftime('%H:%M')})",
         "isoTimestamp": now.isoformat(timespec="seconds"),
         "windowLabel": slot["windowLabel"],
         "isLead": True,
         "title": title,
         "summary": " ".join(summary_parts),
-        "highlights": highlights[:4],
+        "highlights": highlights[:5],
         "housemates": top_hm_ids,
         "sources": sources_used,
     }
@@ -808,13 +944,11 @@ def main() -> int:
     housemates = load_housemates()
     matchers = build_housemate_matchers(housemates)
 
-    # Fetch rich content from all verified live sources
     fani_items, fani_links, fani_status = fetch_fanisivut_rich(matchers, now)
     tap_items, tap_links, tap_status = fetch_tappara_rich(matchers, now)
-    bbp_items, bbp_links, bbp_status = fetch_bbplaza_rich(matchers, now)
-    news_source = fetch_news_and_media()
+    media_items, news_source = fetch_media_rich(matchers, now)
+    bbp_items, bbp_links, bbp_status, plaza_barometer = fetch_bbplaza_rich(matchers, housemates, now)
 
-    # Merge with existing 7-day rolling items so historical highlights & past slots stay available
     existing = load_existing_digests_file()
     cutoff = now - timedelta(days=RETENTION_DAYS)
 
@@ -824,17 +958,19 @@ def main() -> int:
         if dt and dt >= cutoff:
             merged_items_by_id[old["id"]] = old
 
-    for fresh in fani_items + bbp_items + tap_items:
+    for fresh in fani_items + bbp_items + tap_items + media_items:
         merged_items_by_id[fresh["id"]] = fresh
 
     all_items = sorted(
         merged_items_by_id.values(),
         key=lambda x: (x.get("isoTimestamp", ""), x.get("rankScore", 0)),
         reverse=True,
-    )[:100]
+    )[:MAX_STORED_ITEMS]
 
-    # Build/update current slot editorial digest & retain last 16 slots
-    new_digest = build_editorial_digest(now, slot, all_items, housemates)
+    if not plaza_barometer and existing.get("plazaBarometer"):
+        plaza_barometer = existing["plazaBarometer"]
+
+    new_digest = build_editorial_digest(now, slot, all_items, housemates, plaza_barometer)
     digests_by_id: dict[str, dict] = {}
     for old_d in existing.get("digests") or []:
         dt = parse_iso_dt(old_d.get("isoTimestamp", ""))
@@ -846,19 +982,21 @@ def main() -> int:
     if all_digests:
         all_digests[0]["isLead"] = True
 
+    media_status = {
+        "id": "media",
+        "name": "IS & IL Viihde",
+        "url": "https://www.is.fi/aihe/big-brother/",
+        "ok": len(media_items) > 0,
+        "count": len(media_items),
+        "mode": "rss",
+        "note": "",
+    }
+
     source_status = [
         bbp_status,
         fani_status,
         tap_status,
-        {
-            "id": "reddit",
-            "name": "Reddit r/Suomi",
-            "url": "https://www.reddit.com/r/Suomi/search/?q=Big%20Brother&restrict_sr=1&sort=new",
-            "ok": False,
-            "count": 0,
-            "mode": "manual",
-            "note": "Reddit rajoittaa bottihakua — avaa suoraan tai liitä + Oma poiminta -napista.",
-        },
+        media_status,
         {
             "id": "ylilauta",
             "name": "Ylilauta /tv",
@@ -877,12 +1015,12 @@ def main() -> int:
         "timezone": "Europe/Helsinki",
         "slot": slot,
         "retentionDays": RETENTION_DAYS,
+        "plazaBarometer": plaza_barometer,
         "digests": all_digests,
         "items": all_items,
         "sourceStatus": source_status,
     }
 
-    # Backwards-compatible live-forums.json for Tab 6 ("Mitä missasin?")
     live_payload = {
         "fetchedAt": fetched_at,
         "slot": slot["label"],
@@ -929,10 +1067,12 @@ def main() -> int:
     DIGEST_OUT.write_text(json.dumps(digest_payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     LIVE_OUT.write_text(json.dumps(live_payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
+    bar_n = plaza_barometer["listCount"] if plaza_barometer else 0
     print(
         f"Updated forum-digests.json & live-forums.json: {fetched_at} | "
         f"{len(all_digests)} digests | {len(all_items)} rich items "
-        f"(BB Plaza={bbp_status['count']}, Fanisivut={fani_status['count']}, Tappara={tap_status['count']})"
+        f"(BB Plaza={bbp_status['count']}, Fanisivut={fani_status['count']}, "
+        f"Tappara={tap_status['count']}, Media={len(media_items)}, Barometer={bar_n} lists)"
     )
     return 0
 

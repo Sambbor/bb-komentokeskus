@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BB-komentokeskus — Big Brother Suomi 2026–2027</title>
   <meta name="description" content="Big Brother Suomi 2026–2027 -komentokeskus: BB-asukasseinä valokuvilla, suhdekartta Selkäänpuukotus-tutkalla, nimeämismatriisi, tapahtumaloki ja automaattisesti päivittyvä Mitä missasin -foorumisyöte." />
-  <link rel="stylesheet" href="styles.css?v=20261227c" />
+  <link rel="stylesheet" href="styles.css?v=20261227d" />
 </head>
 <body>
   <div class="app-shell">
@@ -174,7 +174,7 @@
         <div class="panel-header">
           <div>
             <h2>Foorumi &amp; Mietteet</h2>
-            <p class="muted panel-desc">Luettavat koosteet, live-raportit ja parhaat mietteet suomalaisilta BB-foorumeilta (BB Plaza, Fanisivut, Tappara.co, Reddit &amp; omat Ylilauta-poiminnat). Automaattipäivitys 4×/pv.</p>
+            <p class="muted panel-desc">Luettavat koosteet, 24/7-live-raportit, asukasketjujen parhaat mietteet ja BB Plazan suosikkibarometri. Automaattipäivitys ~2 h välein (08:00–00:30).</p>
           </div>
           <div class="panel-actions">
             <span class="digest-stamp-pill" id="digest-fetch-stamp">Ladataan koosteita...</span>
@@ -186,7 +186,7 @@
         <!-- Päivän pääkoosteet (Editorial Digests) -->
         <div id="digest-hero-wrap" class="digest-hero-wrap"></div>
 
-        <!-- 2-palstainen studioasetelma: vasemmalla mietteet, oikealla asukaspulssi & leikekirja -->
+        <!-- 2-palstainen studioasetelma: vasemmalla mietteet, oikealla asukaspulssi, barometri & leikekirja -->
         <div class="forums-layout">
           <div class="forums-main-col">
             <!-- Käsin lisättävä pikapoiminta (esim. Ylilauta /tv tai BB Plaza) -->
@@ -229,9 +229,9 @@
             <div class="forum-controls-bar">
               <div class="segmented" id="forum-kind-filter">
                 <button type="button" class="seg-btn active" data-fkind="all">Kaikki</button>
-                <button type="button" class="seg-btn" data-fkind="digest">Koosteet</button>
                 <button type="button" class="seg-btn" data-fkind="thought">Mietteet</button>
-                <button type="button" class="seg-btn" data-fkind="live">Live-raportit</button>
+                <button type="button" class="seg-btn" data-fkind="live">Live 24/7</button>
+                <button type="button" class="seg-btn" data-fkind="digest">Koosteet</button>
                 <button type="button" class="seg-btn" data-fkind="gems">★ Helmet (<span id="gems-tab-count">0</span>)</button>
               </div>
               <div class="forum-controls-right">
@@ -240,12 +240,12 @@
                   <option value="bbplaza">BB Plaza</option>
                   <option value="fanisivut">Fanisivut</option>
                   <option value="tappara">Tappara.co</option>
-                  <option value="reddit">Reddit</option>
+                  <option value="media">IS &amp; IL</option>
                   <option value="clip">Omat poiminnat</option>
                 </select>
                 <select id="forum-sort-select" class="select select-xs" title="Järjestys">
-                  <option value="best">Parhaat ensin</option>
                   <option value="newest">Uusimmat ensin</option>
+                  <option value="best">Parhaat ensin</option>
                 </select>
                 <input type="search" id="forum-search" class="input input-sm" placeholder="Hae mietteistä (/)" />
               </div>
@@ -253,6 +253,7 @@
 
             <div id="forum-active-hm-bar" class="active-hm-filter-bar hidden"></div>
             <div id="forum-feed" class="forum-feed"></div>
+            <button type="button" class="btn btn-secondary btn-sm hidden" id="btn-forum-load-more" style="width:100%;margin-top:10px">Näytä lisää viestejä</button>
           </div>
 
           <aside class="side-column">
@@ -271,6 +272,16 @@
               <button type="button" class="btn btn-ghost btn-xs hidden" id="btn-buzz-show-all" style="width:100%;margin-top:7px">Näytä kaikki 14</button>
             </div>
 
+            <!-- BB Plaza Suosikkibarometri -->
+            <div class="surface-box hidden" id="plaza-barometer-box">
+              <div class="surface-header">
+                <h3>🏆 BB Plaza -barometri</h3>
+                <a class="muted text-xs" id="plaza-barometer-meta" href="https://bbplaza.org/forum/viewtopic.php?t=8820" target="_blank" rel="noopener" style="text-decoration:none">Suosikkilistat ↗</a>
+              </div>
+              <p class="muted text-xs" style="margin:0 0 8px">Foorumin suosikkilistojen yhteistulos vs. oma rankingisi.</p>
+              <div id="plaza-barometer-list" class="buzz-list"></div>
+            </div>
+
             <!-- Oma leikekirja (Tallennetut helmet) -->
             <div class="surface-box">
               <div class="surface-header">
@@ -285,7 +296,7 @@
             <div class="surface-box">
               <div class="surface-header">
                 <h3>Lähteet &amp; tila</h3>
-                <span class="muted text-xs">4×/pv</span>
+                <span class="muted text-xs">~2 h välein</span>
               </div>
               <div id="forum-source-status" class="source-status-pills"></div>
             </div>
@@ -490,6 +501,6 @@
   <!-- TOAST -->
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=20261227c"></script>
+  <script src="app.js?v=20261227d"></script>
 </body>
 </html>

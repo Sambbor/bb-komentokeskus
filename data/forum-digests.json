@@ -1,32 +1,152 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "27.12.2026 klo 23:25",
-  "isoTimestamp": "2026-12-27T23:25:11+02:00",
+  "generatedAt": "27.12.2026 klo 23:36",
+  "isoTimestamp": "2026-12-27T23:36:34+02:00",
   "timezone": "Europe/Helsinki",
   "slot": {
     "id": "night",
-    "label": "Yökatsaus 23:30",
-    "windowLabel": "ilta & lähetys",
-    "windowHours": 5
+    "label": "Yökatsaus",
+    "windowLabel": "ilta & live",
+    "windowHours": 4
   },
   "retentionDays": 7,
+  "plazaBarometer": {
+    "listCount": 11,
+    "url": "https://bbplaza.org/forum/viewtopic.php?t=8820",
+    "ranking": [
+      {
+        "id": "hm_emma",
+        "name": "Emma",
+        "points": 129,
+        "avgRank": 3.3,
+        "firstPlaces": 5,
+        "votes": 11
+      },
+      {
+        "id": "hm_antti",
+        "name": "Antti",
+        "points": 117,
+        "avgRank": 4.4,
+        "firstPlaces": 0,
+        "votes": 11
+      },
+      {
+        "id": "hm_luka",
+        "name": "Luka",
+        "points": 110,
+        "avgRank": 5.0,
+        "firstPlaces": 2,
+        "votes": 11
+      },
+      {
+        "id": "hm_essi",
+        "name": "Essi",
+        "points": 96,
+        "avgRank": 6.3,
+        "firstPlaces": 0,
+        "votes": 11
+      },
+      {
+        "id": "hm_ari_jussi",
+        "name": "Ari-Jussi",
+        "points": 86,
+        "avgRank": 7.2,
+        "firstPlaces": 0,
+        "votes": 11
+      },
+      {
+        "id": "hm_zinna",
+        "name": "Zinna",
+        "points": 82,
+        "avgRank": 7.5,
+        "firstPlaces": 0,
+        "votes": 11
+      },
+      {
+        "id": "hm_elsa",
+        "name": "Elsa",
+        "points": 81,
+        "avgRank": 7.6,
+        "firstPlaces": 1,
+        "votes": 11
+      },
+      {
+        "id": "hm_iris",
+        "name": "Iris",
+        "points": 75,
+        "avgRank": 8.2,
+        "firstPlaces": 0,
+        "votes": 11
+      },
+      {
+        "id": "hm_cherno",
+        "name": "Cherno",
+        "points": 73,
+        "avgRank": 8.4,
+        "firstPlaces": 1,
+        "votes": 11
+      },
+      {
+        "id": "hm_ville_markus",
+        "name": "Ville-Markus",
+        "points": 72,
+        "avgRank": 8.5,
+        "firstPlaces": 0,
+        "votes": 11
+      },
+      {
+        "id": "hm_tuulia",
+        "name": "Tuulia",
+        "points": 69,
+        "avgRank": 8.7,
+        "firstPlaces": 0,
+        "votes": 11
+      },
+      {
+        "id": "hm_heidi",
+        "name": "Heidi",
+        "points": 63,
+        "avgRank": 9.3,
+        "firstPlaces": 1,
+        "votes": 11
+      },
+      {
+        "id": "hm_nooa",
+        "name": "Nooa",
+        "points": 49,
+        "avgRank": 10.5,
+        "firstPlaces": 1,
+        "votes": 11
+      },
+      {
+        "id": "hm_kristofer",
+        "name": "Kristofer",
+        "points": 49,
+        "avgRank": 8.0,
+        "firstPlaces": 0,
+        "votes": 7
+      }
+    ]
+  },
   "digests": [
     {
       "id": "dg_2026-12-27_night",
       "date": "27.12.2026",
-      "slotLabel": "Yökatsaus 23:30",
-      "isoTimestamp": "2026-12-27T23:25:11+02:00",
-      "windowLabel": "ilta & lähetys",
+      "slotLabel": "Yökatsaus (23:38)",
+      "isoTimestamp": "2026-12-27T23:38:28+02:00",
+      "windowLabel": "ilta & live",
       "isLead": true,
-      "title": "Yökatsaus 23:30: Emma, Iris, Tuulia puhuttavat eniten foorumeilla",
-      "summary": "Big Brother on palannut kotiin, kun 16. BB-kausi käynnistyi MTV:llä. Tänä iltana BB-taloon muutti 14 uutta asukasta kahdeksan viikkoa kestävän kaudelle. Viimeisen 24 tunnin eniten mainitut asukkaat foorumipoiminnoissa: Emma (9), Iris (4), Tuulia (3).",
+      "title": "Yökatsaus: Nooa, Emma, Iris puhuttavat eniten foorumeilla",
+      "summary": "Big Brother on palannut kotiin, kun 16. BB-kausi käynnistyi MTV:llä. Tänä iltana BB-taloon muutti 14 uutta asukasta kahdeksan viikkoa kestävän kaudelle. Viimeisen 24 tunnin puhutuimmat asukkaat (71 poimintaa): Nooa (18), Emma (9), Iris (6), Tuulia (4). BB Plazan suosikkilistojen (11 listaa) kärkikolmikko juuri nyt: Emma, Antti, Luka.",
       "highlights": [
-        "Live 24/7 (Paphiopedilum / Päivä 1): 22:57 DC2 Ruokailun lomassa puhuvat mitkä ennakkotiedoista liittyvät kehenkin. Tuulia muistelee että olisi se joka sanoi rakastavansa alastomuutta, mutta ei muista ihan varmaksi. Emma o…",
+        "Live 24/7 (Paphiopedilum · Päivä 1): 22:57 DC2 Ruokailun lomassa puhuvat mitkä ennakkotiedoista liittyvät kehenkin. Tuulia muistelee että olisi se joka sanoi rakastavansa alastomuutta, mutta ei muista ihan varmaksi. Emma o…",
+        "Live 24/7 (Paphiopedilum · Päivä 1): 22:32 DC2 Tuulia lukee puutarhaan tulleen postin. Katsojat äänestävät viikkotehtävän onnistumisesta. Mikäli viikkotehtävä onnistuu on voittobudjetti 500 euroa, epäonnistuessa 50 euroa.…",
+        "BB Plaza (Tirkka · Nooa): Tällä on varmaan pakko olla ADHD kun on niin moottoriturpa. Vaikuttaa aluksi ihan kivalta mutta käy varmasti pidemmän päälle tosi raskaaksi kuunneltavaksi.…",
         "BB Plaza (Nyymi · Iris): En äänestänyt häntä siitä syystä, että esittelyssä vaikutti päällepäsmäriltä. Ei ole kuitenkaan vielä alkanut talossa ärsyttämään, vaan vaikuttaa ihan mukavalta joten saa mult…",
-        "BB Plaza (Risto · Emma): Ekan illan perusteella ykkösenä mun listalla, mutta ton karvahatun vois heittää jordaaniin. Bb-Kristiina vibat aika vahvat, ehkä vain mun mielessä mutta anyway. Siks varmaan t…",
         "BB Plaza (Claude Greengrass · Iris): Näin viiskymppisenä ukkona, ulkoisestikin kaunis Iris on kyllä näin alkuun ainakin, käytökseltään ja olemukseltaan hurmaava nainen. Huh huh, toivottavasti ei paljastu vittumai…"
       ],
       "housemates": [
+        "hm_nooa",
         "hm_emma",
         "hm_iris",
         "hm_tuulia",
@@ -47,6 +167,83 @@
     }
   ],
   "items": [
+    {
+      "id": "bbp_d9828ae75c7b",
+      "kind": "live",
+      "sourceId": "bbplaza",
+      "sourceName": "BB Plaza",
+      "threadTitle": "Päivä 1",
+      "author": "Paphiopedilum",
+      "url": "https://bbplaza.org/forum/viewtopic.php?p=803387#p803387",
+      "isoTimestamp": "2026-12-27T23:34:05+02:00",
+      "displayTime": "23:34",
+      "displayDate": "27.12.",
+      "title": "",
+      "excerpt": "23:04 DC2\nTuulia on puutarhan ainut äiti. Hänellä on kolme lasta, yläastelainen, eskarilainen ja neljä vuotias.",
+      "charCount": 111,
+      "metrics": {
+        "likes": 0,
+        "replies": 0
+      },
+      "rankScore": 86,
+      "housemates": [
+        "hm_tuulia"
+      ],
+      "housemateNames": [
+        "Tuulia"
+      ],
+      "suggestedEventTag": "muu"
+    },
+    {
+      "id": "bbp_6e872811a16b",
+      "kind": "thought",
+      "sourceId": "bbplaza",
+      "sourceName": "BB Plaza",
+      "threadTitle": "Nooa",
+      "author": "Claude Greengrass",
+      "url": "https://bbplaza.org/forum/viewtopic.php?p=803386#p803386",
+      "isoTimestamp": "2026-12-27T23:30:35+02:00",
+      "displayTime": "23:30",
+      "displayDate": "27.12.",
+      "title": "",
+      "excerpt": "Joko tämä vihdoin pääsi yli tuosta glitter-kahvimukista, on huutanut tuosta jo monta kertaa? BB jo vähän ojensi, kun alkoi hyppiä pöydällä. On perkele raskas ihminen.",
+      "charCount": 166,
+      "metrics": {
+        "likes": 0,
+        "replies": 0
+      },
+      "rankScore": 76,
+      "housemates": [
+        "hm_nooa"
+      ],
+      "housemateNames": [
+        "Nooa"
+      ],
+      "suggestedEventTag": "muu"
+    },
+    {
+      "id": "bbp_e1f0cadabcaa",
+      "kind": "thought",
+      "sourceId": "bbplaza",
+      "sourceName": "BB Plaza",
+      "threadTitle": "Talo 2026-2027",
+      "author": "Maxxer",
+      "url": "https://bbplaza.org/forum/viewtopic.php?p=803383#p803383",
+      "isoTimestamp": "2026-12-27T23:26:32+02:00",
+      "displayTime": "23:26",
+      "displayDate": "27.12.",
+      "title": "",
+      "excerpt": "kyllä siellä piha on.\nJa muutoin talosta täytyy sanoa että eka vaikutelma noista ennakkoklipeistä oli aika negatiivinen mutta nyt hetken katsoneena niin alan lämmetä. Tykkään miten \"tilavaa\" tuolla on, ei ollenkaan sellainen ahdas \"sokkelo\" kuin vaikka Redin talo oli. Avo-kylppäri myös kiva, sis ei ovia siihen huoneeseen vaikka siellä sitten vessakopit on.",
+      "charCount": 358,
+      "metrics": {
+        "likes": 0,
+        "replies": 0
+      },
+      "rankScore": 75,
+      "housemates": [],
+      "housemateNames": [],
+      "suggestedEventTag": "muu"
+    },
     {
       "id": "bbp_fe5e4d0cd0bb",
       "kind": "live",
@@ -83,6 +280,56 @@
       "suggestedEventTag": "muu"
     },
     {
+      "id": "bbp_43105dcabb86",
+      "kind": "thought",
+      "sourceId": "bbplaza",
+      "sourceName": "BB Plaza",
+      "threadTitle": "Iris",
+      "author": "taivaanvuohi",
+      "url": "https://bbplaza.org/forum/viewtopic.php?p=803379#p803379",
+      "isoTimestamp": "2026-12-27T23:23:40+02:00",
+      "displayTime": "23:23",
+      "displayDate": "27.12.",
+      "title": "",
+      "excerpt": "Tekoreipas eläkeläinen, esittelyssä, todellisuudessa taitaa hävitä tapettiin.\nOuto fiba.",
+      "charCount": 88,
+      "metrics": {
+        "likes": 0,
+        "replies": 0
+      },
+      "rankScore": 64,
+      "housemates": [
+        "hm_iris"
+      ],
+      "housemateNames": [
+        "Iris"
+      ],
+      "suggestedEventTag": "muu"
+    },
+    {
+      "id": "bbp_8a1a231ee6b4",
+      "kind": "thought",
+      "sourceId": "bbplaza",
+      "sourceName": "BB Plaza",
+      "threadTitle": "Talo 2026-2027",
+      "author": "Tirkka",
+      "url": "https://bbplaza.org/forum/viewtopic.php?p=803375#p803375",
+      "isoTimestamp": "2026-12-27T23:19:50+02:00",
+      "displayTime": "23:19",
+      "displayDate": "27.12.",
+      "title": "",
+      "excerpt": "Kyllä siellä ainakin piirrustusten mukaan pitäisi olla myös ulkopiha. Niissä piirrustuksissahan oli mainittukin että talossa on sisäpiha. Varmastikin juuri tehtäviä varten tarkoitettu.",
+      "charCount": 184,
+      "metrics": {
+        "likes": 0,
+        "replies": 0
+      },
+      "rankScore": 72,
+      "housemates": [],
+      "housemateNames": [],
+      "suggestedEventTag": "muu"
+    },
+    {
       "id": "bbp_25bf2b9b1ca0",
       "kind": "thought",
       "sourceId": "bbplaza",
@@ -100,7 +347,7 @@
         "likes": 0,
         "replies": 0
       },
-      "rankScore": 77,
+      "rankScore": 79,
       "housemates": [
         "hm_iris"
       ],
@@ -137,6 +384,29 @@
       "suggestedEventTag": "muu"
     },
     {
+      "id": "bbp_80cb5e15e93c",
+      "kind": "thought",
+      "sourceId": "bbplaza",
+      "sourceName": "BB Plaza",
+      "threadTitle": "Talo 2026-2027",
+      "author": "mrj",
+      "url": "https://bbplaza.org/forum/viewtopic.php?p=803356#p803356",
+      "isoTimestamp": "2026-12-27T22:57:38+02:00",
+      "displayTime": "22:57",
+      "displayDate": "27.12.",
+      "title": "",
+      "excerpt": "Talossa siis ei ole \"pihaa\" ollenkaa, tuo puutarha on myös sisätilassa.. pettymys, \"talvikausi\" ollaaan sisällä",
+      "charCount": 111,
+      "metrics": {
+        "likes": 0,
+        "replies": 0
+      },
+      "rankScore": 60,
+      "housemates": [],
+      "housemateNames": [],
+      "suggestedEventTag": "muu"
+    },
+    {
       "id": "bbp_52ae72ff9859",
       "kind": "live",
       "sourceId": "bbplaza",
@@ -148,7 +418,7 @@
       "displayTime": "22:53",
       "displayDate": "27.12.",
       "title": "",
-      "excerpt": "22:32 DC2\nTuulia lukee puutarhaan tulleen postin.\nKatsojat äänestävät viikkotehtävän onnistumisesta.\nMikäli viikkotehtävä onnistuu on voittobudjetti 500 euroa, epäonnistuessa 50 euroa.\nPuutarhan porukka toimii lavasterakentajina, itselleen ja talon porukalle, heidän toiveiden mukaisesti. Lavastepaja on tehtäväalueella.\nTalon porukka toimii puvustajina, joille puutarhan porukka voi esittää toiveitaan.\nTeemat: keskiajan turnajaiset, vuodenvaihteen autokorjaamokomedia, seitsenpäisen miehen puhe, verkkomysteeri kabareen keinoin, riemukkaat rivitanssit ja hedelmäsalaattiperformanssi.\nUusi vuosi vaihtuu eripuolilla maailmaa tunnin välein joten juhlaseremoniat toteutetaan torsta…",
+      "excerpt": "22:32 DC2\nTuulia lukee puutarhaan tulleen postin.\nKatsojat äänestävät viikkotehtävän onnistumisesta.\nMikäli viikkotehtävä onnistuu on voittobudjetti 500 euroa, epäonnistuessa 50 euroa.\nPuutarhan porukka toimii lavasterakentajina, itselleen ja talon porukalle, heidän toiveiden mukaisesti. Lavastepaja on tehtäväalueella.\nTalon porukka toimii puvustajina, joille puutarhan porukka voi esittää toiveitaan.\nTeemat: keskiajan turnajaiset, vuodenvaihteen autokorjaamokomedia, seitsenpäisen miehen puhe, verkkomysteeri kabareen keinoin, riemukkaat rivitanssit ja hedelmäsalaattiperformanssi.\nUusi vuosi vaihtuu eripuolilla maailmaa tunnin välein joten juhlaseremoniat toteutetaan torstaina tasatunnein. Joka toinen seremonia o…",
       "charCount": 1045,
       "metrics": {
         "likes": 0,
@@ -164,6 +434,102 @@
         "Luka"
       ],
       "suggestedEventTag": "tehtava"
+    },
+    {
+      "id": "bbp_1b0a985babee",
+      "kind": "live",
+      "sourceId": "bbplaza",
+      "sourceName": "BB Plaza",
+      "threadTitle": "Päivä 1",
+      "author": "Kokona11",
+      "url": "https://bbplaza.org/forum/viewtopic.php?p=803342#p803342",
+      "isoTimestamp": "2026-12-27T22:45:30+02:00",
+      "displayTime": "22:45",
+      "displayDate": "27.12.",
+      "title": "",
+      "excerpt": "Kello 22:45:\nBig Brother pyysi Elsaa päiväkirjahuoneeseen kamerassa 1",
+      "charCount": 69,
+      "metrics": {
+        "likes": 0,
+        "replies": 0
+      },
+      "rankScore": 76,
+      "housemates": [
+        "hm_elsa"
+      ],
+      "housemateNames": [
+        "Elsa"
+      ],
+      "suggestedEventTag": "muu"
+    },
+    {
+      "id": "bbp_290a53ac3d79",
+      "kind": "thought",
+      "sourceId": "bbplaza",
+      "sourceName": "BB Plaza",
+      "threadTitle": "Big Brother Suomi Live",
+      "author": "LuckyTheFox",
+      "url": "https://bbplaza.org/forum/viewtopic.php?p=803341#p803341",
+      "isoTimestamp": "2026-12-27T22:45:11+02:00",
+      "displayTime": "22:45",
+      "displayDate": "27.12.",
+      "title": "",
+      "excerpt": "Olisi jäänyt edelliskausien asukkailla naurut nauramatta jos Sami Aaltosen Comic Sans -ääni oltaisiin tekoälysuodatettu uskottavammaksi.",
+      "charCount": 136,
+      "metrics": {
+        "likes": 0,
+        "replies": 0
+      },
+      "rankScore": 72,
+      "housemates": [],
+      "housemateNames": [],
+      "suggestedEventTag": "hauska"
+    },
+    {
+      "id": "bbp_d76f08220015",
+      "kind": "thought",
+      "sourceId": "bbplaza",
+      "sourceName": "BB Plaza",
+      "threadTitle": "Big Brother Suomi Live",
+      "author": "knocker",
+      "url": "https://bbplaza.org/forum/viewtopic.php?p=803339#p803339",
+      "isoTimestamp": "2026-12-27T22:42:33+02:00",
+      "displayTime": "22:42",
+      "displayDate": "27.12.",
+      "title": "",
+      "excerpt": "Eka rthmä meni jo tehtäväalueelle pankomaan rekvisiittaa. Ja sitä on paljon",
+      "charCount": 75,
+      "metrics": {
+        "likes": 0,
+        "replies": 0
+      },
+      "rankScore": 60,
+      "housemates": [],
+      "housemateNames": [],
+      "suggestedEventTag": "tehtava"
+    },
+    {
+      "id": "med_cc3693f383be",
+      "kind": "digest",
+      "sourceId": "media",
+      "sourceName": "Iltalehti",
+      "threadTitle": "Viihdeuutinen",
+      "author": "Iltalehti",
+      "url": "https://www.iltalehti.fi/tv-ja-leffat/a/397199a1-e723-4ccf-b5d5-77120a8cf776?utm_source=rss",
+      "isoTimestamp": "2026-12-27T22:36:39+02:00",
+      "displayTime": "22:36",
+      "displayDate": "27.12.",
+      "title": "Yksi asukas jakoi katsojat rajusti kahtia – ”Ulos sunnuntaina”",
+      "excerpt": "Kolme asukasta erottuivat hyvin katsojien kommenteissa somealustoilla. Big Brother Suomi -ohjelman ensimmäinen jakso on saanut suomalaiset näppäimistöjen äärelle ja someen. BB-talon 14 uutta asukasta ovat herättäneet erilaisia mielipiteitä ohjelman katsojissa. Katsojavalinnat ovat saaneet kehuja niin Jodel-alustalla, Vauva.fi -sivustolla kuin Big Brother Suomi -ohjelman Faceboo",
+      "charCount": 380,
+      "metrics": {
+        "likes": 0,
+        "replies": 0
+      },
+      "rankScore": 84,
+      "housemates": [],
+      "housemateNames": [],
+      "suggestedEventTag": "muu"
     },
     {
       "id": "bbp_d76db2dd23e3",
@@ -183,13 +549,109 @@
         "likes": 0,
         "replies": 0
       },
-      "rankScore": 77,
+      "rankScore": 79,
       "housemates": [
         "hm_iris"
       ],
       "housemateNames": [
         "Iris"
       ],
+      "suggestedEventTag": "muu"
+    },
+    {
+      "id": "bbp_1feb72905aa4",
+      "kind": "thought",
+      "sourceId": "bbplaza",
+      "sourceName": "BB Plaza",
+      "threadTitle": "Big Brother Suomi Live",
+      "author": "Tirkka",
+      "url": "https://bbplaza.org/forum/viewtopic.php?p=803331#p803331",
+      "isoTimestamp": "2026-12-27T22:31:10+02:00",
+      "displayTime": "22:31",
+      "displayDate": "27.12.",
+      "title": "",
+      "excerpt": "No ilmankos kuulosti ihan Sami Kuroselta. Ihmettelin vähän että missäs vaiheessa hän on hypännyt maikkarin kelkkaan",
+      "charCount": 115,
+      "metrics": {
+        "likes": 0,
+        "replies": 0
+      },
+      "rankScore": 60,
+      "housemates": [],
+      "housemateNames": [],
+      "suggestedEventTag": "muu"
+    },
+    {
+      "id": "bbp_6f18eec80823",
+      "kind": "live",
+      "sourceId": "bbplaza",
+      "sourceName": "BB Plaza",
+      "threadTitle": "Päivä 1",
+      "author": "Kokona11",
+      "url": "https://bbplaza.org/forum/viewtopic.php?p=803330#p803330",
+      "isoTimestamp": "2026-12-27T22:30:11+02:00",
+      "displayTime": "22:30",
+      "displayDate": "27.12.",
+      "title": "",
+      "excerpt": "Kello 22:29\nBig Brother kuulutti kamerassa 2 (ulkoalueelle) että teille on postia",
+      "charCount": 81,
+      "metrics": {
+        "likes": 0,
+        "replies": 0
+      },
+      "rankScore": 78,
+      "housemates": [],
+      "housemateNames": [],
+      "suggestedEventTag": "tehtava"
+    },
+    {
+      "id": "bbp_367c523141f5",
+      "kind": "thought",
+      "sourceId": "bbplaza",
+      "sourceName": "BB Plaza",
+      "threadTitle": "Nooa",
+      "author": "Nyymi",
+      "url": "https://bbplaza.org/forum/viewtopic.php?p=803329#p803329",
+      "isoTimestamp": "2026-12-27T22:30:08+02:00",
+      "displayTime": "22:30",
+      "displayDate": "27.12.",
+      "title": "",
+      "excerpt": "Onneksi rauhottui vähän. Aluksi ajattelin että nyt on ADHD lääkkeet jääneet ottamatta ( itselläni on ADHD joten rohkenen näin sanoa ) mutta saattoi olla joku jännityshepuli.\nErikoinen kaveri kun nukkuu vain 3h yössä. Se on kyllä todella vähän. Jännä seurata, pystyykö talossa enempää nukkumaan.\nErikoista myös että aikoo käydä suihkussa sukat jalassa. Onpahan kunnolla erilainen henkilö. Laitoin kolmosen alkuun.",
+      "charCount": 412,
+      "metrics": {
+        "likes": 0,
+        "replies": 0
+      },
+      "rankScore": 79,
+      "housemates": [
+        "hm_nooa"
+      ],
+      "housemateNames": [
+        "Nooa"
+      ],
+      "suggestedEventTag": "hauska"
+    },
+    {
+      "id": "bbp_722c1de058b5",
+      "kind": "thought",
+      "sourceId": "bbplaza",
+      "sourceName": "BB Plaza",
+      "threadTitle": "Big Brother Suomi Live",
+      "author": "betatestaaja",
+      "url": "https://bbplaza.org/forum/viewtopic.php?p=803327#p803327",
+      "isoTimestamp": "2026-12-27T22:26:46+02:00",
+      "displayTime": "22:26",
+      "displayDate": "27.12.",
+      "title": "",
+      "excerpt": "Lopputekstien mukaan VO:n ja BBn äänen replikoinnissa on hyödynnetty tekoälyä. Yllätys.",
+      "charCount": 87,
+      "metrics": {
+        "likes": 0,
+        "replies": 0
+      },
+      "rankScore": 60,
+      "housemates": [],
+      "housemateNames": [],
       "suggestedEventTag": "muu"
     },
     {
@@ -210,10 +672,168 @@
         "likes": 0,
         "replies": 0
       },
-      "rankScore": 70,
+      "rankScore": 72,
       "housemates": [],
       "housemateNames": [],
       "suggestedEventTag": "hauska"
+    },
+    {
+      "id": "bbp_bb4bd5e24cfa",
+      "kind": "live",
+      "sourceId": "bbplaza",
+      "sourceName": "BB Plaza",
+      "threadTitle": "Päivä 1",
+      "author": "Kokona11",
+      "url": "https://bbplaza.org/forum/viewtopic.php?p=803319#p803319",
+      "isoTimestamp": "2026-12-27T22:20:04+02:00",
+      "displayTime": "22:20",
+      "displayDate": "27.12.",
+      "title": "",
+      "excerpt": "Kello 22:19\nNooa kutsuttiin päiväkirjahuoneeseen kamerassa 1",
+      "charCount": 60,
+      "metrics": {
+        "likes": 0,
+        "replies": 0
+      },
+      "rankScore": 76,
+      "housemates": [
+        "hm_nooa"
+      ],
+      "housemateNames": [
+        "Nooa"
+      ],
+      "suggestedEventTag": "muu"
+    },
+    {
+      "id": "bbp_b5ad028204f5",
+      "kind": "thought",
+      "sourceId": "bbplaza",
+      "sourceName": "BB Plaza",
+      "threadTitle": "Nooa",
+      "author": "rink",
+      "url": "https://bbplaza.org/forum/viewtopic.php?p=803316#p803316",
+      "isoTimestamp": "2026-12-27T22:18:08+02:00",
+      "displayTime": "22:18",
+      "displayDate": "27.12.",
+      "title": "",
+      "excerpt": "Tämä tiputti vähän Nooan pisteitä. Huono uutinen mielestäni. Näillähän usein aika paljon fanipohjaa.",
+      "charCount": 100,
+      "metrics": {
+        "likes": 0,
+        "replies": 0
+      },
+      "rankScore": 67,
+      "housemates": [
+        "hm_nooa"
+      ],
+      "housemateNames": [
+        "Nooa"
+      ],
+      "suggestedEventTag": "muu"
+    },
+    {
+      "id": "bbp_373083acb87a",
+      "kind": "thought",
+      "sourceId": "bbplaza",
+      "sourceName": "BB Plaza",
+      "threadTitle": "Big Brother Suomi Live",
+      "author": "Tirkka",
+      "url": "https://bbplaza.org/forum/viewtopic.php?p=803306#p803306",
+      "isoTimestamp": "2026-12-27T22:07:35+02:00",
+      "displayTime": "22:07",
+      "displayDate": "27.12.",
+      "title": "",
+      "excerpt": "No, koska tämä sisäpihan (?) porukka tekee uuden vuoden aaton ohjelmanumeroista 6/12 niin sisäporukka tekee varmaan loput 6 ohjelmanumeroa sitten ja saanevat sen tehtävän tiedoksi viimeistään huomenna.",
+      "charCount": 201,
+      "metrics": {
+        "likes": 0,
+        "replies": 0
+      },
+      "rankScore": 75,
+      "housemates": [],
+      "housemateNames": [],
+      "suggestedEventTag": "tehtava"
+    },
+    {
+      "id": "bbp_e37e777165e1",
+      "kind": "thought",
+      "sourceId": "bbplaza",
+      "sourceName": "BB Plaza",
+      "threadTitle": "Nooa",
+      "author": "Nukke1",
+      "url": "https://bbplaza.org/forum/viewtopic.php?p=803304#p803304",
+      "isoTimestamp": "2026-12-27T22:04:26+02:00",
+      "displayTime": "22:04",
+      "displayDate": "27.12.",
+      "title": "",
+      "excerpt": "Pidin vähiten. Kiva et on positiivista energiaa mut ei jaksais päivästä toiseen. Saa nähdä hiipuuko toi energia missään vaiheessa",
+      "charCount": 129,
+      "metrics": {
+        "likes": 0,
+        "replies": 0
+      },
+      "rankScore": 76,
+      "housemates": [
+        "hm_nooa"
+      ],
+      "housemateNames": [
+        "Nooa"
+      ],
+      "suggestedEventTag": "muu"
+    },
+    {
+      "id": "med_3f213daf81d3",
+      "kind": "digest",
+      "sourceId": "media",
+      "sourceName": "Iltalehti",
+      "threadTitle": "Viihdeuutinen",
+      "author": "Iltalehti",
+      "url": "https://www.iltalehti.fi/tv-ja-leffat/a/41c3e078-0da5-4903-91ed-9d6a1b74e1b3?utm_source=rss",
+      "isoTimestamp": "2026-12-27T22:04:22+02:00",
+      "displayTime": "22:04",
+      "displayDate": "27.12.",
+      "title": "Tässä ovat kaikki Big Brother -talon asukkaat",
+      "excerpt": "Big Brother -taloon muutti sunnuntain lähetyksessä 14 asukasta. Big Brother -talon kaikki 14. asukasta ovat nyt selvillä. Asukkaat astuivat taloon suorassa lähetyksessä 27. joulukuuta. Voit lukea alapuolelta kanavan esittelyt asukkaista ja katsoa kuvat.",
+      "charCount": 253,
+      "metrics": {
+        "likes": 0,
+        "replies": 0
+      },
+      "rankScore": 88,
+      "housemates": [
+        "hm_luka"
+      ],
+      "housemateNames": [
+        "Luka"
+      ],
+      "suggestedEventTag": "muu"
+    },
+    {
+      "id": "bbp_94f2c178abc4",
+      "kind": "thought",
+      "sourceId": "bbplaza",
+      "sourceName": "BB Plaza",
+      "threadTitle": "Nooa",
+      "author": "Mingviini",
+      "url": "https://bbplaza.org/forum/viewtopic.php?p=803302#p803302",
+      "isoTimestamp": "2026-12-27T21:59:50+02:00",
+      "displayTime": "21:59",
+      "displayDate": "27.12.",
+      "title": "",
+      "excerpt": "Mainittakoon tänne: Nooa on Yle Galaxin juontaja Nopsu.",
+      "charCount": 55,
+      "metrics": {
+        "likes": 0,
+        "replies": 0
+      },
+      "rankScore": 58,
+      "housemates": [
+        "hm_nooa"
+      ],
+      "housemateNames": [
+        "Nooa"
+      ],
+      "suggestedEventTag": "muu"
     },
     {
       "id": "fani_9247043922ee",
@@ -227,13 +847,13 @@
       "displayTime": "21:59",
       "displayDate": "27.12.",
       "title": "Big Brother 2026-2027 on käynnistynyt! – Big Brother jakoi asukkaat kahtia",
-      "excerpt": "Big Brother on palannut kotiin, kun 16. BB-kausi käynnistyi MTV:llä. Tänä iltana BB-taloon muutti 14 uutta asukasta kahdeksan viikkoa kestävän kaudelle.\nUudet asukkaat ovat Emma, Kristoffer, Zinna, Tuulia, Luka, Essi, Ari-Jussi, Nooa, Ville-Markus, Antti, Elsa, Cherno ja Heidi, jotka olivat tuotannon valitsemia asukkaita. Katsojat saivat valita 14. asukkaan äänestyksessä, johon saivat osallistua MTV Katsomo+ -tilaajat.\nKatsomo+:n tilaajat valitsivat 14. asukkaaksi Iriksen, joka sai lähes puolet annetuista äänistä.\nBig Brother hämmensi pakkaa heti ensimmäisestä illasta lähtien. Asukkaat jaettiin kahtia, kun taloon…",
+      "excerpt": "Big Brother on palannut kotiin, kun 16. BB-kausi käynnistyi MTV:llä. Tänä iltana BB-taloon muutti 14 uutta asukasta kahdeksan viikkoa kestävän kaudelle.\nUudet asukkaat ovat Emma, Kristoffer, Zinna, Tuulia, Luka, Essi, Ari-Jussi, Nooa, Ville-Markus, Antti, Elsa, Cherno ja Heidi, jotka olivat tuotannon valitsemia asukkaita. Katsojat saivat valita 14. asukkaan äänestyksessä, johon saivat osallistua MTV Katsomo+ -tilaajat.\nKatsomo+:n tilaajat valitsivat 14. asukkaaksi Iriksen, joka sai lähes puolet annetuista äänistä.\nBig Brother hämmensi pakkaa heti ensimmäisestä illasta lähtien. Asukkaat jaettiin kahtia, kun taloon oli tullut seitsemän asukasta…",
       "charCount": 963,
       "metrics": {
         "likes": 0,
         "replies": 0
       },
-      "rankScore": 100,
+      "rankScore": 103,
       "housemates": [
         "hm_emma",
         "hm_zinna",
@@ -267,6 +887,510 @@
       "suggestedEventTag": "muu"
     },
     {
+      "id": "med_068b528794b1",
+      "kind": "digest",
+      "sourceId": "media",
+      "sourceName": "Ilta-Sanomat",
+      "threadTitle": "Viihdeuutinen",
+      "author": "Ilta-Sanomat",
+      "url": "https://www.is.fi/tv-ja-elokuvat/art-2000012504631.html",
+      "isoTimestamp": "2026-12-27T21:57:00+02:00",
+      "displayTime": "21:57",
+      "displayDate": "27.12.",
+      "title": "Yksi asukas jakaa mielipiteitä jo nyt – Yleltä tuttu Nooa, 22, asteli energisesti taloon",
+      "excerpt": "Big Brother Suomi alkoi sunnuntaina MTV:llä. Uudet asukkaat puhuttavat sosiaalisessa mediassa.",
+      "charCount": 94,
+      "metrics": {
+        "likes": 0,
+        "replies": 0
+      },
+      "rankScore": 76,
+      "housemates": [
+        "hm_nooa"
+      ],
+      "housemateNames": [
+        "Nooa"
+      ],
+      "suggestedEventTag": "muu"
+    },
+    {
+      "id": "bbp_20a7d632f1d8",
+      "kind": "thought",
+      "sourceId": "bbplaza",
+      "sourceName": "BB Plaza",
+      "threadTitle": "Big Brother Suomi Live",
+      "author": "ramasee",
+      "url": "https://bbplaza.org/forum/viewtopic.php?p=803299#p803299",
+      "isoTimestamp": "2026-12-27T21:51:42+02:00",
+      "displayTime": "21:51",
+      "displayDate": "27.12.",
+      "title": "",
+      "excerpt": "Hyvältä vaikuttaa alku! Tykkään, et kytättävää on nyt kirjaimellisesti 24/7",
+      "charCount": 75,
+      "metrics": {
+        "likes": 0,
+        "replies": 0
+      },
+      "rankScore": 63,
+      "housemates": [],
+      "housemateNames": [],
+      "suggestedEventTag": "muu"
+    },
+    {
+      "id": "bbp_69053d68caa4",
+      "kind": "thought",
+      "sourceId": "bbplaza",
+      "sourceName": "BB Plaza",
+      "threadTitle": "Keskustelua livetapahtumista - Viikko 1",
+      "author": "mrj",
+      "url": "https://bbplaza.org/forum/viewtopic.php?p=803295#p803295",
+      "isoTimestamp": "2026-12-27T21:48:51+02:00",
+      "displayTime": "21:48",
+      "displayDate": "27.12.",
+      "title": "",
+      "excerpt": "hmm.. tää puutarha on vaan erilllään talosta mutta \"sisä\" -tilassa",
+      "charCount": 66,
+      "metrics": {
+        "likes": 0,
+        "replies": 0
+      },
+      "rankScore": 57,
+      "housemates": [],
+      "housemateNames": [],
+      "suggestedEventTag": "muu"
+    },
+    {
+      "id": "bbp_722788720cdf",
+      "kind": "thought",
+      "sourceId": "bbplaza",
+      "sourceName": "BB Plaza",
+      "threadTitle": "Big Brother Suomi Live",
+      "author": "ramasee",
+      "url": "https://bbplaza.org/forum/viewtopic.php?p=803285#p803285",
+      "isoTimestamp": "2026-12-27T21:33:48+02:00",
+      "displayTime": "21:33",
+      "displayDate": "27.12.",
+      "title": "",
+      "excerpt": "Niko on kyl hyvä! Toivottavasti tulee jatkossakin sunnuntain liveen laukomaan mielipiteitään",
+      "charCount": 92,
+      "metrics": {
+        "likes": 0,
+        "replies": 0
+      },
+      "rankScore": 63,
+      "housemates": [],
+      "housemateNames": [],
+      "suggestedEventTag": "muu"
+    },
+    {
+      "id": "bbp_9ece8f7ab4fd",
+      "kind": "thought",
+      "sourceId": "bbplaza",
+      "sourceName": "BB Plaza",
+      "threadTitle": "Big Brother Suomi Live",
+      "author": "Siru84",
+      "url": "https://bbplaza.org/forum/viewtopic.php?p=803284#p803284",
+      "isoTimestamp": "2026-12-27T21:33:21+02:00",
+      "displayTime": "21:33",
+      "displayDate": "27.12.",
+      "title": "",
+      "excerpt": "Mä oon täysin samaa mieltä. On kyllä silti vähän ikävää jos Jenni ei saa oikeasti sanoa mielipiteitään",
+      "charCount": 102,
+      "metrics": {
+        "likes": 0,
+        "replies": 0
+      },
+      "rankScore": 60,
+      "housemates": [],
+      "housemateNames": [],
+      "suggestedEventTag": "muu"
+    },
+    {
+      "id": "bbp_6c7b455ef52b",
+      "kind": "thought",
+      "sourceId": "bbplaza",
+      "sourceName": "BB Plaza",
+      "threadTitle": "Big Brother Suomi Live",
+      "author": "Risto",
+      "url": "https://bbplaza.org/forum/viewtopic.php?p=803282#p803282",
+      "isoTimestamp": "2026-12-27T21:32:26+02:00",
+      "displayTime": "21:32",
+      "displayDate": "27.12.",
+      "title": "",
+      "excerpt": "Kiva että Niko saa ja osaa ilmaista mielipiteensä asukkaista\nToivottavasti BB ei ala tätä missään vaiheessa rajoittamaan, olis mälsää.",
+      "charCount": 134,
+      "metrics": {
+        "likes": 0,
+        "replies": 0
+      },
+      "rankScore": 75,
+      "housemates": [],
+      "housemateNames": [],
+      "suggestedEventTag": "muu"
+    },
+    {
+      "id": "bbp_fd601bd80649",
+      "kind": "thought",
+      "sourceId": "bbplaza",
+      "sourceName": "BB Plaza",
+      "threadTitle": "Nooa",
+      "author": "Mardis",
+      "url": "https://bbplaza.org/forum/viewtopic.php?p=803272#p803272",
+      "isoTimestamp": "2026-12-27T21:24:41+02:00",
+      "displayTime": "21:24",
+      "displayDate": "27.12.",
+      "title": "",
+      "excerpt": "Joo nyt oli kyllä unohtumaton sisääntulo. Mielenkiinnolla odotellen mihkä suuntaan kehittyy, onko alkuyli-innokkuutta vai jatkuuko samanlaisena, hyvä asukasvalinta joka tapauksessa!",
+      "charCount": 181,
+      "metrics": {
+        "likes": 0,
+        "replies": 0
+      },
+      "rankScore": 76,
+      "housemates": [
+        "hm_nooa"
+      ],
+      "housemateNames": [
+        "Nooa"
+      ],
+      "suggestedEventTag": "muu"
+    },
+    {
+      "id": "bbp_488b4c731a80",
+      "kind": "live",
+      "sourceId": "bbplaza",
+      "sourceName": "BB Plaza",
+      "threadTitle": "Päivä 1",
+      "author": "Herttaässä",
+      "url": "https://bbplaza.org/forum/viewtopic.php?p=803265#p803265",
+      "isoTimestamp": "2026-12-27T21:21:10+02:00",
+      "displayTime": "21:21",
+      "displayDate": "27.12.",
+      "title": "",
+      "excerpt": "Epäilevät että asukkaita on jossain piilossa toisessa talossa koska lasissa oli huulipunaa.",
+      "charCount": 91,
+      "metrics": {
+        "likes": 0,
+        "replies": 0
+      },
+      "rankScore": 74,
+      "housemates": [],
+      "housemateNames": [],
+      "suggestedEventTag": "muu"
+    },
+    {
+      "id": "bbp_faca599dca81",
+      "kind": "thought",
+      "sourceId": "bbplaza",
+      "sourceName": "BB Plaza",
+      "threadTitle": "Nooa",
+      "author": "betatestaaja",
+      "url": "https://bbplaza.org/forum/viewtopic.php?p=803264#p803264",
+      "isoTimestamp": "2026-12-27T21:20:07+02:00",
+      "displayTime": "21:20",
+      "displayDate": "27.12.",
+      "title": "",
+      "excerpt": "Yksi suosikeistani ensi vaikutelman perusteella. Toivottavasti ei putoa heti.. tosin ei osaa oikein sanoa onko mies vai nainen.",
+      "charCount": 127,
+      "metrics": {
+        "likes": 0,
+        "replies": 0
+      },
+      "rankScore": 79,
+      "housemates": [
+        "hm_nooa"
+      ],
+      "housemateNames": [
+        "Nooa"
+      ],
+      "suggestedEventTag": "muu"
+    },
+    {
+      "id": "bbp_65f32fea2492",
+      "kind": "thought",
+      "sourceId": "bbplaza",
+      "sourceName": "BB Plaza",
+      "threadTitle": "Keskustelua livetapahtumista - Viikko 1",
+      "author": "LuckyTheFox",
+      "url": "https://bbplaza.org/forum/viewtopic.php?p=803251#p803251",
+      "isoTimestamp": "2026-12-27T21:12:28+02:00",
+      "displayTime": "21:12",
+      "displayDate": "27.12.",
+      "title": "",
+      "excerpt": "Voi Kristus tätä parivaljakkoa. Alkaa tuntumaan siltä että katson kakkosstriimiä alkupäivät.",
+      "charCount": 92,
+      "metrics": {
+        "likes": 0,
+        "replies": 0
+      },
+      "rankScore": 60,
+      "housemates": [],
+      "housemateNames": [],
+      "suggestedEventTag": "muu"
+    },
+    {
+      "id": "bbp_445ec1b57307",
+      "kind": "thought",
+      "sourceId": "bbplaza",
+      "sourceName": "BB Plaza",
+      "threadTitle": "Big Brother Suomi Live",
+      "author": "Siru84",
+      "url": "https://bbplaza.org/forum/viewtopic.php?p=803247#p803247",
+      "isoTimestamp": "2026-12-27T21:10:06+02:00",
+      "displayTime": "21:10",
+      "displayDate": "27.12.",
+      "title": "",
+      "excerpt": "Ei ole näytetty ulkotilaa vielä, jos sellainen on eikä vain feikki ulkoilu tila?",
+      "charCount": 80,
+      "metrics": {
+        "likes": 0,
+        "replies": 0
+      },
+      "rankScore": 60,
+      "housemates": [],
+      "housemateNames": [],
+      "suggestedEventTag": "muu"
+    },
+    {
+      "id": "bbp_2b41280c397a",
+      "kind": "thought",
+      "sourceId": "bbplaza",
+      "sourceName": "BB Plaza",
+      "threadTitle": "Big Brother Suomi Live",
+      "author": "Siru84",
+      "url": "https://bbplaza.org/forum/viewtopic.php?p=803244#p803244",
+      "isoTimestamp": "2026-12-27T21:08:28+02:00",
+      "displayTime": "21:08",
+      "displayDate": "27.12.",
+      "title": "",
+      "excerpt": "Mulla meni täysin ohi että se on sanonut että viikon kestäisi.",
+      "charCount": 62,
+      "metrics": {
+        "likes": 0,
+        "replies": 0
+      },
+      "rankScore": 54,
+      "housemates": [],
+      "housemateNames": [],
+      "suggestedEventTag": "muu"
+    },
+    {
+      "id": "bbp_cbbab64c8f41",
+      "kind": "thought",
+      "sourceId": "bbplaza",
+      "sourceName": "BB Plaza",
+      "threadTitle": "Keskustelua livetapahtumista - Viikko 1",
+      "author": "Kaizerchief",
+      "url": "https://bbplaza.org/forum/viewtopic.php?p=803242#p803242",
+      "isoTimestamp": "2026-12-27T21:07:26+02:00",
+      "displayTime": "21:07",
+      "displayDate": "27.12.",
+      "title": "",
+      "excerpt": "Jaaha, Nooa ja tämä hänen jälkeensä mennyt sitten tietävät toisensa entuudestaan. ”Jee”",
+      "charCount": 87,
+      "metrics": {
+        "likes": 0,
+        "replies": 0
+      },
+      "rankScore": 64,
+      "housemates": [
+        "hm_nooa"
+      ],
+      "housemateNames": [
+        "Nooa"
+      ],
+      "suggestedEventTag": "muu"
+    },
+    {
+      "id": "bbp_1844fbc3ae0f",
+      "kind": "thought",
+      "sourceId": "bbplaza",
+      "sourceName": "BB Plaza",
+      "threadTitle": "Keskustelua livetapahtumista - Viikko 1",
+      "author": "LuckyTheFox",
+      "url": "https://bbplaza.org/forum/viewtopic.php?p=803239#p803239",
+      "isoTimestamp": "2026-12-27T21:05:59+02:00",
+      "displayTime": "21:05",
+      "displayDate": "27.12.",
+      "title": "",
+      "excerpt": "Nooa löysi jo huulipunaa jonkun mukista. Se siitä salaisuudesta.",
+      "charCount": 64,
+      "metrics": {
+        "likes": 0,
+        "replies": 0
+      },
+      "rankScore": 58,
+      "housemates": [
+        "hm_nooa"
+      ],
+      "housemateNames": [
+        "Nooa"
+      ],
+      "suggestedEventTag": "muu"
+    },
+    {
+      "id": "bbp_c1eff501083f",
+      "kind": "thought",
+      "sourceId": "bbplaza",
+      "sourceName": "BB Plaza",
+      "threadTitle": "Nooa",
+      "author": "knocker",
+      "url": "https://bbplaza.org/forum/viewtopic.php?p=803236#p803236",
+      "isoTimestamp": "2026-12-27T21:04:36+02:00",
+      "displayTime": "21:04",
+      "displayDate": "27.12.",
+      "title": "",
+      "excerpt": "Mun suosikki kättelyssä. Toivittavasti pitää puolensa, on niin lapsekkaan oloinen",
+      "charCount": 81,
+      "metrics": {
+        "likes": 0,
+        "replies": 0
+      },
+      "rankScore": 64,
+      "housemates": [
+        "hm_nooa"
+      ],
+      "housemateNames": [
+        "Nooa"
+      ],
+      "suggestedEventTag": "muu"
+    },
+    {
+      "id": "bbp_d923d4a25f69",
+      "kind": "thought",
+      "sourceId": "bbplaza",
+      "sourceName": "BB Plaza",
+      "threadTitle": "Nooa",
+      "author": "realityfan",
+      "url": "https://bbplaza.org/forum/viewtopic.php?p=803235#p803235",
+      "isoTimestamp": "2026-12-27T21:04:24+02:00",
+      "displayTime": "21:04",
+      "displayDate": "27.12.",
+      "title": "",
+      "excerpt": "Varmasti kameraoperaattorin painajainen, jos kaveri liikkuu tuolla hevoslaukalla kokoajan.",
+      "charCount": 90,
+      "metrics": {
+        "likes": 0,
+        "replies": 0
+      },
+      "rankScore": 64,
+      "housemates": [
+        "hm_nooa"
+      ],
+      "housemateNames": [
+        "Nooa"
+      ],
+      "suggestedEventTag": "muu"
+    },
+    {
+      "id": "bbp_834d6ee55f54",
+      "kind": "thought",
+      "sourceId": "bbplaza",
+      "sourceName": "BB Plaza",
+      "threadTitle": "Nooa",
+      "author": "Auroora",
+      "url": "https://bbplaza.org/forum/viewtopic.php?p=803233#p803233",
+      "isoTimestamp": "2026-12-27T21:02:37+02:00",
+      "displayTime": "21:02",
+      "displayDate": "27.12.",
+      "title": "",
+      "excerpt": "En kestäis samassa tilassa tän kanssa kymmentäkää minuuttia, inhokki jos ei rauhotu tosta.",
+      "charCount": 90,
+      "metrics": {
+        "likes": 0,
+        "replies": 0
+      },
+      "rankScore": 64,
+      "housemates": [
+        "hm_nooa"
+      ],
+      "housemateNames": [
+        "Nooa"
+      ],
+      "suggestedEventTag": "muu"
+    },
+    {
+      "id": "bbp_2bbacfae658a",
+      "kind": "thought",
+      "sourceId": "bbplaza",
+      "sourceName": "BB Plaza",
+      "threadTitle": "Nooa",
+      "author": "Tirkka",
+      "url": "https://bbplaza.org/forum/viewtopic.php?p=803232#p803232",
+      "isoTimestamp": "2026-12-27T21:02:22+02:00",
+      "displayTime": "21:02",
+      "displayDate": "27.12.",
+      "title": "",
+      "excerpt": "Tällä on varmaan pakko olla ADHD kun on niin moottoriturpa. Vaikuttaa aluksi ihan kivalta mutta käy varmasti pidemmän päälle tosi raskaaksi kuunneltavaksi.",
+      "charCount": 155,
+      "metrics": {
+        "likes": 0,
+        "replies": 0
+      },
+      "rankScore": 82,
+      "housemates": [
+        "hm_nooa"
+      ],
+      "housemateNames": [
+        "Nooa"
+      ],
+      "suggestedEventTag": "muu"
+    },
+    {
+      "id": "bbp_47daa0e4213e",
+      "kind": "thought",
+      "sourceId": "bbplaza",
+      "sourceName": "BB Plaza",
+      "threadTitle": "Nooa",
+      "author": "Risto",
+      "url": "https://bbplaza.org/forum/viewtopic.php?p=803231#p803231",
+      "isoTimestamp": "2026-12-27T21:01:48+02:00",
+      "displayTime": "21:01",
+      "displayDate": "27.12.",
+      "title": "",
+      "excerpt": "Olisko tässä kaikkien aikojen rasittavin asukas? Potentiaalia ainakin on.",
+      "charCount": 73,
+      "metrics": {
+        "likes": 0,
+        "replies": 0
+      },
+      "rankScore": 58,
+      "housemates": [
+        "hm_nooa"
+      ],
+      "housemateNames": [
+        "Nooa"
+      ],
+      "suggestedEventTag": "muu"
+    },
+    {
+      "id": "bbp_60a369af4ee8",
+      "kind": "thought",
+      "sourceId": "bbplaza",
+      "sourceName": "BB Plaza",
+      "threadTitle": "Nooa",
+      "author": "Jacobus",
+      "url": "https://bbplaza.org/forum/viewtopic.php?p=803227#p803227",
+      "isoTimestamp": "2026-12-27T21:00:43+02:00",
+      "displayTime": "21:00",
+      "displayDate": "27.12.",
+      "title": "",
+      "excerpt": "Sukupuoli: Mies\nNimi: Nooa\nEtunimi: Nooa\nTaloon saapui: 27.12.2026 klo 21.00\nKausi: Big Brother Suomi 2026–2027\nAsukasnumero: 11\nIkä taloon tullessa: 22\nKotikaupunki: Jyväskylä\nJakso 1: Asukas, BB-talossa\nAlku: 27.12.2026 klo 21.00",
+      "charCount": 231,
+      "metrics": {
+        "likes": 0,
+        "replies": 0
+      },
+      "rankScore": 76,
+      "housemates": [
+        "hm_nooa"
+      ],
+      "housemateNames": [
+        "Nooa"
+      ],
+      "suggestedEventTag": "muu"
+    },
+    {
       "id": "tap_f97fbe4617bc",
       "kind": "thought",
       "sourceId": "tappara",
@@ -284,7 +1408,7 @@
         "likes": 0,
         "replies": 0
       },
-      "rankScore": 58,
+      "rankScore": 60,
       "housemates": [],
       "housemateNames": [],
       "suggestedEventTag": "bileet"
@@ -307,7 +1431,145 @@
         "likes": 0,
         "replies": 0
       },
-      "rankScore": 48,
+      "rankScore": 60,
+      "housemates": [],
+      "housemateNames": [],
+      "suggestedEventTag": "muu"
+    },
+    {
+      "id": "bbp_4025f9548907",
+      "kind": "thought",
+      "sourceId": "bbplaza",
+      "sourceName": "BB Plaza",
+      "threadTitle": "Big Brother Suomi Live",
+      "author": "Jason S.",
+      "url": "https://bbplaza.org/forum/viewtopic.php?p=803221#p803221",
+      "isoTimestamp": "2026-12-27T20:56:56+02:00",
+      "displayTime": "20:56",
+      "displayDate": "27.12.",
+      "title": "",
+      "excerpt": "Jenni taisi puhua viikosta. Ovat viikon tuolla jos ymmärsin oikein.",
+      "charCount": 67,
+      "metrics": {
+        "likes": 0,
+        "replies": 0
+      },
+      "rankScore": 54,
+      "housemates": [],
+      "housemateNames": [],
+      "suggestedEventTag": "muu"
+    },
+    {
+      "id": "bbp_0bb21b9ebf62",
+      "kind": "thought",
+      "sourceId": "bbplaza",
+      "sourceName": "BB Plaza",
+      "threadTitle": "Big Brother Suomi Live",
+      "author": "ramasee",
+      "url": "https://bbplaza.org/forum/viewtopic.php?p=803220#p803220",
+      "isoTimestamp": "2026-12-27T20:56:08+02:00",
+      "displayTime": "20:56",
+      "displayDate": "27.12.",
+      "title": "",
+      "excerpt": "Tulee mieleen kellari ja talo asetelma. Jännä nähdä millainen jako tämä on. Et mitä tapahtuu kummallakin puolella jne. Kauanko menee, että näkevät toisensa",
+      "charCount": 155,
+      "metrics": {
+        "likes": 0,
+        "replies": 0
+      },
+      "rankScore": 72,
+      "housemates": [],
+      "housemateNames": [],
+      "suggestedEventTag": "muu"
+    },
+    {
+      "id": "bbp_4acdcd40e581",
+      "kind": "live",
+      "sourceId": "bbplaza",
+      "sourceName": "BB Plaza",
+      "threadTitle": "Päivä 1",
+      "author": "Herttaässä",
+      "url": "https://bbplaza.org/forum/viewtopic.php?p=803218#p803218",
+      "isoTimestamp": "2026-12-27T20:55:40+02:00",
+      "displayTime": "20:55",
+      "displayDate": "27.12.",
+      "title": "",
+      "excerpt": "7 Ekaa asukasta komennettiin puutarhaan jossa on sänkyjä.",
+      "charCount": 57,
+      "metrics": {
+        "likes": 0,
+        "replies": 0
+      },
+      "rankScore": 72,
+      "housemates": [],
+      "housemateNames": [],
+      "suggestedEventTag": "muu"
+    },
+    {
+      "id": "bbp_fc7870724203",
+      "kind": "thought",
+      "sourceId": "bbplaza",
+      "sourceName": "BB Plaza",
+      "threadTitle": "Big Brother Suomi Live",
+      "author": "Risto",
+      "url": "https://bbplaza.org/forum/viewtopic.php?p=803217#p803217",
+      "isoTimestamp": "2026-12-27T20:55:11+02:00",
+      "displayTime": "20:55",
+      "displayDate": "27.12.",
+      "title": "",
+      "excerpt": "Jaahas, heti jaetaan porukka kahtia. En ihan heti lämpeä tälle ratkaisulle.",
+      "charCount": 75,
+      "metrics": {
+        "likes": 0,
+        "replies": 0
+      },
+      "rankScore": 60,
+      "housemates": [],
+      "housemateNames": [],
+      "suggestedEventTag": "muu"
+    },
+    {
+      "id": "tap_0a8eab77224e",
+      "kind": "thought",
+      "sourceId": "tappara",
+      "sourceName": "Tappara.co",
+      "threadTitle": "Big Brother Suomi 2026 #15",
+      "author": "Harald_Hokiman",
+      "url": "https://tappara.co/t/big-brother-suomi-2026/51382/15",
+      "isoTimestamp": "2026-12-27T20:52:55+02:00",
+      "displayTime": "20:52",
+      "displayDate": "27.12.",
+      "title": "",
+      "excerpt": "Onko tuolla kaksi BB-taloa, näyttäs siltä.",
+      "charCount": 42,
+      "metrics": {
+        "likes": 0,
+        "replies": 0
+      },
+      "rankScore": 54,
+      "housemates": [],
+      "housemateNames": [],
+      "suggestedEventTag": "muu"
+    },
+    {
+      "id": "bbp_08fb02869bd1",
+      "kind": "live",
+      "sourceId": "bbplaza",
+      "sourceName": "BB Plaza",
+      "threadTitle": "Päivä 1",
+      "author": "Kokona11",
+      "url": "https://bbplaza.org/forum/viewtopic.php?p=803210#p803210",
+      "isoTimestamp": "2026-12-27T20:50:08+02:00",
+      "displayTime": "20:50",
+      "displayDate": "27.12.",
+      "title": "",
+      "excerpt": "Kello 20:49\nBig Brother kuulutti tämä on Big Brother kokoontukaa sohvalle",
+      "charCount": 73,
+      "metrics": {
+        "likes": 0,
+        "replies": 0
+      },
+      "rankScore": 68,
       "housemates": [],
       "housemateNames": [],
       "suggestedEventTag": "muu"
@@ -330,7 +1592,7 @@
         "likes": 0,
         "replies": 0
       },
-      "rankScore": 70,
+      "rankScore": 72,
       "housemates": [],
       "housemateNames": [],
       "suggestedEventTag": "muu"
@@ -461,7 +1723,7 @@
         "likes": 0,
         "replies": 0
       },
-      "rankScore": 92,
+      "rankScore": 94,
       "housemates": [
         "hm_emma",
         "hm_zinna"
@@ -500,6 +1762,79 @@
       "suggestedEventTag": "muu"
     },
     {
+      "id": "med_0ce6dafadeac",
+      "kind": "digest",
+      "sourceId": "media",
+      "sourceName": "Ilta-Sanomat",
+      "threadTitle": "Viihdeuutinen",
+      "author": "Ilta-Sanomat",
+      "url": "https://www.is.fi/viihde/art-2000012504261.html",
+      "isoTimestamp": "2026-12-27T20:21:00+02:00",
+      "displayTime": "20:21",
+      "displayDate": "27.12.",
+      "title": "Tässä ovat Big Brother -talon uudet asukkaat",
+      "excerpt": "Big Brother -talon ovet aukesivat sunnuntaina.",
+      "charCount": 46,
+      "metrics": {
+        "likes": 0,
+        "replies": 0
+      },
+      "rankScore": 66,
+      "housemates": [],
+      "housemateNames": [],
+      "suggestedEventTag": "muu"
+    },
+    {
+      "id": "bbp_9f95c0657bdd",
+      "kind": "thought",
+      "sourceId": "bbplaza",
+      "sourceName": "BB Plaza",
+      "threadTitle": "Iris",
+      "author": "Wicker Man",
+      "url": "https://bbplaza.org/forum/viewtopic.php?p=803140#p803140",
+      "isoTimestamp": "2026-12-27T20:07:15+02:00",
+      "displayTime": "20:07",
+      "displayDate": "27.12.",
+      "title": "",
+      "excerpt": "Eipä herättänyt mitään fiiliksiä videon perusteella. Ei jatkoon.",
+      "charCount": 64,
+      "metrics": {
+        "likes": 0,
+        "replies": 0
+      },
+      "rankScore": 58,
+      "housemates": [
+        "hm_iris"
+      ],
+      "housemateNames": [
+        "Iris"
+      ],
+      "suggestedEventTag": "muu"
+    },
+    {
+      "id": "bbp_3e4ed569a338",
+      "kind": "live",
+      "sourceId": "bbplaza",
+      "sourceName": "BB Plaza",
+      "threadTitle": "Päivä 1",
+      "author": "Kokona11",
+      "url": "https://bbplaza.org/forum/viewtopic.php?p=803137#p803137",
+      "isoTimestamp": "2026-12-27T20:03:08+02:00",
+      "displayTime": "20:03",
+      "displayDate": "27.12.",
+      "title": "",
+      "excerpt": "Kello 20:01: Kamera 1 ja Kamera 2 näyttää ovea josta ihmiset tulee taloon",
+      "charCount": 73,
+      "metrics": {
+        "likes": 0,
+        "replies": 0
+      },
+      "rankScore": 68,
+      "housemates": [],
+      "housemateNames": [],
+      "suggestedEventTag": "muu"
+    },
+    {
       "id": "bbp_4804ab460c73",
       "kind": "live",
       "sourceId": "bbplaza",
@@ -517,7 +1852,99 @@
         "likes": 0,
         "replies": 0
       },
-      "rankScore": 92,
+      "rankScore": 94,
+      "housemates": [],
+      "housemateNames": [],
+      "suggestedEventTag": "muu"
+    },
+    {
+      "id": "med_72a4887b1be9",
+      "kind": "digest",
+      "sourceId": "media",
+      "sourceName": "Iltalehti",
+      "threadTitle": "Viihdeuutinen",
+      "author": "Iltalehti",
+      "url": "https://www.iltalehti.fi/tv-ja-leffat/a/deee2745-48df-4808-970f-eb753b2d1d92?utm_source=rss",
+      "isoTimestamp": "2026-12-27T19:35:45+02:00",
+      "displayTime": "19:35",
+      "displayDate": "27.12.",
+      "title": "Kansa on puhunut! Tässä viimeinen BB-talon asukas",
+      "excerpt": "Big Brother -taloon muutti sunnuntaina 14 uutta asukasta. Iltalehti seurasi ensimmäisen lähetyksen. Big Brother Suomi palaa tänään sunnuntaina ruutuihin. Uudet Big Brother -talon asukkaat paljastuivat suorassa lähetyksessä sunnuntaina illalla. Lisäksi lähetyksessä selvisi, kuka katsojille jo paljastetuista kolmesta asukkaasta ansaitsi paikkansa talossa.",
+      "charCount": 355,
+      "metrics": {
+        "likes": 0,
+        "replies": 0
+      },
+      "rankScore": 80,
+      "housemates": [],
+      "housemateNames": [],
+      "suggestedEventTag": "muu"
+    },
+    {
+      "id": "med_dde1793de015",
+      "kind": "digest",
+      "sourceId": "media",
+      "sourceName": "Iltalehti",
+      "threadTitle": "Viihdeuutinen",
+      "author": "Iltalehti",
+      "url": "https://www.iltalehti.fi/viihdeuutiset/a/92dfe77b-1daa-4aea-8f86-79784c900b73?utm_source=rss",
+      "isoTimestamp": "2026-12-27T17:01:11+02:00",
+      "displayTime": "17:01",
+      "displayDate": "27.12.",
+      "title": "Tämä BB-voittaja oli “suuri pettymys”",
+      "excerpt": "Pettymyksiä, suuria tunteita ja seksikohuja. Niin hävytön näky, että työntekijä sai potkut. Näitä kaikkia Big Brother on tarjonnut katsojille vuosien mittaan. Päätimme arvioida kaikki voittajat. Erityisesti yksi oli ”suurin pettymys”. Tosi-tv-maailman kuningaslaji Big Brother valloitti Suomen vuonna 2005. Toisilleen tuntemattomat ihmiset astelivat saman katon alle kameroiden va",
+      "charCount": 380,
+      "metrics": {
+        "likes": 0,
+        "replies": 0
+      },
+      "rankScore": 80,
+      "housemates": [],
+      "housemateNames": [],
+      "suggestedEventTag": "muu"
+    },
+    {
+      "id": "med_9d2353950b0c",
+      "kind": "digest",
+      "sourceId": "media",
+      "sourceName": "Ilta-Sanomat",
+      "threadTitle": "Viihdeuutinen",
+      "author": "Ilta-Sanomat",
+      "url": "https://www.is.fi/tv-ja-elokuvat/art-2000012498250.html",
+      "isoTimestamp": "2026-12-27T16:45:00+02:00",
+      "displayTime": "16:45",
+      "displayDate": "27.12.",
+      "title": "Aviomies haki eroa kesken kuvausten – muistatko nämä Big Brother -kohut?",
+      "excerpt": "Tv-katsojat ovat hämmästelleet esimerkiksi BB-talon estotonta seksiä ja väkivaltaiseksi äitynyttä käytöstä.",
+      "charCount": 107,
+      "metrics": {
+        "likes": 0,
+        "replies": 0
+      },
+      "rankScore": 68,
+      "housemates": [],
+      "housemateNames": [],
+      "suggestedEventTag": "muu"
+    },
+    {
+      "id": "med_4afa3489d072",
+      "kind": "digest",
+      "sourceId": "media",
+      "sourceName": "Iltalehti",
+      "threadTitle": "Viihdeuutinen",
+      "author": "Iltalehti",
+      "url": "https://www.iltalehti.fi/tv-ja-leffat/a/35f35fe1-4128-4318-b1f2-52125a3450e6?utm_source=rss",
+      "isoTimestamp": "2026-12-27T10:31:06+02:00",
+      "displayTime": "10:31",
+      "displayDate": "27.12.",
+      "title": "Pärjäisitkö BB-talossa? Testi paljastaa, lentäisitkö heti ulos",
+      "excerpt": "Onko sinussa ainesta BB-voittajaksi? Testi kertoo. Pärjäisitkö kahdeksan viikkoa ilman puhelinta tai omaa rauhaa – samalla, kun kamerat tarkkailevat sinua tauotta? Big Brother Suomi palaa 27.12., jolloin tavalliset suomalaiset joutuvat kovaan testiin Isoveljen tiukan katseen ja komennon alla.",
+      "charCount": 293,
+      "metrics": {
+        "likes": 0,
+        "replies": 0
+      },
+      "rankScore": 77,
       "housemates": [],
       "housemateNames": [],
       "suggestedEventTag": "muu"
@@ -534,7 +1961,7 @@
       "displayTime": "06:00",
       "displayDate": "27.12.",
       "title": "Big Brother 2026-2027 alkaa tänään!",
-      "excerpt": "Suomen Big Brotherin kotiinpaluu tapahtuu vihdoin tänään. Reilun neljän vuoden odotus on illalla ohi, kun uudet asukkaat muuttavat BB-taloon ja illan aikana selviää myös katsojien taloon äänestämä asukas.\nKahdeksanviikkoinen kausi saadaan käyntiin kello 20.00 suorassa Kickoff-lähetyksessä MTV3:lla, jossa BB-taloon muuttaa 14 asukasta. Taloon jo 13 valitusta asukkaasta on kustakin tehty yksi paljastus perjantaina ja eilen julkistettiin kolme asukasehdokasta, joista yksi menee taloon 13 muun seuraksi.\nMTV Katsomo+:n tilaajat saavat äänestää , onko Lotta , Aksu vai Iris BB-talon 14. asukas. Yksi heistä pääsee taloon…",
+      "excerpt": "Suomen Big Brotherin kotiinpaluu tapahtuu vihdoin tänään. Reilun neljän vuoden odotus on illalla ohi, kun uudet asukkaat muuttavat BB-taloon ja illan aikana selviää myös katsojien taloon äänestämä asukas.\nKahdeksanviikkoinen kausi saadaan käyntiin kello 20.00 suorassa Kickoff-lähetyksessä MTV3:lla, jossa BB-taloon muuttaa 14 asukasta. Taloon jo 13 valitusta asukkaasta on kustakin tehty yksi paljastus perjantaina ja eilen julkistettiin kolme asukasehdokasta, joista yksi menee taloon 13 muun seuraksi.\nMTV Katsomo+:n tilaajat saavat äänestää , onko Lotta , Aksu vai Iris BB-talon 14. asukas. Yksi heistä pääsee taloon ja äänestys päättyy illan Kic…",
       "charCount": 4242,
       "metrics": {
         "likes": 0,
@@ -550,6 +1977,29 @@
       "suggestedEventTag": "juonittelu"
     },
     {
+      "id": "med_561aeed7b5e4",
+      "kind": "digest",
+      "sourceId": "media",
+      "sourceName": "Ilta-Sanomat",
+      "threadTitle": "Viihdeuutinen",
+      "author": "Ilta-Sanomat",
+      "url": "https://www.is.fi/viihde/art-2000012503408.html",
+      "isoTimestamp": "2026-12-26T19:15:00+02:00",
+      "displayTime": "19:15",
+      "displayDate": "26.12.",
+      "title": "Näin katsojat reagoivat BB-kisaehdokkaisiin – ”En halua ketään somettajia sinne!”",
+      "excerpt": "Kilpailijaehdokkaat ovat jakaneet katsojien mielipiteitä.",
+      "charCount": 57,
+      "metrics": {
+        "likes": 0,
+        "replies": 0
+      },
+      "rankScore": 53,
+      "housemates": [],
+      "housemateNames": [],
+      "suggestedEventTag": "muu"
+    },
+    {
       "id": "fani_cb81191aa4bf",
       "kind": "digest",
       "sourceId": "fanisivut",
@@ -561,13 +2011,13 @@
       "displayTime": "15:04",
       "displayDate": "26.12.",
       "title": "Lotta, Aksu ja Iris ovat Big Brotherin asukasehdokkaita – kuka heistä BB-taloon sunnuntaina?",
-      "excerpt": "Suomen 16. Big Brotherin ensimmäinen äänestys käynnistyi reilua vuorokautta ennen Kickoffia. Lotta , Aksu ja Iris kilpailevat vielä yhdestä paikasta 13 jo valitun asukkaan joukkoon. Kuka asukasehdokkaista ansaitsee paikan BB-talossa?\nBB-taloon muuttaa sunnuntaina 14 asukasta, joista 13 on jo valittu asukkaiksi. Yhtä vielä uupuu ja sen valinta on jätetty katsojien harteille.\nMTV Katsomo+:n tilaajat ratkaisevat, kuka kolmesta asukasehdokkaasta on täysivaltainen BB-talon asukas sunnuntaina. Asukasehdokasäänestys käynnistyi lauantaina 26.12.2026 kello 15.00 ja se jatkuu aina sunnuntaihin saakka. Äänestys päättyy sunn…",
+      "excerpt": "Suomen 16. Big Brotherin ensimmäinen äänestys käynnistyi reilua vuorokautta ennen Kickoffia. Lotta , Aksu ja Iris kilpailevat vielä yhdestä paikasta 13 jo valitun asukkaan joukkoon. Kuka asukasehdokkaista ansaitsee paikan BB-talossa?\nBB-taloon muuttaa sunnuntaina 14 asukasta, joista 13 on jo valittu asukkaiksi. Yhtä vielä uupuu ja sen valinta on jätetty katsojien harteille.\nMTV Katsomo+:n tilaajat ratkaisevat, kuka kolmesta asukasehdokkaasta on täysivaltainen BB-talon asukas sunnuntaina. Asukasehdokasäänestys käynnistyi lauantaina 26.12.2026 kello 15.00 ja se jatkuu aina sunnuntaihin saakka. Äänestys päättyy sunnuntaina 27.12.2026 kello 20.00…",
       "charCount": 3537,
       "metrics": {
         "likes": 0,
         "replies": 0
       },
-      "rankScore": 81,
+      "rankScore": 82,
       "housemates": [
         "hm_iris"
       ],
@@ -588,13 +2038,13 @@
       "displayTime": "13:26",
       "displayDate": "26.12.",
       "title": "Elä BB-huumassa BB Plazalla – osallistu liveraportointiin ja arvioi asukkaita",
-      "excerpt": "Big Brother starttaa sunnuntaina ja BB Plazan käyttäjät seuraavat BB-talon tapahtumia. Voit seurata ja osallistua BB Plazan ainutlaatuiseen liveseurantaan ja raportointiin BB-talon tapahtumista läpi kauden sekä arvioida asukkaita Suosikkilistalla ja äänestyksissä.\nSunnuntai-iltana alkavan Big Brotherin intensiivisin seuranta käydään mitä luultavimmin BB Plazan keskustelupalstalla . Yhteistyökumppanimme BB Plaza on seurannut kaikki Suomen BB-kaudet, eikä nyt alkava kausi tee poikkeusta.\nKuka tahansa voi raportoida BB-talon tapahtumista\nBB Plazalla käyttäjät voivat osallistua BB-talon tapahtumien raportointiin ja k…",
+      "excerpt": "Big Brother starttaa sunnuntaina ja BB Plazan käyttäjät seuraavat BB-talon tapahtumia. Voit seurata ja osallistua BB Plazan ainutlaatuiseen liveseurantaan ja raportointiin BB-talon tapahtumista läpi kauden sekä arvioida asukkaita Suosikkilistalla ja äänestyksissä.\nSunnuntai-iltana alkavan Big Brotherin intensiivisin seuranta käydään mitä luultavimmin BB Plazan keskustelupalstalla . Yhteistyökumppanimme BB Plaza on seurannut kaikki Suomen BB-kaudet, eikä nyt alkava kausi tee poikkeusta.\nKuka tahansa voi raportoida BB-talon tapahtumista\nBB Plazalla käyttäjät voivat osallistua BB-talon tapahtumien raportointiin ja keskusteluun erityisellä 24/7-a…",
       "charCount": 3993,
       "metrics": {
         "likes": 0,
         "replies": 0
       },
-      "rankScore": 77,
+      "rankScore": 78,
       "housemates": [],
       "housemateNames": [],
       "suggestedEventTag": "juonittelu"
@@ -611,13 +2061,13 @@
       "displayTime": "21:17",
       "displayDate": "25.12.",
       "title": "Saarisen salahuone: 13 paljastusta uusista asukkaista",
-      "excerpt": "Sunnuntaina alkavasta Big Brotherista kerrottiin lisäpaljastuksia perjantaina MTV Katsomon Saarisen salahuone -vodcastissa. Vodcastissa tehtiin yksi paljastus jokaisesta taloon jo valitusta asukkaasta.\nPerjantaina Niko Saarinen kertoi lisätietoja BB-talon uusista asukkaista vodcastissaan. Saarinen oli saanut haltuunsa listan, josta selvisi yksi tieto tai asukkaan piirre jokaisesta jo taloon valitusta asukkaasta. Näitä tiedonmurusia oli siis yhteensä 13.\nAiemmin MTV:n haastattelussa Big Brotherin vastaava tuottaja Ville Panhelainen kertoi jo hieman uusista asukkaista. Kysymykseen, tuleeko BB-taloon pikkujulkkiksia…",
+      "excerpt": "Sunnuntaina alkavasta Big Brotherista kerrottiin lisäpaljastuksia perjantaina MTV Katsomon Saarisen salahuone -vodcastissa. Vodcastissa tehtiin yksi paljastus jokaisesta taloon jo valitusta asukkaasta.\nPerjantaina Niko Saarinen kertoi lisätietoja BB-talon uusista asukkaista vodcastissaan. Saarinen oli saanut haltuunsa listan, josta selvisi yksi tieto tai asukkaan piirre jokaisesta jo taloon valitusta asukkaasta. Näitä tiedonmurusia oli siis yhteensä 13.\nAiemmin MTV:n haastattelussa Big Brotherin vastaava tuottaja Ville Panhelainen kertoi jo hieman uusista asukkaista. Kysymykseen, tuleeko BB-taloon pikkujulkkiksia, Panhelainen vastaa, että asu…",
       "charCount": 4062,
       "metrics": {
         "likes": 0,
         "replies": 0
       },
-      "rankScore": 74,
+      "rankScore": 75,
       "housemates": [],
       "housemateNames": [],
       "suggestedEventTag": "bileet"
@@ -634,13 +2084,13 @@
       "displayTime": "09:00",
       "displayDate": "24.12.",
       "title": "Niko Saarinen on BB Fanisivujen valinta merkittävimmäksi BB-asukkaaksi – katso koko joulukalenterilista",
-      "excerpt": "Big Brother Fanisivuilla on ollut joulukuussa käynnissä joulukalenteri, jonka teemana oli merkittävimmät BB-asukkaat Suomessa. Jouluaattona aukesi joulukalenterin viimeinen luukku, josta selvisi, että valintamme merkittävimmäksi asukkaaksi on Niko Saarinen .\nJoulukuun alusta lähtien Fanisivuilla on seurattu joulukalenterissa päivittäin, kuka tulee esiin joulukalenterin luukusta. Valitsimme kalenteriin mielestämme 24 merkittävintä BB-asukasta niin, että jouluaattona selviää toimituksemme mielestä merkittävin asukas.\nTänään tuli se hetki, kun oli aika avata viimeinen luukku. Jouluaattona kalenterin luukusta paljast…",
+      "excerpt": "Big Brother Fanisivuilla on ollut joulukuussa käynnissä joulukalenteri, jonka teemana oli merkittävimmät BB-asukkaat Suomessa. Jouluaattona aukesi joulukalenterin viimeinen luukku, josta selvisi, että valintamme merkittävimmäksi asukkaaksi on Niko Saarinen .\nJoulukuun alusta lähtien Fanisivuilla on seurattu joulukalenterissa päivittäin, kuka tulee esiin joulukalenterin luukusta. Valitsimme kalenteriin mielestämme 24 merkittävintä BB-asukasta niin, että jouluaattona selviää toimituksemme mielestä merkittävin asukas.\nTänään tuli se hetki, kun oli aika avata viimeinen luukku. Jouluaattona kalenterin luukusta paljastui Suomen Big Brotherin todell…",
       "charCount": 2689,
       "metrics": {
         "likes": 0,
         "replies": 0
       },
-      "rankScore": 75,
+      "rankScore": 76,
       "housemates": [
         "hm_heidi"
       ],
@@ -648,6 +2098,52 @@
         "Heidi"
       ],
       "suggestedEventTag": "muu"
+    },
+    {
+      "id": "fani_15c2a69a79d2",
+      "kind": "digest",
+      "sourceId": "fanisivut",
+      "sourceName": "BB Fanisivut",
+      "threadTitle": "Uutiskooste",
+      "author": "BB Fanisivut",
+      "url": "https://www.fanisivut.net/bigbrother/sbb/uutiset/uutiset-kausi-2026/hyvaa-joulua-ja-onnellista-uutta-vuotta-2027/17745/",
+      "isoTimestamp": "2026-12-24T00:00:00+02:00",
+      "displayTime": "00:00",
+      "displayDate": "24.12.",
+      "title": "Hyvää joulua ja onnellista uutta vuotta 2027!",
+      "excerpt": "Vuosi lähestyy loppuaan, mutta Big Brother -kausi on vasta tulossa. Kauden aloitusta odotellessa toivotamme hyvää joulua ja jo tässä vaiheessa myös hyvää uutta vuotta!\nPäättyvä vuosi 2026 on poikkeuksellinen Big Brotherin näkökulmasta, sillä uusi kausi on vasta tulossa. Big Brother on viettänyt muutamia vuosia hiljaiseloa ja silloin, kun BB on tullut, kausi on ollut jo paketissa tässä vaiheessa. Tänä vuonna BB-kausi vasta alkaa muutaman päivän päästä.\nEnnen Big Brotherin alkua on kuitenkin hetki aikaa hiljentyä joulun viettoon. Big Brother Fanisivutkin ottaa pari päivää rauhallisesti, kunnes 27. joulukuuta käynnistyy täysipainoinen BB-seurant…",
+      "charCount": 777,
+      "metrics": {
+        "likes": 0,
+        "replies": 0
+      },
+      "rankScore": 72,
+      "housemates": [],
+      "housemateNames": [],
+      "suggestedEventTag": "muu"
+    },
+    {
+      "id": "fani_ea33b8a69d80",
+      "kind": "digest",
+      "sourceId": "fanisivut",
+      "sourceName": "BB Fanisivut · Mielipide",
+      "threadTitle": "Mielipide",
+      "author": "BB Fanisivut",
+      "url": "https://www.fanisivut.net/bigbrother/sbb/mielipide/mielipide-kausi-2026/kommentti-bb-huuma-nousussa/17784/",
+      "isoTimestamp": "2026-12-23T08:00:00+02:00",
+      "displayTime": "08:00",
+      "displayDate": "23.12.",
+      "title": "Kommentti: BB-huuma nousussa",
+      "excerpt": "Big Brotherin alku lähenee ja BB-huuma nousee sen mukana. Uudet asukkaat astuvat BB-taloon ensi sunnuntaina ja viimeisimmät tiedot ja käänteet kasvattavat odotuksia Isoveljen kotiinpaluulle.\nTähän on tultu. Kevät huhuiltiin Big Brotherin paluuta ja, kun se elokuussa vahvistettiin, alkoi pitkä odotus. Varsin kauan mentiin varsin vajavaisilla tiedoilla ja tuotanto tipautti tiedonmurusia BB:stä harvakseltaan. Viimein joulukuussa tietoja alkoi tulla enemmän, kun kausikin oli jo aivan nurkan takana.\nTulevasta kaudesta tähän mennessä julkaistut tiedot ovat antaneet positiivisia odotuksia. Etenkin kerrotut tiedot uudesta BB-talosta antavat luvan odo…",
+      "charCount": 3796,
+      "metrics": {
+        "likes": 0,
+        "replies": 0
+      },
+      "rankScore": 71,
+      "housemates": [],
+      "housemateNames": [],
+      "suggestedEventTag": "juonittelu"
     }
   ],
   "sourceStatus": [
@@ -656,16 +2152,16 @@
       "name": "BB Plaza",
       "url": "https://bbplaza.org/forum/viewforum.php?f=217",
       "ok": true,
-      "count": 13,
+      "count": 51,
       "mode": "direct",
-      "note": ""
+      "note": "BB Plaza 429-raja tuli vastaan — haettu osa ketjuista."
     },
     {
       "id": "fanisivut",
       "name": "BB Suomi Fanisivut",
       "url": "https://www.fanisivut.net/bigbrother/sbb/",
       "ok": true,
-      "count": 6,
+      "count": 8,
       "mode": "json",
       "note": ""
     },
@@ -674,18 +2170,18 @@
       "name": "Tappara.co",
       "url": "https://tappara.co/t/big-brother-suomi-2026/51382",
       "ok": true,
-      "count": 3,
+      "count": 4,
       "mode": "json",
       "note": ""
     },
     {
-      "id": "reddit",
-      "name": "Reddit r/Suomi",
-      "url": "https://www.reddit.com/r/Suomi/search/?q=Big%20Brother&restrict_sr=1&sort=new",
-      "ok": false,
-      "count": 0,
-      "mode": "manual",
-      "note": "Reddit rajoittaa bottihakua — avaa suoraan tai liitä + Oma poiminta -napista."
+      "id": "media",
+      "name": "IS & IL Viihde",
+      "url": "https://www.is.fi/aihe/big-brother/",
+      "ok": true,
+      "count": 9,
+      "mode": "rss",
+      "note": ""
     },
     {
       "id": "ylilauta",
