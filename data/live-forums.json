@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "27.12.2026 klo 23:36",
-  "slot": "Yökatsaus",
+  "fetchedAt": "28.12.2026 klo 04:15",
+  "slot": "Aamukooste",
   "timezone": "Europe/Helsinki",
-  "isoTimestamp": "2026-12-27T23:36:34+02:00",
+  "isoTimestamp": "2026-12-28T04:15:56+02:00",
   "sources": [
     {
       "id": "bbplaza",
@@ -27,20 +27,20 @@
           "link": "https://bbplaza.org/forum/viewtopic.php?t=7077"
         },
         {
-          "title": "Asukas: Nooa (17 vast.)",
-          "link": "https://bbplaza.org/forum/viewtopic.php?t=8832"
+          "title": "Asukas: Zinna (11 vast.)",
+          "link": "https://bbplaza.org/forum/viewtopic.php?t=8827"
         },
         {
-          "title": "Asukas: Iris (20 vast.)",
+          "title": "Asukas: Iris (22 vast.)",
           "link": "https://bbplaza.org/forum/viewtopic.php?t=8823"
         },
         {
-          "title": "Asukas: Emma (11 vast.)",
-          "link": "https://bbplaza.org/forum/viewtopic.php?t=8825"
+          "title": "Asukas: Heidi (8 vast.)",
+          "link": "https://bbplaza.org/forum/viewtopic.php?t=8837"
         },
         {
-          "title": "Asukas: Elsa (9 vast.)",
-          "link": "https://bbplaza.org/forum/viewtopic.php?t=8835"
+          "title": "Asukas: Antti (11 vast.)",
+          "link": "https://bbplaza.org/forum/viewtopic.php?t=8834"
         }
       ],
       "note": "BB Plaza 429-raja tuli vastaan — haettu osa ketjuista."
@@ -52,7 +52,7 @@
       "ok": true,
       "items": [
         {
-          "title": "Yksi asukas jakaa mielipiteitä jo nyt – Yleltä tuttu Nooa, 22, asteli energisesti taloon (Ilta-Sanomat)",
+          "title": "Yksi asukas jakaa mielipiteitä jo nyt – Yleltä tuttu Nooa, 22, asteli energisesti BB-taloon (Ilta-Sanomat)",
           "link": "https://www.is.fi/tv-ja-elokuvat/art-2000012504631.html"
         },
         {
