@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "28.12.2026 klo 18:22",
-  "slot": "Iltakooste",
+  "fetchedAt": "29.12.2026 klo 00:11",
+  "slot": "Aamukooste",
   "timezone": "Europe/Helsinki",
-  "isoTimestamp": "2026-12-28T18:22:29+02:00",
+  "isoTimestamp": "2026-12-29T00:11:56+02:00",
   "sources": [
     {
       "id": "bbplaza",
@@ -27,23 +27,23 @@
           "link": "https://bbplaza.org/forum/viewtopic.php?t=7077"
         },
         {
-          "title": "Asukas: Nooa (27 vast.)",
-          "link": "https://bbplaza.org/forum/viewtopic.php?t=8832"
+          "title": "Asukas: Elsa (12 vast.)",
+          "link": "https://bbplaza.org/forum/viewtopic.php?t=8835"
         },
         {
-          "title": "Asukas: Ville-Markus (9 vast.)",
-          "link": "https://bbplaza.org/forum/viewtopic.php?t=8833"
+          "title": "Asukas: Iris (27 vast.)",
+          "link": "https://bbplaza.org/forum/viewtopic.php?t=8823"
         },
         {
-          "title": "Asukas: Ari-Jussi (8 vast.)",
-          "link": "https://bbplaza.org/forum/viewtopic.php?t=8831"
+          "title": "Asukas: Zinna (15 vast.)",
+          "link": "https://bbplaza.org/forum/viewtopic.php?t=8827"
         },
         {
-          "title": "Asukas: Emma (15 vast.)",
-          "link": "https://bbplaza.org/forum/viewtopic.php?t=8825"
+          "title": "Asukas: Antti (13 vast.)",
+          "link": "https://bbplaza.org/forum/viewtopic.php?t=8834"
         }
       ],
-      "note": "BB Plaza 429-raja tuli vastaan — haettu osa ketjuista."
+      "note": ""
     },
     {
       "id": "gnews",
@@ -51,6 +51,10 @@
       "url": "https://news.google.com/search?q=%22Big+Brother+Suomi%22&hl=fi&gl=FI&ceid=FI:fi",
       "ok": true,
       "items": [
+        {
+          "title": "Big Brother ei sulata yhden asukkaan toimintaa – ”Seis” (Ilta-Sanomat)",
+          "link": "https://www.is.fi/viihde/art-2000012506740.html"
+        },
         {
           "title": "26-vuotias BB-asukas teki tunnustuksen, joka pöyristytti Iriksen, 68 (Ilta-Sanomat)",
           "link": "https://www.is.fi/tv-ja-elokuvat/art-2000012506247.html"
@@ -68,8 +72,8 @@
           "link": "https://www.is.fi/tv-ja-elokuvat/art-2000012504631.html"
         },
         {
-          "title": "Tässä ovat Big Brother -talon uudet asukkaat (Ilta-Sanomat)",
-          "link": "https://www.is.fi/viihde/art-2000012504261.html"
+          "title": "Näkökulma: Niko Saarinen tyrmistyi yhdestä BB-asukkaasta: Muiden kilpailijoiden reaktio paljasti todellisuuden (Iltalehti)",
+          "link": "https://www.iltalehti.fi/viihdeuutiset/a/b0fe2b13-e096-442d-acd4-0e7a0d3be7b4?utm_source=rss"
         },
         {
           "title": "Asukkaan tempaus oli liikaa – Big Brother jyrähti (Iltalehti)",
@@ -78,10 +82,6 @@
         {
           "title": "Kuka BB-asukkaista on suosikkisi? Äänestä (Iltalehti)",
           "link": "https://www.iltalehti.fi/tv-ja-leffat/a/25ac8b40-84e0-42df-90fa-e63b24343726?utm_source=rss"
-        },
-        {
-          "title": "BB-talossa Onlyfans-tähti – Tällaista sisältöä hän tekee (Iltalehti)",
-          "link": "https://www.iltalehti.fi/viihdeuutiset/a/6bb399c7-8357-40f8-b530-83a12890fc56?utm_source=rss"
         }
       ],
       "note": ""
@@ -134,19 +134,19 @@
       "ok": true,
       "items": [
         {
-          "title": "Tappara.co #17 (Joni): Mites tua saa imee märkää? Onko väkevät kielletty? Jostain luin että viinaksia ei olis kok…",
+          "title": "Tappara.co #17 (Joni): Mites tua saa imee märkää? Onko väkevät kielletty? Jostain luin että viinaksia ei olis…",
           "link": "https://tappara.co/t/big-brother-suomi-2026/51382/17"
         },
         {
-          "title": "Tappara.co #16 (NYR): Kahtia jako joo. Saas nähä kuinka tää lähtee. Ny O erikoista porukkaa Huhu.…",
+          "title": "Tappara.co #16 (NYR): Kahtia jako joo. Saas nähä kuinka tää lähtee. Ny O erikoista porukkaa Huhu.",
           "link": "https://tappara.co/t/big-brother-suomi-2026/51382/16"
         },
         {
-          "title": "Tappara.co #15 (Harald_Hokiman): Onko tuolla kaksi BB-taloa, näyttäs siltä.…",
+          "title": "Tappara.co #15 (Harald_Hokiman): Onko tuolla kaksi BB-taloa, näyttäs siltä.",
           "link": "https://tappara.co/t/big-brother-suomi-2026/51382/15"
         },
         {
-          "title": "Tappara.co #14 (Origo): On kyllä niin erikoista porukkaa astellut sisään, että tuskin tulee seurattua.\nYoutuben pu…",
+          "title": "Tappara.co #14 (Origo): On kyllä niin erikoista porukkaa astellut sisään, että tuskin tulee seurattua.",
           "link": "https://tappara.co/t/big-brother-suomi-2026/51382/14"
         }
       ],
@@ -158,7 +158,7 @@
       "url": "https://ylilauta.org/tv",
       "ok": false,
       "items": [],
-      "note": "Avaa Ylilauta /tv suoraan selaimessa — liitä parhaat helmet Foorumi & Mietteet -välilehdelle!"
+      "note": "Avaa Ylilauta /tv suoraan selaimessa — liitä parhaat helmet Foorumi & 24/7 -välilehdelle!"
     }
   ]
 }

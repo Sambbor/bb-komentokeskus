@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BB-komentokeskus — Big Brother Suomi 2026–2027</title>
   <meta name="description" content="Big Brother Suomi 2026–2027 -komentokeskus: BB-asukasseinä valokuvilla, suhdekartta Selkäänpuukotus-tutkalla, nimeämismatriisi, tapahtumaloki ja automaattisesti päivittyvä Mitä missasin -foorumisyöte." />
-  <link rel="stylesheet" href="styles.css?v=20261227d" />
+  <link rel="stylesheet" href="styles.css?v=20261229a" />
 </head>
 <body>
   <div class="app-shell">
@@ -28,7 +28,7 @@
       <div class="topbar-meta">
         <button type="button" class="season-counter" id="season-counter" title="Muokkaa kauden päivää">
           <span class="counter-label">Kausi</span>
-          <span class="counter-value" id="season-day-display">Päivä 1</span>
+          <span class="counter-value" id="season-day-display">Päivä 2</span>
         </button>
         <div class="topbar-actions">
           <a class="btn btn-secondary btn-sm hide-narrow" href="https://www.mtv.fi/ohjelma/big-brother-suomi" target="_blank" rel="noopener">📺 Katsomo ↗</a>
@@ -45,7 +45,7 @@
       </div>
     </header>
 
-    <!-- Primary Tab Navigation -->
+    <!-- Primary Tab Navigation (5 focused tabs) -->
     <div class="tabbar-wrap">
       <nav class="tabbar" aria-label="Päävalikko">
         <button type="button" class="tab-btn active" data-tab="housemates" id="tab-housemates">
@@ -53,7 +53,7 @@
           <span class="tab-count" id="count-housemates">14</span>
         </button>
         <button type="button" class="tab-btn" data-tab="forums" id="tab-forums">
-          <span class="hide-narrow">Foorumi &amp; Mietteet</span><span class="show-narrow">Foorumi</span>
+          <span class="hide-narrow">Foorumi &amp; 24/7</span><span class="show-narrow">Foorumi</span>
           <span class="tab-count" id="count-forums">0</span>
           <span class="tab-unread-dot hidden" id="forums-unread-dot" aria-hidden="true"></span>
         </button>
@@ -68,10 +68,6 @@
         <button type="button" class="tab-btn" data-tab="weeks" id="tab-weeks">
           Nimeämiset
           <span class="tab-count" id="count-weeks">1</span>
-        </button>
-        <button type="button" class="tab-btn" data-tab="briefs" id="tab-briefs">
-          Mitä missasin?
-          <span class="tab-count" id="count-briefs">1</span>
         </button>
       </nav>
     </div>
@@ -90,9 +86,10 @@
               <button type="button" class="seg-btn active" data-view="wall">BB-seinä</button>
               <button type="button" class="seg-btn" data-view="list">Lista</button>
             </div>
-            <button type="button" class="btn btn-secondary btn-sm" id="btn-sync-cast" title="Hae uusimmat viralliset asukastiedot ja häädöt pyyhkimättä omia muistiinpanojasi">🔄 Synkronoi</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-share-rank-link" title="Kopioi 1-klikkauksen ranking-linkki kaverille">🔗 Jaa linkki</button>
             <button type="button" class="btn btn-secondary btn-sm" id="btn-share-png">🖼 PNG-kortti</button>
             <button type="button" class="btn btn-secondary btn-sm" id="btn-snapshot-ranking">Tallenna vk</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-sync-cast" title="Hae uusimmat viralliset asukastiedot ja häädöt pyyhkimättä omia muistiinpanojasi">🔄 Synkronoi</button>
             <button type="button" class="btn btn-secondary btn-sm" id="btn-bulk-add">Pikalisäys</button>
             <button type="button" class="btn btn-primary btn-sm" id="btn-add-housemate">+ Asukas</button>
           </div>
@@ -169,15 +166,16 @@
         </div>
       </section>
 
-      <!-- TAB 2: FOORUMI & MIETTEET -->
+      <!-- TAB 2: FOORUMI & 24/7 -->
       <section class="tab-panel" id="panel-forums">
         <div class="panel-header">
           <div>
-            <h2>Foorumi &amp; Mietteet</h2>
-            <p class="muted panel-desc">Luettavat koosteet, 24/7-live-raportit, asukasketjujen parhaat mietteet ja BB Plazan suosikkibarometri. Automaattipäivitys ~2 h välein (08:00–00:30).</p>
+            <h2>Foorumi &amp; 24/7</h2>
+            <p class="muted panel-desc">Päivän pääkooste, <strong>📺 24/7 Aikajana</strong> (DC1/DC2), parhaat mietteet, BB Plazan suosikkibarometri sekä suorat linkit ja arkisto. Päivittyy 2 h välein.</p>
           </div>
           <div class="panel-actions">
             <span class="digest-stamp-pill" id="digest-fetch-stamp">Ladataan koosteita...</span>
+            <a id="stale-actions-link" class="stale-warn-pill hidden" href="https://github.com/Sambbor/bb-komentokeskus/actions/workflows/update-forums.yml" target="_blank" rel="noopener" title="GitHub Actions -ajastin voi joskus viivästyä — klikkaa Run workflow pakottaaksesi heti tuoreen haun">⚠ Vanha syöte · ▶ Päivitä GitHubissa ↗</a>
             <button type="button" class="btn btn-secondary btn-sm" id="btn-toggle-clip-form">+ Oma poiminta</button>
             <button type="button" class="btn btn-primary btn-sm" id="btn-refresh-digests" title="Lataa uusin GitHub Pages -koostetiedosto">🔄 Päivitä</button>
           </div>
@@ -186,7 +184,7 @@
         <!-- Päivän pääkoosteet (Editorial Digests) -->
         <div id="digest-hero-wrap" class="digest-hero-wrap"></div>
 
-        <!-- 2-palstainen studioasetelma: vasemmalla mietteet, oikealla asukaspulssi, barometri & leikekirja -->
+        <!-- 2-palstainen studioasetelma: vasemmalla syöte/aikajana/arkisto, oikealla asukaspulssi, barometri & leikekirja -->
         <div class="forums-layout">
           <div class="forums-main-col">
             <!-- Käsin lisättävä pikapoiminta (esim. Ylilauta /tv tai BB Plaza) -->
@@ -225,16 +223,17 @@
               </div>
             </form>
 
-            <!-- Suodattimet & järjestys -->
+            <!-- Suodattimet & alavalikot -->
             <div class="forum-controls-bar">
               <div class="segmented" id="forum-kind-filter">
                 <button type="button" class="seg-btn active" data-fkind="all">Kaikki</button>
+                <button type="button" class="seg-btn" data-fkind="timeline">📺 24/7 Aikajana</button>
                 <button type="button" class="seg-btn" data-fkind="thought">Mietteet</button>
-                <button type="button" class="seg-btn" data-fkind="live">Live 24/7</button>
                 <button type="button" class="seg-btn" data-fkind="digest">Koosteet</button>
                 <button type="button" class="seg-btn" data-fkind="gems">★ Helmet (<span id="gems-tab-count">0</span>)</button>
+                <button type="button" class="seg-btn" data-fkind="archive">📁 Linkit &amp; Arkisto</button>
               </div>
-              <div class="forum-controls-right">
+              <div class="forum-controls-right" id="forum-feed-controls">
                 <select id="forum-source-filter" class="select select-xs" title="Suodata lähteen mukaan">
                   <option value="all">Kaikki lähteet</option>
                   <option value="bbplaza">BB Plaza</option>
@@ -254,6 +253,41 @@
             <div id="forum-active-hm-bar" class="active-hm-filter-bar hidden"></div>
             <div id="forum-feed" class="forum-feed"></div>
             <button type="button" class="btn btn-secondary btn-sm hidden" id="btn-forum-load-more" style="width:100%;margin-top:10px">Näytä lisää viestejä</button>
+
+            <!-- Dedikoitu 24/7 kronologinen aikajana -->
+            <div id="forum-timeline-view" class="hidden"></div>
+
+            <!-- Yhdistetty Linkit & Brief-arkisto (aiemmin Tab 6 Mitä missasin?) -->
+            <div id="forum-archive-view" class="hidden">
+              <div class="forum-links-bar surface-box">
+                <div class="forum-links-head">
+                  <span class="forum-links-title">Suorat linkit foorumeille &amp; uutisiin</span>
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                    <span class="muted text-xs" id="live-fetch-stamp">Ladataan syötettä...</span>
+                    <button type="button" class="btn btn-secondary btn-xs" id="btn-fetch-forums">🔄 Päivitä otsikot</button>
+                    <button type="button" class="btn btn-primary btn-xs" id="btn-add-brief">+ Liitä oma brief</button>
+                  </div>
+                </div>
+                <div class="forum-links-row">
+                  <a class="forum-chip" href="https://bbplaza.org/forum/viewforum.php?f=260" target="_blank" rel="noopener">BB Plaza Live 24/7 ↗</a>
+                  <a class="forum-chip" href="https://bbplaza.org/forum/viewforum.php?f=259" target="_blank" rel="noopener">BB Plaza Asukkaat ↗</a>
+                  <a class="forum-chip" href="https://bbplaza.org/forum/viewtopic.php?t=8820" target="_blank" rel="noopener">BB Plaza Suosikkilistat ↗</a>
+                  <a class="forum-chip" href="https://ylilauta.org/tv" target="_blank" rel="noopener">Ylilauta /tv ↗</a>
+                  <a class="forum-chip" href="https://www.fanisivut.net/bigbrother/sbb/" target="_blank" rel="noopener">BB Suomi Fanisivut ↗</a>
+                  <a class="forum-chip" href="https://www.mtv.fi/ohjelma/big-brother-suomi" target="_blank" rel="noopener">MTV Katsomo BB ↗</a>
+                  <a class="forum-chip" href="https://tappara.co/t/big-brother-suomi-2026/51382" target="_blank" rel="noopener">Tappara.co BB-ketju ↗</a>
+                  <a class="forum-chip" href="https://www.reddit.com/r/Suomi/search/?q=Big+Brother&sort=new" target="_blank" rel="noopener">Reddit r/Suomi ↗</a>
+                  <a class="forum-chip" href="https://www.mtvuutiset.fi/haku?q=Big+Brother" target="_blank" rel="noopener">MTV Uutiset BB ↗</a>
+                </div>
+              </div>
+
+              <div id="live-forums-container" class="live-forums-container hidden"></div>
+
+              <div class="section-divider-head">
+                <h3>Tallennetut briefit (<span id="count-briefs">1</span>)</h3>
+              </div>
+              <div id="briefs-list" class="briefs-list"></div>
+            </div>
           </div>
 
           <aside class="side-column">
@@ -427,48 +461,10 @@
 
         <div id="weeks-matrix-view" class="hidden"></div>
       </section>
-
-      <!-- TAB 6: MITÄ MISSASIN? -->
-      <section class="tab-panel" id="panel-briefs">
-        <div class="panel-header">
-          <div>
-            <h2>Mitä missasin? — Linkkisyöte &amp; brief-arkisto</h2>
-            <p class="muted panel-desc">Suorat foorumilinkit, raakasyöte (päivittyy 4×/pv) ja tallennettu brief-arkisto. Luettavat koosteet ja mietteet löydät <strong>Foorumi &amp; Mietteet</strong> -välilehdeltä.</p>
-          </div>
-          <div class="panel-actions">
-            <button type="button" class="btn btn-secondary btn-sm" id="btn-jump-forums-tab">Foorumi &amp; Mietteet →</button>
-            <button type="button" class="btn btn-primary btn-sm" id="btn-fetch-forums">🔄 Päivitä syöte</button>
-            <button type="button" class="btn btn-secondary btn-sm" id="btn-add-brief">+ Liitä oma brief</button>
-          </div>
-        </div>
-
-        <div class="forum-links-bar surface-box">
-          <div class="forum-links-head">
-            <span class="forum-links-title">Suorat linkit foorumeille &amp; uutisiin</span>
-            <span class="muted text-xs" id="live-fetch-stamp">Ladataan syötettä...</span>
-          </div>
-          <div class="forum-links-row">
-            <a class="forum-chip" href="https://bbplaza.org/forum/viewforum.php?f=217" target="_blank" rel="noopener">BB Plaza 2026–2027 ↗</a>
-            <a class="forum-chip" href="https://ylilauta.org/tv" target="_blank" rel="noopener">Ylilauta /tv ↗</a>
-            <a class="forum-chip" href="https://www.fanisivut.net/bigbrother/sbb/" target="_blank" rel="noopener">BB Suomi Fanisivut ↗</a>
-            <a class="forum-chip" href="https://www.mtv.fi/ohjelma/big-brother-suomi" target="_blank" rel="noopener">MTV Katsomo BB ↗</a>
-            <a class="forum-chip" href="https://tappara.co/t/big-brother-suomi-2026/51382" target="_blank" rel="noopener">Tappara.co BB-ketju ↗</a>
-            <a class="forum-chip" href="https://www.reddit.com/r/Suomi/search/?q=Big+Brother&sort=new" target="_blank" rel="noopener">Reddit r/Suomi ↗</a>
-            <a class="forum-chip" href="https://www.mtvuutiset.fi/haku?q=Big+Brother" target="_blank" rel="noopener">MTV Uutiset BB ↗</a>
-          </div>
-        </div>
-
-        <div id="live-forums-container" class="live-forums-container hidden"></div>
-
-        <div class="section-divider-head">
-          <h3>Tallennetut briefit</h3>
-        </div>
-        <div id="briefs-list" class="briefs-list"></div>
-      </section>
     </main>
 
     <footer class="app-footer">
-      <span>Pikanäppäimet: <code>N</code> muistiinpano · <code>/</code> haku · <code>1–6</code> välilehdet · <code>Ctrl+V</code> kuva seinäkortille</span>
+      <span>Pikanäppäimet: <code>N</code> muistiinpano · <code>/</code> haku · <code>1–5</code> välilehdet · <code>Ctrl+V</code> kuva seinäkortille</span>
       <span>Data tallentuu yksityisesti omaan selaimeesi</span>
     </footer>
   </div>
@@ -501,6 +497,6 @@
   <!-- TOAST -->
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=20261227d"></script>
+  <script src="app.js?v=20261229a"></script>
 </body>
 </html>

@@ -163,6 +163,8 @@
   let forumHmFilterId = '';
   let forumQuery = '';
   let forumVisibleLimit = 30;
+  let timelineDayFilter = 'all';
+  let timelineChronological = false;
   let buzzWindow = '24h';
   let buzzShowAll = false;
   const expandedForumIds = new Set();
@@ -2044,13 +2046,19 @@
       const ownRank = info?.ownRank;
       const barW = Math.max(8, Math.round((r.points / maxPts) * 100));
       const isAct = forumHmFilterId === r.id;
+      const d = Number(r.delta) || 0;
+      const deltaHtml = d > 0
+        ? `<span class="bar-delta bar-delta-up" title="Noussut +${d} sijaa">▲${d}</span>`
+        : d < 0
+          ? `<span class="bar-delta bar-delta-down" title="Laskenut ${d} sijaa">▼${Math.abs(d)}</span>`
+          : '';
       return `
         <button type="button" class="buzz-row ${isAct ? 'active' : ''}" data-bar-hm="${esc(r.id)}">
           <div class="buzz-row-top">
             <span class="buzz-name">
               <span class="muted" style="font-family:var(--font-mono);min-width:18px">#${idx + 1}</span>
               <span class="fq-hm-dot" style="background:${esc(col)}"></span>
-              ${esc(r.name)}
+              ${esc(r.name)}${deltaHtml}
               ${ownRank ? `<span class="buzz-rank-hint">oma #${ownRank}</span>` : ''}
             </span>
             <span class="buzz-count">${r.points} p${r.firstPlaces ? ` · 🥇${r.firstPlaces}` : ''}</span>
@@ -2065,9 +2073,135 @@
     listEl.querySelectorAll('[data-bar-hm]').forEach(btn => {
       btn.addEventListener('click', () => {
         forumHmFilterId = forumHmFilterId === btn.dataset.barHm ? '' : btn.dataset.barHm;
+        if (forumKindFilter === 'archive') {
+          forumKindFilter = 'all';
+          document.querySelectorAll('#forum-kind-filter .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.fkind === 'all'));
+        }
         forumVisibleLimit = 30;
         renderForumsTab();
       });
+    });
+  }
+
+  function renderLiveTimeline() {
+    const wrap = document.getElementById('forum-timeline-view');
+    if (!wrap) return;
+    const hmMap = Object.fromEntries(state.housemates.map(h => [h.id, h]));
+    let liveItems = getAllForumItems().filter(it => (it.kind || '') === 'live');
+
+    if (forumHmFilterId) {
+      const targetName = hmMap[forumHmFilterId]?.name?.toLowerCase() || '';
+      liveItems = liveItems.filter(it =>
+        (it.housemates || []).includes(forumHmFilterId) ||
+        (it.housemateNames || []).some(n => n.toLowerCase() === targetName)
+      );
+    }
+    if (forumQuery.trim()) {
+      const q = forumQuery.trim().toLowerCase();
+      liveItems = liveItems.filter(it =>
+        `${it.excerpt || ''} ${it.author || ''} ${it.threadTitle || ''} ${(it.housemateNames || []).join(' ')}`
+          .toLowerCase()
+          .includes(q)
+      );
+    }
+
+    if (!liveItems.length) {
+      wrap.innerHTML = `<div class="empty-box">Ei vielä 24/7-aikajanan raportteja valituilla suodattimilla.</div>`;
+      return;
+    }
+
+    // Group by day label ("Päivä 3", "Päivä 2", "Päivä 1")
+    const groups = new Map();
+    for (const it of liveItems) {
+      const dayNum = Number(it.dayNum) || Number((it.threadTitle || '').match(/Päivä\s+(\d+)/i)?.[1]) || 0;
+      const key = dayNum ? `Päivä ${dayNum}` : (it.threadTitle || it.displayDate || 'Live 24/7');
+      if (!groups.has(key)) groups.set(key, { key, dayNum, items: [] });
+      groups.get(key).items.push(it);
+    }
+
+    const sortedDays = Array.from(groups.values()).sort((a, b) => b.dayNum - a.dayNum || b.key.localeCompare(a.key));
+    if (timelineDayFilter !== 'all' && !groups.has(timelineDayFilter)) timelineDayFilter = 'all';
+    const visibleDays = timelineDayFilter === 'all' ? sortedDays : sortedDays.filter(g => g.key === timelineDayFilter);
+
+    const itemById = new Map(liveItems.map(it => [it.id, it]));
+
+    wrap.innerHTML = `
+      <div class="timeline-day-bar" style="justify-content:space-between;align-items:center">
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button type="button" class="week-pill ${timelineDayFilter === 'all' ? 'active' : ''}" data-tl-day="all">Kaikki päivät (${liveItems.length})</button>
+          ${sortedDays.map(g => `<button type="button" class="week-pill ${timelineDayFilter === g.key ? 'active' : ''}" data-tl-day="${esc(g.key)}">${esc(g.key)} (${g.items.length})</button>`).join('')}
+        </div>
+        <button type="button" class="btn btn-ghost btn-xs" id="btn-tl-order">${timelineChronological ? '↕ Vanhin ensin (klo 00→24)' : '↕ Uusin ensin'}</button>
+      </div>
+      ${visibleDays.map(g => {
+        const dayEntries = [...g.items].sort((a, b) => {
+          const cmp = String(a.isoTimestamp || '').localeCompare(String(b.isoTimestamp || ''));
+          return timelineChronological ? cmp : -cmp;
+        });
+        return `
+          <div class="timeline-day-group">
+            <div class="timeline-day-head">
+              <span>📺 ${esc(g.key)} — Live 24/7 -aikajana</span>
+              <span class="muted text-xs">${dayEntries.length} raporttia</span>
+            </div>
+            <div class="timeline-rail">
+              ${dayEntries.map(it => {
+                const cam = it.camera || ((it.excerpt || '').match(/\b(DC\s*[12])\b/i)?.[1]?.toUpperCase().replace(/\s+/g, '') || '');
+                const evTime = it.eventTime || it.displayTime || '';
+                const url = safeHttpUrl(it.url);
+                const saved = isGemSaved(it.id);
+                const hmIds = (it.housemates || []).filter(id => hmMap[id]);
+                return `
+                  <article class="timeline-node">
+                    <div class="timeline-node-head">
+                      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+                        ${evTime ? `<span class="timeline-time-badge">${esc(evTime)}</span>` : ''}
+                        ${cam ? `<span class="cam-badge ${cam === 'DC2' ? 'cam-dc2' : 'cam-dc1'}">${esc(cam)}</span>` : ''}
+                        <span class="fq-author" style="font-size:12px">${esc(it.author || 'BB Plaza')}</span>
+                        ${url ? `<a class="fq-thread-link" style="font-size:11.5px" href="${esc(url)}" target="_blank" rel="noopener">Alkuperäinen ↗</a>` : ''}
+                      </div>
+                      <span class="muted text-xs">${esc(it.displayDate || '')}</span>
+                    </div>
+                    <p class="fq-body" style="margin-bottom:8px">${esc(it.excerpt || '')}</p>
+                    ${hmIds.length ? `
+                      <div class="fq-tags-row" style="margin-bottom:8px">
+                        ${hmIds.map(id => {
+                          const hm = hmMap[id];
+                          return `<button type="button" class="fq-hm-chip ${forumHmFilterId === id ? 'active' : ''}" data-tl-hm="${esc(id)}"><span class="fq-hm-dot" style="background:${esc(hm.color)}"></span>${esc(hm.name)}</button>`;
+                        }).join('')}
+                      </div>
+                    ` : ''}
+                    <div style="display:flex;gap:6px;flex-wrap:wrap">
+                      <button type="button" class="btn btn-secondary btn-xs ${saved ? 'btn-gem-saved' : ''}" data-tl-gem="${esc(it.id)}">${saved ? '★ Tallennettu' : '★ Helmi'}</button>
+                      <button type="button" class="btn btn-secondary btn-xs" data-tl-log="${esc(it.id)}">→ Lisää lokiin</button>
+                    </div>
+                  </article>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('')}
+    `;
+
+    wrap.querySelectorAll('[data-tl-day]').forEach(btn => {
+      btn.addEventListener('click', () => { timelineDayFilter = btn.dataset.tlDay; renderLiveTimeline(); });
+    });
+    wrap.querySelector('#btn-tl-order')?.addEventListener('click', () => {
+      timelineChronological = !timelineChronological;
+      renderLiveTimeline();
+    });
+    wrap.querySelectorAll('[data-tl-hm]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        forumHmFilterId = forumHmFilterId === btn.dataset.tlHm ? '' : btn.dataset.tlHm;
+        renderForumsTab();
+      });
+    });
+    wrap.querySelectorAll('[data-tl-gem]').forEach(btn => {
+      btn.addEventListener('click', () => { const it = itemById.get(btn.dataset.tlGem); if (it) toggleSaveGem(it); });
+    });
+    wrap.querySelectorAll('[data-tl-log]').forEach(btn => {
+      btn.addEventListener('click', () => { const it = itemById.get(btn.dataset.tlLog); if (it) sendForumItemToLog(it); });
     });
   }
 
@@ -2091,13 +2225,24 @@
 
   function renderForumFeed() {
     const feedEl = document.getElementById('forum-feed');
+    const timelineEl = document.getElementById('forum-timeline-view');
+    const archiveEl = document.getElementById('forum-archive-view');
+    const feedControls = document.getElementById('forum-feed-controls');
     const activeHmBar = document.getElementById('forum-active-hm-bar');
     const loadMoreBtn = document.getElementById('btn-forum-load-more');
     if (!feedEl) return;
 
+    const isTimeline = forumKindFilter === 'timeline';
+    const isArchive = forumKindFilter === 'archive';
+    feedEl.classList.toggle('hidden', isTimeline || isArchive);
+    timelineEl?.classList.toggle('hidden', !isTimeline);
+    archiveEl?.classList.toggle('hidden', !isArchive);
+    if (feedControls) feedControls.classList.toggle('hidden', isArchive);
+    if (isTimeline || isArchive) loadMoreBtn?.classList.add('hidden');
+
     const hmMap = Object.fromEntries(state.housemates.map(h => [h.id, h]));
     if (activeHmBar) {
-      const fHm = forumHmFilterId ? hmMap[forumHmFilterId] : null;
+      const fHm = (!isArchive && forumHmFilterId) ? hmMap[forumHmFilterId] : null;
       if (fHm) {
         activeHmBar.classList.remove('hidden');
         activeHmBar.innerHTML = `
@@ -2112,6 +2257,16 @@
       } else {
         activeHmBar.classList.add('hidden');
       }
+    }
+
+    if (isArchive) {
+      renderLiveForums();
+      renderBriefs();
+      return;
+    }
+    if (isTimeline) {
+      renderLiveTimeline();
+      return;
     }
 
     let pool = forumKindFilter === 'gems' ? [...(state.savedForumGems || [])] : getAllForumItems();
@@ -2289,6 +2444,7 @@
   async function loadForumDigests(manualClick = false) {
     const btn = document.getElementById('btn-refresh-digests');
     const stamp = document.getElementById('digest-fetch-stamp');
+    const staleEl = document.getElementById('stale-actions-link');
     if (manualClick && btn) { btn.disabled = true; btn.textContent = '⏳ Haetaan...'; }
     try {
       const resp = await fetch(`${FORUM_DIGESTS_URL}?t=${Date.now()}`, { cache: 'no-store' });
@@ -2297,10 +2453,20 @@
       if (stamp) {
         stamp.textContent = `Päivitetty ${forumDigestsData.generatedAt || ''}${forumDigestsData.slot?.label ? ` · ${forumDigestsData.slot.label}` : ''}`;
       }
+      if (staleEl) {
+        const ts = forumDigestsData.isoTimestamp ? Date.parse(forumDigestsData.isoTimestamp) : NaN;
+        const ageHours = !Number.isNaN(ts) ? (Date.now() - ts) / 3600000 : 0;
+        if (ageHours >= 3) {
+          staleEl.classList.remove('hidden');
+          staleEl.textContent = `⚠ ${Math.floor(ageHours)} h vanha · ▶ Päivitä GitHubissa ↗`;
+        } else {
+          staleEl.classList.add('hidden');
+        }
+      }
       renderForumsTab();
-      if (manualClick) showToast('Foorumikoosteet ja mietteet päivitetty!');
+      if (manualClick) showToast('Foorumikoosteet ja 24/7-aikajana päivitetty!');
     } catch {
-      if (stamp) stamp.textContent = 'Päivittyy automaattisesti ~2 h välein';
+      if (stamp) stamp.textContent = 'Päivittyy automaattisesti 2 h välein';
       renderForumsTab();
       if (manualClick) showToast('Koostetiedostoa ei saatu ladattua nyt.');
     } finally {
@@ -2412,15 +2578,123 @@
     );
   }
 
+  /* ======================== SHAREABLE RANKING LINK (#rank=...) ======================== */
+  function buildShareRankingUrl() {
+    const activeHms = state.housemates.filter(h => h.status !== 'evicted');
+    const pairs = activeHms.map(h => {
+      const slug = (h.id || '').startsWith('hm_') ? h.id.slice(3) : encodeURIComponent(h.name.toLowerCase());
+      return `${slug}:${Math.max(1, Math.min(10, Number(h.score) || 6))}`;
+    });
+    const base = `${window.location.origin}${window.location.pathname}`;
+    return `${base}#rank=v1:${pairs.join(',')}`;
+  }
+
+  async function copyShareRankingLink() {
+    const url = buildShareRankingUrl();
+    try {
+      await navigator.clipboard.writeText(url);
+      showToast('🔗 Jaettava Top-ranking-linkki kopioitu leikepöydälle!');
+    } catch {
+      openModal(
+        'Jaettava ranking-linkki',
+        `<div class="form-grid"><p class="muted text-xs" style="margin:0">Kopioi linkki ja lähetä kaverille — hän näkee listasi rinnakkain oman listansa kanssa!</p><input class="input" value="${esc(url)}" readonly onclick="this.select()" /></div>`
+      );
+    }
+  }
+
+  function clearRankingHash() {
+    if (window.location.hash.startsWith('#rank=')) {
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+  }
+
+  function checkSharedRankingHash() {
+    const hash = window.location.hash || '';
+    if (!hash.startsWith('#rank=')) return;
+    const raw = hash.slice('#rank='.length).replace(/^v1:/, '');
+    const entries = raw.split(',').map(part => {
+      const [slugRaw, scRaw] = part.split(':');
+      const slug = decodeURIComponent(slugRaw || '').trim().toLowerCase();
+      const score = Math.max(1, Math.min(10, Number(scRaw) || 6));
+      const hm = state.housemates.find(h =>
+        h.id.toLowerCase() === `hm_${slug}` ||
+        h.id.toLowerCase() === slug ||
+        h.name.toLowerCase() === slug
+      );
+      return hm ? { hm, score } : null;
+    }).filter(Boolean);
+
+    if (entries.length < 3) return;
+
+    const ownActive = state.housemates.filter(h => h.status !== 'evicted');
+    const ownRankMap = new Map(ownActive.map((h, i) => [h.id, i + 1]));
+
+    openModal(
+      `Jaettu BB-ranking (${entries.length} asukasta)`,
+      `
+        <div class="form-grid">
+          <p class="muted text-xs" style="margin:0">Kaverin jakama suosikkijärjestys verrattuna sinun omaan listaukseesi. Omia tietojasi ei muuteta ellet erikseen ota tätä käyttöön.</p>
+          <div class="share-rank-list">
+            ${entries.map((e, idx) => {
+              const theirRank = idx + 1;
+              const myRank = ownRankMap.get(e.hm.id);
+              let diffHtml = '';
+              if (myRank) {
+                const diff = myRank - theirRank;
+                if (diff === 0) diffHtml = `<span class="share-diff-chip share-diff-same">Sama (#${myRank})</span>`;
+                else if (diff > 0) diffHtml = `<span class="share-diff-chip share-diff-up">Sinulla #${myRank}</span>`;
+                else diffHtml = `<span class="share-diff-chip share-diff-down">Sinulla #${myRank}</span>`;
+              }
+              return `
+                <div class="share-rank-row">
+                  <div class="share-rank-left">
+                    <span class="share-rank-pos">#${theirRank}</span>
+                    <span class="fq-hm-dot" style="background:${esc(e.hm.color)}"></span>
+                    <strong>${esc(e.hm.name)}</strong>
+                    <span class="muted text-xs">${e.score}/10</span>
+                  </div>
+                  ${diffHtml}
+                </div>
+              `;
+            }).join('')}
+          </div>
+          <div class="modal-footer" style="justify-content:space-between">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-adopt-shared-rank">Ota tämä järjestys omaksi</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-close-shared-rank">Sulje &amp; jatka omaan listaan</button>
+          </div>
+        </div>
+      `,
+      (root) => {
+        root.querySelector('#btn-close-shared-rank').addEventListener('click', () => {
+          clearRankingHash();
+          closeModal();
+        });
+        root.querySelector('#btn-adopt-shared-rank').addEventListener('click', () => {
+          if (!confirm('Korvataanko nykyinen suosikkijärjestyksesi ja arvosanasi tällä jaetulla listalla? (Kuvat, muistiinpanot ja suhteet säilyvät.)')) return;
+          const orderedIds = new Set(entries.map(e => e.hm.id));
+          const updatedTop = entries.map(e => { e.hm.score = e.score; return e.hm; });
+          const rest = state.housemates.filter(h => !orderedIds.has(h.id));
+          state.housemates = [...updatedTop, ...rest];
+          saveState();
+          clearRankingHash();
+          closeModal();
+          renderAll();
+          showToast('Jaettu ranking otettu käyttöön!');
+        });
+      }
+    );
+  }
+
   /* ======================== EXPORT / IMPORT ======================== */
   function openExportModal() {
     openModal(
       'Jaa kaverille & Varmuuskopioi',
       `
         <div class="form-grid">
-          <p class="muted text-xs" style="margin:0">Omat muistiinpanosi, kuvasi ja rankingisi tallentuvat yksityisesti oman selaimesi muistiin (<code>localStorage</code>). Voit siirtää ne toiselle laitteelle tai jakaa kaverille JSON-tiedostona.</p>
+          <p class="muted text-xs" style="margin:0">Jaa Top-listasi kaverille yhdellä linkillä tai varmuuskopioi koko komentokeskus (kuvat, suhteet, leikekirja, nimeämiset) JSON-tiedostona.</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button type="button" class="btn btn-primary btn-sm" id="btn-dl-json">Lataa JSON</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-modal-share-link">🔗 Kopioi ranking-linkki</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-dl-json">Lataa JSON</button>
             <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-json">Kopioi JSON</button>
           </div>
           <div class="field"><label for="import-json-file">Tuo JSON-tiedosto</label><input id="import-json-file" type="file" accept=".json,application/json" class="input" /></div>
@@ -2435,6 +2709,7 @@
         </div>
       `,
       (root) => {
+        root.querySelector('#btn-modal-share-link').addEventListener('click', copyShareRankingLink);
         root.querySelector('#btn-exp-close').addEventListener('click', closeModal);
         root.querySelector('#btn-dl-json').addEventListener('click', () => {
           const a = document.createElement('a');
@@ -2469,7 +2744,7 @@
   }
 
   /* ======================== WEB KEYBOARD SHORTCUTS & WIRE-UP ======================== */
-  const TAB_ORDER = ['housemates', 'forums', 'relations', 'events', 'weeks', 'briefs'];
+  const TAB_ORDER = ['housemates', 'forums', 'relations', 'events', 'weeks'];
 
   function switchTab(tabName) {
     document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tabName));
@@ -2507,7 +2782,7 @@
         document.getElementById('housemate-search')?.focus();
       }
     }
-    else if (['1', '2', '3', '4', '5', '6'].includes(e.key)) { switchTab(TAB_ORDER[Number(e.key) - 1]); }
+    else if (['1', '2', '3', '4', '5'].includes(e.key)) { switchTab(TAB_ORDER[Number(e.key) - 1]); }
   });
 
   // Kickoff 1-line quick entry bar
@@ -2870,11 +3145,13 @@
     showToast('Leikekirja kopioitu Markdownina!');
   });
 
+  document.getElementById('btn-share-rank-link')?.addEventListener('click', copyShareRankingLink);
   document.getElementById('btn-sync-cast')?.addEventListener('click', () => syncOfficialCast(true));
-  document.getElementById('btn-fetch-forums').addEventListener('click', () => loadLiveForums(true));
-  document.getElementById('btn-add-brief').addEventListener('click', openBriefModal);
+  document.getElementById('btn-fetch-forums')?.addEventListener('click', () => loadLiveForums(true));
+  document.getElementById('btn-add-brief')?.addEventListener('click', openBriefModal);
   document.getElementById('btn-export-modal').addEventListener('click', openExportModal);
   document.getElementById('season-counter').addEventListener('click', openSeasonDayModal);
+  window.addEventListener('hashchange', checkSharedRankingHash);
 
   function applyTheme(theme) {
     document.documentElement.classList.toggle('theme-light', theme === 'light');
@@ -2899,7 +3176,7 @@
   }
 
   renderAll();
-  syncOfficialCast(false);
+  syncOfficialCast(false).then(() => checkSharedRankingHash());
   loadForumDigests(false);
   loadLiveForums(false);
 })();
