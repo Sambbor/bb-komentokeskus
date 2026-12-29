@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "29.12.2026 klo 06:15",
-  "slot": "Aamukooste",
+  "fetchedAt": "29.12.2026 klo 14:44",
+  "slot": "Päiväkatsaus",
   "timezone": "Europe/Helsinki",
-  "isoTimestamp": "2026-12-29T06:15:10+02:00",
+  "isoTimestamp": "2026-12-29T14:44:33+02:00",
   "sources": [
     {
       "id": "bbplaza",
@@ -27,20 +27,20 @@
           "link": "https://bbplaza.org/forum/viewtopic.php?t=7077"
         },
         {
+          "title": "Asukas: Antti (14 vast.)",
+          "link": "https://bbplaza.org/forum/viewtopic.php?t=8834"
+        },
+        {
+          "title": "Asukas: Ville-Markus (10 vast.)",
+          "link": "https://bbplaza.org/forum/viewtopic.php?t=8833"
+        },
+        {
+          "title": "Asukas: Elsa (15 vast.)",
+          "link": "https://bbplaza.org/forum/viewtopic.php?t=8835"
+        },
+        {
           "title": "Asukas: Heidi (10 vast.)",
           "link": "https://bbplaza.org/forum/viewtopic.php?t=8837"
-        },
-        {
-          "title": "Asukas: Ari-Jussi (9 vast.)",
-          "link": "https://bbplaza.org/forum/viewtopic.php?t=8831"
-        },
-        {
-          "title": "Asukas: Nooa (32 vast.)",
-          "link": "https://bbplaza.org/forum/viewtopic.php?t=8832"
-        },
-        {
-          "title": "Asukas: Elsa (12 vast.)",
-          "link": "https://bbplaza.org/forum/viewtopic.php?t=8835"
         }
       ],
       "note": ""
@@ -51,6 +51,14 @@
       "url": "https://news.google.com/search?q=%22Big+Brother+Suomi%22&hl=fi&gl=FI&ceid=FI:fi",
       "ok": true,
       "items": [
+        {
+          "title": "BB-asukas sai ilouutisen ulkomaailmasta – ”Hämmentävää” (Ilta-Sanomat)",
+          "link": "https://www.is.fi/tv-ja-elokuvat/art-2000012507822.html"
+        },
+        {
+          "title": "BB-asukas on tuttu useasta tv-ohjelmasta (Ilta-Sanomat)",
+          "link": "https://www.is.fi/tv-ja-elokuvat/art-2000012507161.html"
+        },
         {
           "title": "Big Brother ei sulata yhden asukkaan toimintaa – ”Seis” (Ilta-Sanomat)",
           "link": "https://www.is.fi/viihde/art-2000012506740.html"
@@ -64,24 +72,16 @@
           "link": "https://www.is.fi/tv-ja-elokuvat/art-2000012505870.html"
         },
         {
-          "title": "BB-asukas Essi, 37, Onlyfansissa – tällaisia kuvia hän julkaisee: ”En halua punastuttaa sukulaismiehiä” (Ilta-Sanomat)",
-          "link": "https://www.is.fi/viihde/art-2000012505753.html"
+          "title": "BB-asukas kutsuttiin päiväkirja­huoneeseen: Sai poikkeuk­sellisesti uutisen ulkomaailmasta (Iltalehti)",
+          "link": "https://www.iltalehti.fi/tv-ja-leffat/a/6557dfae-cbda-47c4-bb32-955a76d35e9f?utm_source=rss"
         },
         {
-          "title": "Yksi asukas jakaa mielipiteitä jo nyt – Yleltä tuttu Nooa, 22, asteli energisesti BB-taloon (Ilta-Sanomat)",
-          "link": "https://www.is.fi/tv-ja-elokuvat/art-2000012504631.html"
+          "title": "BB-asukas on tuttu tv:stä (Iltalehti)",
+          "link": "https://www.iltalehti.fi/tv-ja-leffat/a/4c9becd5-19e7-4cb6-9dcd-c5890da0807a?utm_source=rss"
         },
         {
           "title": "Näkökulma: Niko Saarinen tyrmistyi yhdestä BB-asukkaasta: Muiden kilpailijoiden reaktio paljasti todellisuuden (Iltalehti)",
           "link": "https://www.iltalehti.fi/viihdeuutiset/a/b0fe2b13-e096-442d-acd4-0e7a0d3be7b4?utm_source=rss"
-        },
-        {
-          "title": "Asukkaan tempaus oli liikaa – Big Brother jyrähti (Iltalehti)",
-          "link": "https://www.iltalehti.fi/tv-ja-leffat/a/2178043b-11c8-47bb-a2ca-ffeedb95fa17?utm_source=rss"
-        },
-        {
-          "title": "Kuka BB-asukkaista on suosikkisi? Äänestä (Iltalehti)",
-          "link": "https://www.iltalehti.fi/tv-ja-leffat/a/25ac8b40-84e0-42df-90fa-e63b24343726?utm_source=rss"
         }
       ],
       "note": ""
