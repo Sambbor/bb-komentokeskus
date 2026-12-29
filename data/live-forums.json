@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "29.12.2026 klo 14:44",
-  "slot": "Päiväkatsaus",
+  "fetchedAt": "29.12.2026 klo 23:16",
+  "slot": "Yökatsaus",
   "timezone": "Europe/Helsinki",
-  "isoTimestamp": "2026-12-29T14:44:33+02:00",
+  "isoTimestamp": "2026-12-29T23:16:44+02:00",
   "sources": [
     {
       "id": "bbplaza",
@@ -27,20 +27,20 @@
           "link": "https://bbplaza.org/forum/viewtopic.php?t=7077"
         },
         {
-          "title": "Asukas: Antti (14 vast.)",
-          "link": "https://bbplaza.org/forum/viewtopic.php?t=8834"
+          "title": "Asukas: Luka (10 vast.)",
+          "link": "https://bbplaza.org/forum/viewtopic.php?t=8829"
         },
         {
-          "title": "Asukas: Ville-Markus (10 vast.)",
-          "link": "https://bbplaza.org/forum/viewtopic.php?t=8833"
+          "title": "Asukas: Zinna (26 vast.)",
+          "link": "https://bbplaza.org/forum/viewtopic.php?t=8827"
         },
         {
-          "title": "Asukas: Elsa (15 vast.)",
-          "link": "https://bbplaza.org/forum/viewtopic.php?t=8835"
-        },
-        {
-          "title": "Asukas: Heidi (10 vast.)",
+          "title": "Asukas: Heidi (16 vast.)",
           "link": "https://bbplaza.org/forum/viewtopic.php?t=8837"
+        },
+        {
+          "title": "Asukas: Iris (29 vast.)",
+          "link": "https://bbplaza.org/forum/viewtopic.php?t=8823"
         }
       ],
       "note": ""
@@ -51,6 +51,10 @@
       "url": "https://news.google.com/search?q=%22Big+Brother+Suomi%22&hl=fi&gl=FI&ceid=FI:fi",
       "ok": true,
       "items": [
+        {
+          "title": "Big Brother -asukkaat puhuivat selän takana Tuulian rinnoista (Ilta-Sanomat)",
+          "link": "https://www.is.fi/tv-ja-elokuvat/art-2000012508386.html"
+        },
         {
           "title": "BB-asukas sai ilouutisen ulkomaailmasta – ”Hämmentävää” (Ilta-Sanomat)",
           "link": "https://www.is.fi/tv-ja-elokuvat/art-2000012507822.html"
@@ -68,20 +72,16 @@
           "link": "https://www.is.fi/tv-ja-elokuvat/art-2000012506247.html"
         },
         {
-          "title": "Kuka on suosikkisi uusista Big Brother -asukkaista? Äänestä (Ilta-Sanomat)",
-          "link": "https://www.is.fi/tv-ja-elokuvat/art-2000012505870.html"
+          "title": "BB-Elsa paljasti suuren perhe­salaisuuden tv:ssä: ”Tämä on ehkä pehmeä lasku, että kerron tämän televisiossa...” (Iltalehti)",
+          "link": "https://www.iltalehti.fi/tv-ja-leffat/a/6ff311c3-df65-4908-bc2d-2d889b00f622?utm_source=rss"
         },
         {
-          "title": "BB-asukas kutsuttiin päiväkirja­huoneeseen: Sai poikkeuk­sellisesti uutisen ulkomaailmasta (Iltalehti)",
-          "link": "https://www.iltalehti.fi/tv-ja-leffat/a/6557dfae-cbda-47c4-bb32-955a76d35e9f?utm_source=rss"
+          "title": "Big Brotherin ääni vaihtui – Tässä hän on (Iltalehti)",
+          "link": "https://www.iltalehti.fi/tv-ja-leffat/a/fd4ea5e1-7a7b-46b9-86b6-a71200b26906?utm_source=rss"
         },
         {
-          "title": "BB-asukas on tuttu tv:stä (Iltalehti)",
-          "link": "https://www.iltalehti.fi/tv-ja-leffat/a/4c9becd5-19e7-4cb6-9dcd-c5890da0807a?utm_source=rss"
-        },
-        {
-          "title": "Näkökulma: Niko Saarinen tyrmistyi yhdestä BB-asukkaasta: Muiden kilpailijoiden reaktio paljasti todellisuuden (Iltalehti)",
-          "link": "https://www.iltalehti.fi/viihdeuutiset/a/b0fe2b13-e096-442d-acd4-0e7a0d3be7b4?utm_source=rss"
+          "title": "BB-asukkaat ruotivat Tuulian rintoja selän takana – Essi heitti tylyn vitsin (Iltalehti)",
+          "link": "https://www.iltalehti.fi/tv-ja-leffat/a/dead1aa9-6fbf-4d11-8a53-b190419dbdaa?utm_source=rss"
         }
       ],
       "note": ""
@@ -92,6 +92,10 @@
       "url": "https://www.fanisivut.net/bigbrother/sbb/",
       "ok": true,
       "items": [
+        {
+          "title": "Uuden vuoden juhlien valmisteluiden toivelistat toimitettu – puutarhan asukkaat äimistyivät tilauksesta",
+          "link": "https://www.fanisivut.net/bigbrother/sbb/uutiset/uutiset-kausi-2026/uuden-vuoden-juhlien-valmisteluiden-toivelistat-toimitettu-puutarhan-asukkaat-aimistyivat-tilauksesta/17995/"
+        },
         {
           "title": "Ensimmäisessä viikkotehtävässä suunnitellaan 12 uuden vuoden juhlat",
           "link": "https://www.fanisivut.net/bigbrother/sbb/uutiset/uutiset-kausi-2026/ensimmaisessa-viikkotehtavassa-suunnitellaan-12-uuden-vuoden-juhlat/17976/"
@@ -119,10 +123,6 @@
         {
           "title": "Saarisen salahuone: 13 paljastusta uusista asukkaista",
           "link": "https://www.fanisivut.net/bigbrother/sbb/uutiset/uutiset-kausi-2026/saarisen-salahuone-13-paljastusta-uusista-asukkaista/17801/"
-        },
-        {
-          "title": "Niko Saarinen on BB Fanisivujen valinta merkittävimmäksi BB-asukkaaksi – katso koko joulukalenterilista",
-          "link": "https://www.fanisivut.net/bigbrother/sbb/uutiset/uutiset-kausi-2026/big-brother-fanisivujen-valinta-merkittavimmaksi-bb-asukkaaksi-paljastui-joulukalenterista-katso-koko-lista/17518/"
         }
       ],
       "note": ""
