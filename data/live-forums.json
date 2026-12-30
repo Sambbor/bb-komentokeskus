@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "30.12.2026 klo 04:45",
-  "slot": "Yökatsaus",
+  "fetchedAt": "30.12.2026 klo 13:57",
+  "slot": "Päiväkatsaus",
   "timezone": "Europe/Helsinki",
-  "isoTimestamp": "2026-12-30T04:45:12+02:00",
+  "isoTimestamp": "2026-12-30T13:57:18+02:00",
   "sources": [
     {
       "id": "bbplaza",
@@ -27,20 +27,20 @@
           "link": "https://bbplaza.org/forum/viewtopic.php?t=7077"
         },
         {
-          "title": "Asukas: Nooa (40 vast.)",
+          "title": "Asukas: Nooa (44 vast.)",
           "link": "https://bbplaza.org/forum/viewtopic.php?t=8832"
         },
         {
-          "title": "Asukas: Zinna (28 vast.)",
+          "title": "Asukas: Zinna (30 vast.)",
           "link": "https://bbplaza.org/forum/viewtopic.php?t=8827"
         },
         {
-          "title": "Asukas: Heidi (17 vast.)",
-          "link": "https://bbplaza.org/forum/viewtopic.php?t=8837"
+          "title": "Asukas: Emma (20 vast.)",
+          "link": "https://bbplaza.org/forum/viewtopic.php?t=8825"
         },
         {
-          "title": "Asukas: Ari-Jussi (10 vast.)",
-          "link": "https://bbplaza.org/forum/viewtopic.php?t=8831"
+          "title": "Asukas: Antti (15 vast.)",
+          "link": "https://bbplaza.org/forum/viewtopic.php?t=8834"
         }
       ],
       "note": ""
@@ -52,6 +52,14 @@
       "ok": true,
       "items": [
         {
+          "title": "Heidi pahoitti mielensä Iriksen käyttämästä sanasta Big Brother -talossa (Ilta-Sanomat)",
+          "link": "https://www.is.fi/tv-ja-elokuvat/art-2000012510331.html"
+        },
+        {
+          "title": "Hän on Big Brotherin ääni (Ilta-Sanomat)",
+          "link": "https://www.is.fi/tv-ja-elokuvat/art-2000012508575.html"
+        },
+        {
           "title": "Big Brother -asukkaat puhuivat selän takana Tuulian rinnoista (Ilta-Sanomat)",
           "link": "https://www.is.fi/tv-ja-elokuvat/art-2000012508386.html"
         },
@@ -62,14 +70,6 @@
         {
           "title": "BB-asukas on tuttu useasta tv-ohjelmasta (Ilta-Sanomat)",
           "link": "https://www.is.fi/tv-ja-elokuvat/art-2000012507161.html"
-        },
-        {
-          "title": "Big Brother ei sulata yhden asukkaan toimintaa – ”Seis” (Ilta-Sanomat)",
-          "link": "https://www.is.fi/viihde/art-2000012506740.html"
-        },
-        {
-          "title": "26-vuotias BB-asukas teki tunnustuksen, joka pöyristytti Iriksen, 68 (Ilta-Sanomat)",
-          "link": "https://www.is.fi/tv-ja-elokuvat/art-2000012506247.html"
         },
         {
           "title": "BB-Elsa paljasti suuren perhe­salaisuuden tv:ssä: ”Tämä on ehkä pehmeä lasku, että kerron tämän televisiossa...” (Iltalehti)",
