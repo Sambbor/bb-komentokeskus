@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "29.12.2026 klo 23:16",
+  "fetchedAt": "30.12.2026 klo 04:45",
   "slot": "Yökatsaus",
   "timezone": "Europe/Helsinki",
-  "isoTimestamp": "2026-12-29T23:16:44+02:00",
+  "isoTimestamp": "2026-12-30T04:45:12+02:00",
   "sources": [
     {
       "id": "bbplaza",
@@ -27,20 +27,20 @@
           "link": "https://bbplaza.org/forum/viewtopic.php?t=7077"
         },
         {
-          "title": "Asukas: Luka (10 vast.)",
-          "link": "https://bbplaza.org/forum/viewtopic.php?t=8829"
+          "title": "Asukas: Nooa (40 vast.)",
+          "link": "https://bbplaza.org/forum/viewtopic.php?t=8832"
         },
         {
-          "title": "Asukas: Zinna (26 vast.)",
+          "title": "Asukas: Zinna (28 vast.)",
           "link": "https://bbplaza.org/forum/viewtopic.php?t=8827"
         },
         {
-          "title": "Asukas: Heidi (16 vast.)",
+          "title": "Asukas: Heidi (17 vast.)",
           "link": "https://bbplaza.org/forum/viewtopic.php?t=8837"
         },
         {
-          "title": "Asukas: Iris (29 vast.)",
-          "link": "https://bbplaza.org/forum/viewtopic.php?t=8823"
+          "title": "Asukas: Ari-Jussi (10 vast.)",
+          "link": "https://bbplaza.org/forum/viewtopic.php?t=8831"
         }
       ],
       "note": ""
