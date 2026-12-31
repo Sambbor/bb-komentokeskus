@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "31.12.2026 klo 11:31",
-  "slot": "Päiväkatsaus",
+  "fetchedAt": "31.12.2026 klo 19:56",
+  "slot": "Iltakooste",
   "timezone": "Europe/Helsinki",
-  "isoTimestamp": "2026-12-31T11:31:19+02:00",
+  "isoTimestamp": "2026-12-31T19:56:17+02:00",
   "sources": [
     {
       "id": "bbplaza",
@@ -27,20 +27,20 @@
           "link": "https://bbplaza.org/forum/viewtopic.php?t=7077"
         },
         {
-          "title": "Asukas: Heidi (26 vast.)",
+          "title": "Asukas: Heidi (29 vast.)",
           "link": "https://bbplaza.org/forum/viewtopic.php?t=8837"
         },
         {
-          "title": "Asukas: Zinna (36 vast.)",
+          "title": "Asukas: Essi (18 vast.)",
+          "link": "https://bbplaza.org/forum/viewtopic.php?t=8830"
+        },
+        {
+          "title": "Asukas: Zinna (38 vast.)",
           "link": "https://bbplaza.org/forum/viewtopic.php?t=8827"
         },
         {
-          "title": "Asukas: Tuulia (14 vast.)",
-          "link": "https://bbplaza.org/forum/viewtopic.php?t=8828"
-        },
-        {
-          "title": "Asukas: Nooa (50 vast.)",
-          "link": "https://bbplaza.org/forum/viewtopic.php?t=8832"
+          "title": "Asukas: Elsa (20 vast.)",
+          "link": "https://bbplaza.org/forum/viewtopic.php?t=8835"
         }
       ],
       "note": ""
@@ -72,16 +72,16 @@
           "link": "https://www.is.fi/tv-ja-elokuvat/art-2000012507822.html"
         },
         {
-          "title": "Hän on BB-talon suosikkiasukas – Vei voiton täpärästi (Iltalehti)",
-          "link": "https://www.iltalehti.fi/tv-ja-leffat/a/00e9666d-95ec-4491-bdf5-bf096e491519?utm_source=rss"
-        },
-        {
-          "title": "Jättiyllätys Big Brotherissa – Sukulaiset kohtasivat toisensa: ”Meni pasmat sekaisin” (Iltalehti)",
-          "link": "https://www.iltalehti.fi/tv-ja-leffat/a/4b4fc3c6-2338-4acc-bff9-4dae740984ab?utm_source=rss"
+          "title": "BB-Elsalla suuri toive tulevan kumppaninsa suhteen (Iltalehti)",
+          "link": "https://www.iltalehti.fi/tv-ja-leffat/a/10482880-b350-462d-a80a-ab9a72526b61?utm_source=rss"
         },
         {
           "title": "Big Brother Suomi - MTV Katsomo",
-          "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFAwRzlpMmhJdFdzS1pPRGMtWmt5R2I2SlhRZ3F3dFBJQm5hQ0dWcXlWRmpDX1dEWFpHOE5hRmsxUWlqZ0R6V2QwU0ZYMmZKOHN4dlY5bTh6XzRocExkYTRpX0pIWm54cHQ3dGJzbWZDLXhWdU0?oc=5"
+          "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9xYjFKUHBOOUk3cGhEcjdaSkpZMFFtUXh6UU9lTGpscGxzNFI3Y1JURjJTbG0tRkY3ZDhDMjc1b2VUMmdrMkJBc2IxLTNJS0FkODZMckV4THlxcDg0WnlmVVZWS3pKSHNUbFFnX0F0SFg1eUd1aW1ZN2J2cHBYZms?oc=5"
+        },
+        {
+          "title": "Big Brother Suomi on alkanut – tässä ovat asukkaat - STT Info",
+          "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPUmNwejc4SXVuWXhUU0w5YzlTX1YxZTJzZlRzZXAwNnM2Vkt3ZG1FR2hySnZXc3NEOTIzV21nSFNRLWJ0TDF6MnY2bEpObjlCZzlBUFNZOG9wNWowT2cza2VzZktIZ19Lbk1nWUluc0ZMbjBZdmtwMXJRVVRkSFF3VlFpVHlTOVJEQWFGeS14bFoyRlhwVzJ0LXhJWURsNXZlbW12eFBpZFJFX25semxLcGxBSDREeVNp?oc=5"
         }
       ],
       "note": ""
@@ -92,6 +92,10 @@
       "url": "https://www.fanisivut.net/bigbrother/sbb/",
       "ok": true,
       "items": [
+        {
+          "title": "Uusi vuosi lähestyy – viikkotehtävä huipentumassa",
+          "link": "https://www.fanisivut.net/bigbrother/sbb/uutiset/uutiset-kausi-2026/uusi-vuosi-lahestyy-viikkotehtava-huipentumassa/18015/"
+        },
         {
           "title": "Yllätys Chernon ja Zinnan tapaamisessa – yhdet seremoniat menivät vaihtoon",
           "link": "https://www.fanisivut.net/bigbrother/sbb/uutiset/uutiset-kausi-2026/yllatys-chernon-ja-zinnan-tapaamisessa-yhdet-seremoniat-menivat-vaihtoon/18004/"
@@ -119,10 +123,6 @@
         {
           "title": "Lotta, Aksu ja Iris ovat Big Brotherin asukasehdokkaita – kuka heistä BB-taloon sunnuntaina?",
           "link": "https://www.fanisivut.net/bigbrother/sbb/uutiset/uutiset-kausi-2026/big-brotherin-asukasehdokasaanestys-kayntiin-kuka-heista-bb-taloon-sunnuntaina/17805/"
-        },
-        {
-          "title": "Elä BB-huumassa BB Plazalla – osallistu liveraportointiin ja arvioi asukkaita",
-          "link": "https://www.fanisivut.net/bigbrother/sbb/uutiset/uutiset-kausi-2026/ela-bb-huumassa-bb-plazalla-osallistu-liveraportointiin-ja-arvioi-asukkaita/17830/"
         }
       ],
       "note": ""
