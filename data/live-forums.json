@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "31.12.2026 klo 19:56",
-  "slot": "Iltakooste",
+  "fetchedAt": "01.01.2027 klo 01:41",
+  "slot": "Yökatsaus",
   "timezone": "Europe/Helsinki",
-  "isoTimestamp": "2026-12-31T19:56:17+02:00",
+  "isoTimestamp": "2027-01-01T01:41:49+02:00",
   "sources": [
     {
       "id": "bbplaza",
@@ -27,20 +27,20 @@
           "link": "https://bbplaza.org/forum/viewtopic.php?t=7077"
         },
         {
-          "title": "Asukas: Heidi (29 vast.)",
+          "title": "Asukas: Heidi (31 vast.)",
           "link": "https://bbplaza.org/forum/viewtopic.php?t=8837"
         },
         {
-          "title": "Asukas: Essi (18 vast.)",
-          "link": "https://bbplaza.org/forum/viewtopic.php?t=8830"
+          "title": "Asukas: Cherno (16 vast.)",
+          "link": "https://bbplaza.org/forum/viewtopic.php?t=8836"
         },
         {
-          "title": "Asukas: Zinna (38 vast.)",
-          "link": "https://bbplaza.org/forum/viewtopic.php?t=8827"
+          "title": "Asukas: Kristofer (22 vast.)",
+          "link": "https://bbplaza.org/forum/viewtopic.php?t=8826"
         },
         {
-          "title": "Asukas: Elsa (20 vast.)",
-          "link": "https://bbplaza.org/forum/viewtopic.php?t=8835"
+          "title": "Asukas: Ari-Jussi (16 vast.)",
+          "link": "https://bbplaza.org/forum/viewtopic.php?t=8831"
         }
       ],
       "note": ""
@@ -93,6 +93,10 @@
       "ok": true,
       "items": [
         {
+          "title": "BB-talo yhdistyi – vuosi vaihtui ilotulituksin",
+          "link": "https://www.fanisivut.net/bigbrother/sbb/uutiset/uutiset-kausi-2026/bb-talo-yhdistyi-vuosi-vaihtui-ilotulituksin/18022/"
+        },
+        {
           "title": "Uusi vuosi lähestyy – viikkotehtävä huipentumassa",
           "link": "https://www.fanisivut.net/bigbrother/sbb/uutiset/uutiset-kausi-2026/uusi-vuosi-lahestyy-viikkotehtava-huipentumassa/18015/"
         },
@@ -119,10 +123,6 @@
         {
           "title": "Big Brother 2026-2027 alkaa tänään!",
           "link": "https://www.fanisivut.net/bigbrother/sbb/uutiset/uutiset-kausi-2026/big-brother-2026-2027-alkaa-tanaan/17820/"
-        },
-        {
-          "title": "Lotta, Aksu ja Iris ovat Big Brotherin asukasehdokkaita – kuka heistä BB-taloon sunnuntaina?",
-          "link": "https://www.fanisivut.net/bigbrother/sbb/uutiset/uutiset-kausi-2026/big-brotherin-asukasehdokasaanestys-kayntiin-kuka-heista-bb-taloon-sunnuntaina/17805/"
         }
       ],
       "note": ""
