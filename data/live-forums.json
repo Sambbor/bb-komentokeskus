@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "30.12.2026 klo 21:39",
+  "fetchedAt": "31.12.2026 klo 03:06",
   "slot": "Yökatsaus",
   "timezone": "Europe/Helsinki",
-  "isoTimestamp": "2026-12-30T21:39:24+02:00",
+  "isoTimestamp": "2026-12-31T03:06:22+02:00",
   "sources": [
     {
       "id": "bbplaza",
@@ -27,20 +27,20 @@
           "link": "https://bbplaza.org/forum/viewtopic.php?t=7077"
         },
         {
-          "title": "Asukas: Nooa (46 vast.)",
+          "title": "Asukas: Ari-Jussi (15 vast.)",
+          "link": "https://bbplaza.org/forum/viewtopic.php?t=8831"
+        },
+        {
+          "title": "Asukas: Cherno (15 vast.)",
+          "link": "https://bbplaza.org/forum/viewtopic.php?t=8836"
+        },
+        {
+          "title": "Asukas: Nooa (49 vast.)",
           "link": "https://bbplaza.org/forum/viewtopic.php?t=8832"
         },
         {
-          "title": "Asukas: Heidi (23 vast.)",
-          "link": "https://bbplaza.org/forum/viewtopic.php?t=8837"
-        },
-        {
-          "title": "Asukas: Kristofer (18 vast.)",
-          "link": "https://bbplaza.org/forum/viewtopic.php?t=8826"
-        },
-        {
-          "title": "Asukas: Essi (14 vast.)",
-          "link": "https://bbplaza.org/forum/viewtopic.php?t=8830"
+          "title": "Asukas: Zinna (33 vast.)",
+          "link": "https://bbplaza.org/forum/viewtopic.php?t=8827"
         }
       ],
       "note": ""
@@ -80,8 +80,8 @@
           "link": "https://www.iltalehti.fi/tv-ja-leffat/a/4b4fc3c6-2338-4acc-bff9-4dae740984ab?utm_source=rss"
         },
         {
-          "title": "Big Brother Suomi - MTV Katsomo",
-          "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFAwRzlpMmhJdFdzS1pPRGMtWmt5R2I2SlhRZ3F3dFBJQm5hQ0dWcXlWRmpDX1dEWFpHOE5hRmsxUWlqZ0R6V2QwU0ZYMmZKOHN4dlY5bTh6XzRocExkYTRpX0pIWm54cHQ3dGJzbWZDLXhWdU0?oc=5"
+          "title": "Big Brother Suomi on alkanut – tässä ovat asukkaat - STT Info",
+          "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPUmNwejc4SXVuWXhUU0w5YzlTX1YxZTJzZlRzZXAwNnM2Vkt3ZG1FR2hySnZXc3NEOTIzV21nSFNRLWJ0TDF6MnY2bEpObjlCZzlBUFNZOG9wNWowT2cza2VzZktIZ19Lbk1nWUluc0ZMbjBZdmtwMXJRVVRkSFF3VlFpVHlTOVJEQWFGeS14bFoyRlhwVzJ0LXhJWURsNXZlbW12eFBpZFJFX25semxLcGxBSDREeVNp?oc=5"
         }
       ],
       "note": ""
