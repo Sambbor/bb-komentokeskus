@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "01.01.2027 klo 18:46",
-  "slot": "Iltakooste",
+  "fetchedAt": "02.01.2027 klo 01:48",
+  "slot": "Yökatsaus",
   "timezone": "Europe/Helsinki",
-  "isoTimestamp": "2027-01-01T18:46:00+02:00",
+  "isoTimestamp": "2027-01-02T01:48:19+02:00",
   "sources": [
     {
       "id": "bbplaza",
@@ -27,20 +27,20 @@
           "link": "https://bbplaza.org/forum/viewtopic.php?t=7077"
         },
         {
-          "title": "Asukas: Iris (35 vast.)",
+          "title": "Asukas: Zinna (40 vast.)",
+          "link": "https://bbplaza.org/forum/viewtopic.php?t=8827"
+        },
+        {
+          "title": "Asukas: Iris (37 vast.)",
           "link": "https://bbplaza.org/forum/viewtopic.php?t=8823"
         },
         {
-          "title": "Asukas: Nooa (54 vast.)",
-          "link": "https://bbplaza.org/forum/viewtopic.php?t=8832"
+          "title": "Asukas: Heidi (43 vast.)",
+          "link": "https://bbplaza.org/forum/viewtopic.php?t=8837"
         },
         {
-          "title": "Asukas: Ari-Jussi (18 vast.)",
-          "link": "https://bbplaza.org/forum/viewtopic.php?t=8831"
-        },
-        {
-          "title": "Asukas: Luka (22 vast.)",
-          "link": "https://bbplaza.org/forum/viewtopic.php?t=8829"
+          "title": "Asukas: Ville-Markus (39 vast.)",
+          "link": "https://bbplaza.org/forum/viewtopic.php?t=8833"
         }
       ],
       "note": ""
@@ -52,6 +52,18 @@
       "ok": true,
       "items": [
         {
+          "title": "BB-asukas lausui rajun uhkauksen – katsojat vaativat poistamaan talosta (Ilta-Sanomat)",
+          "link": "https://www.is.fi/tv-ja-elokuvat/art-2000012514241.html"
+        },
+        {
+          "title": "BB-Nooan käytös toista asukasta kohtaan ihmetyttää somessa – ”Niin feikki” (Ilta-Sanomat)",
+          "link": "https://www.is.fi/tv-ja-elokuvat/art-2000012514148.html"
+        },
+        {
+          "title": "He joutuivat Big Brotherin ensimmäiseen häätö­äänestykseen (Ilta-Sanomat)",
+          "link": "https://www.is.fi/tv-ja-elokuvat/art-2000012514049.html"
+        },
+        {
           "title": "BB-talossa uskomaton tilanne – kisaajat ovat sukua keskenään (Ilta-Sanomat)",
           "link": "https://www.is.fi/viihde/art-2000012512094.html"
         },
@@ -60,28 +72,16 @@
           "link": "https://www.is.fi/tv-ja-elokuvat/art-2000012510331.html"
         },
         {
-          "title": "Hän on Big Brotherin ääni (Ilta-Sanomat)",
-          "link": "https://www.is.fi/tv-ja-elokuvat/art-2000012508575.html"
+          "title": "BB-asukas laukoi hyytävän uhkauksen – Katsojat vaativat poistoa talosta (Iltalehti)",
+          "link": "https://www.iltalehti.fi/tv-ja-leffat/a/73362d3d-0397-4a96-9f67-7764afba6f8d?utm_source=rss"
         },
         {
-          "title": "Big Brother -asukkaat puhuivat selän takana Tuulian rinnoista (Ilta-Sanomat)",
-          "link": "https://www.is.fi/tv-ja-elokuvat/art-2000012508386.html"
-        },
-        {
-          "title": "BB-asukas sai ilouutisen ulkomaailmasta – ”Hämmentävää” (Ilta-Sanomat)",
-          "link": "https://www.is.fi/tv-ja-elokuvat/art-2000012507822.html"
+          "title": "BB-talon orastava romanssi sai karun käänteen: Nooa äänesti Ville-Markusta (Iltalehti)",
+          "link": "https://www.iltalehti.fi/tv-ja-leffat/a/49a07c34-ccb6-4360-8ae1-6861022cc378?utm_source=rss"
         },
         {
           "title": "BB-asukkaat saivat 500 euroa ruokakauppaan – Yksi asia jäi kokonaan ostamatta (Iltalehti)",
           "link": "https://www.iltalehti.fi/tv-ja-leffat/a/d2dca021-06fb-456c-bb9b-be0b6421f970?utm_source=rss"
-        },
-        {
-          "title": "BB-Elsalla suuri toive tulevan kumppaninsa suhteen (Iltalehti)",
-          "link": "https://www.iltalehti.fi/tv-ja-leffat/a/10482880-b350-462d-a80a-ab9a72526b61?utm_source=rss"
-        },
-        {
-          "title": "Big Brother Suomi on alkanut – tässä ovat asukkaat - STT Info",
-          "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPUmNwejc4SXVuWXhUU0w5YzlTX1YxZTJzZlRzZXAwNnM2Vkt3ZG1FR2hySnZXc3NEOTIzV21nSFNRLWJ0TDF6MnY2bEpObjlCZzlBUFNZOG9wNWowT2cza2VzZktIZ19Lbk1nWUluc0ZMbjBZdmtwMXJRVVRkSFF3VlFpVHlTOVJEQWFGeS14bFoyRlhwVzJ0LXhJWURsNXZlbW12eFBpZFJFX25semxLcGxBSDREeVNp?oc=5"
         }
       ],
       "note": ""
@@ -92,6 +92,14 @@
       "url": "https://www.fanisivut.net/bigbrother/sbb/",
       "ok": true,
       "items": [
+        {
+          "title": "Kauppareissu kirvoitti kritiikkia – Kristofer sooloili, Ville-Markus yritti pelastaa",
+          "link": "https://www.fanisivut.net/bigbrother/sbb/uutiset/uutiset-kausi-2026/kauppareissu-kirvoitti-kritiikkia-kristofer-sooloili-ville-markus-yritti-pelastaa/18051/"
+        },
+        {
+          "title": "Ensimmäiseen häätöäänestykseen seitsemän asukasta – häätöäänestys käynnistyy lauantaina",
+          "link": "https://www.fanisivut.net/bigbrother/sbb/uutiset/uutiset-kausi-2026/ensimmaiseen-haatoaanestykseen-joutuneet-asukkaat-selvisivat-seitseman-asukasta-haatouhan-alla/18047/"
+        },
         {
           "title": "Ensimmäinen viikkotehtävä päättyi – kausi alkoi onnistumisella",
           "link": "https://www.fanisivut.net/bigbrother/sbb/uutiset/uutiset-kausi-2026/ensimmainen-viikkotehtava-paattyi/18040/"
@@ -115,14 +123,6 @@
         {
           "title": "Ensimmäisessä viikkotehtävässä suunnitellaan 12 uuden vuoden juhlat",
           "link": "https://www.fanisivut.net/bigbrother/sbb/uutiset/uutiset-kausi-2026/ensimmaisessa-viikkotehtavassa-suunnitellaan-12-uuden-vuoden-juhlat/17976/"
-        },
-        {
-          "title": "Kommentti: Asukkaissa potentiaalia, nettisivujen puutteesta iso miinus",
-          "link": "https://www.fanisivut.net/bigbrother/sbb/mielipide/mielipide-kausi-2026/kommentti-asukkaissa-potentiaalia-nettisivujen-puutteesta-iso-miinus/17973/"
-        },
-        {
-          "title": "Big Brother 2026-2027 on käynnistynyt! – Big Brother jakoi asukkaat kahtia",
-          "link": "https://www.fanisivut.net/bigbrother/sbb/uutiset/uutiset-kausi-2026/big-brother-2026-2027-on-kaynnistynyt-big-brother-jakoi-asukkaat-kahtia/17898/"
         }
       ],
       "note": ""
