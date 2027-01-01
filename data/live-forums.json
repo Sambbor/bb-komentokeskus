@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "01.01.2027 klo 09:05",
-  "slot": "Aamukooste",
+  "fetchedAt": "01.01.2027 klo 18:46",
+  "slot": "Iltakooste",
   "timezone": "Europe/Helsinki",
-  "isoTimestamp": "2027-01-01T09:05:46+02:00",
+  "isoTimestamp": "2027-01-01T18:46:00+02:00",
   "sources": [
     {
       "id": "bbplaza",
@@ -27,20 +27,20 @@
           "link": "https://bbplaza.org/forum/viewtopic.php?t=7077"
         },
         {
-          "title": "Asukas: Ville-Markus (20 vast.)",
-          "link": "https://bbplaza.org/forum/viewtopic.php?t=8833"
+          "title": "Asukas: Iris (35 vast.)",
+          "link": "https://bbplaza.org/forum/viewtopic.php?t=8823"
         },
         {
-          "title": "Asukas: Elsa (25 vast.)",
-          "link": "https://bbplaza.org/forum/viewtopic.php?t=8835"
+          "title": "Asukas: Nooa (54 vast.)",
+          "link": "https://bbplaza.org/forum/viewtopic.php?t=8832"
         },
         {
-          "title": "Asukas: Heidi (32 vast.)",
-          "link": "https://bbplaza.org/forum/viewtopic.php?t=8837"
+          "title": "Asukas: Ari-Jussi (18 vast.)",
+          "link": "https://bbplaza.org/forum/viewtopic.php?t=8831"
         },
         {
-          "title": "Asukas: Essi (22 vast.)",
-          "link": "https://bbplaza.org/forum/viewtopic.php?t=8830"
+          "title": "Asukas: Luka (22 vast.)",
+          "link": "https://bbplaza.org/forum/viewtopic.php?t=8829"
         }
       ],
       "note": ""
@@ -72,12 +72,12 @@
           "link": "https://www.is.fi/tv-ja-elokuvat/art-2000012507822.html"
         },
         {
-          "title": "BB-Elsalla suuri toive tulevan kumppaninsa suhteen (Iltalehti)",
-          "link": "https://www.iltalehti.fi/tv-ja-leffat/a/10482880-b350-462d-a80a-ab9a72526b61?utm_source=rss"
+          "title": "BB-asukkaat saivat 500 euroa ruokakauppaan – Yksi asia jäi kokonaan ostamatta (Iltalehti)",
+          "link": "https://www.iltalehti.fi/tv-ja-leffat/a/d2dca021-06fb-456c-bb9b-be0b6421f970?utm_source=rss"
         },
         {
-          "title": "Big Brother Suomi - MTV Katsomo",
-          "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9xYjFKUHBOOUk3cGhEcjdaSkpZMFFtUXh6UU9lTGpscGxzNFI3Y1JURjJTbG0tRkY3ZDhDMjc1b2VUMmdrMkJBc2IxLTNJS0FkODZMckV4THlxcDg0WnlmVVZWS3pKSHNUbFFnX0F0SFg1eUd1aW1ZN2J2cHBYZms?oc=5"
+          "title": "BB-Elsalla suuri toive tulevan kumppaninsa suhteen (Iltalehti)",
+          "link": "https://www.iltalehti.fi/tv-ja-leffat/a/10482880-b350-462d-a80a-ab9a72526b61?utm_source=rss"
         },
         {
           "title": "Big Brother Suomi on alkanut – tässä ovat asukkaat - STT Info",
@@ -92,6 +92,10 @@
       "url": "https://www.fanisivut.net/bigbrother/sbb/",
       "ok": true,
       "items": [
+        {
+          "title": "Ensimmäinen viikkotehtävä päättyi – kausi alkoi onnistumisella",
+          "link": "https://www.fanisivut.net/bigbrother/sbb/uutiset/uutiset-kausi-2026/ensimmainen-viikkotehtava-paattyi/18040/"
+        },
         {
           "title": "BB-talo yhdistyi – vuosi vaihtui ilotulituksin",
           "link": "https://www.fanisivut.net/bigbrother/sbb/uutiset/uutiset-kausi-2026/bb-talo-yhdistyi-vuosi-vaihtui-ilotulituksin/18022/"
@@ -119,10 +123,6 @@
         {
           "title": "Big Brother 2026-2027 on käynnistynyt! – Big Brother jakoi asukkaat kahtia",
           "link": "https://www.fanisivut.net/bigbrother/sbb/uutiset/uutiset-kausi-2026/big-brother-2026-2027-on-kaynnistynyt-big-brother-jakoi-asukkaat-kahtia/17898/"
-        },
-        {
-          "title": "Big Brother 2026-2027 alkaa tänään!",
-          "link": "https://www.fanisivut.net/bigbrother/sbb/uutiset/uutiset-kausi-2026/big-brother-2026-2027-alkaa-tanaan/17820/"
         }
       ],
       "note": ""
