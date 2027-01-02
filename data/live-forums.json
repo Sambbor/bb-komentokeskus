@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "02.01.2027 klo 17:25",
-  "slot": "Iltakooste",
+  "fetchedAt": "02.01.2027 klo 22:48",
+  "slot": "Yökatsaus",
   "timezone": "Europe/Helsinki",
-  "isoTimestamp": "2027-01-02T17:25:29+02:00",
+  "isoTimestamp": "2027-01-02T22:48:38+02:00",
   "sources": [
     {
       "id": "bbplaza",
@@ -27,20 +27,20 @@
           "link": "https://bbplaza.org/forum/viewtopic.php?t=7077"
         },
         {
-          "title": "Asukas: Kristofer (46 vast.)",
-          "link": "https://bbplaza.org/forum/viewtopic.php?t=8826"
-        },
-        {
-          "title": "Asukas: Heidi (47 vast.)",
+          "title": "Asukas: Heidi (63 vast.)",
           "link": "https://bbplaza.org/forum/viewtopic.php?t=8837"
         },
         {
-          "title": "Asukas: Nooa (59 vast.)",
-          "link": "https://bbplaza.org/forum/viewtopic.php?t=8832"
+          "title": "Asukas: Kristofer (48 vast.)",
+          "link": "https://bbplaza.org/forum/viewtopic.php?t=8826"
         },
         {
-          "title": "Asukas: Ville-Markus (42 vast.)",
-          "link": "https://bbplaza.org/forum/viewtopic.php?t=8833"
+          "title": "Asukas: Elsa (35 vast.)",
+          "link": "https://bbplaza.org/forum/viewtopic.php?t=8835"
+        },
+        {
+          "title": "Asukas: Nooa (60 vast.)",
+          "link": "https://bbplaza.org/forum/viewtopic.php?t=8832"
         }
       ],
       "note": ""
@@ -51,6 +51,10 @@
       "url": "https://news.google.com/search?q=%22Big+Brother+Suomi%22&hl=fi&gl=FI&ceid=FI:fi",
       "ok": true,
       "items": [
+        {
+          "title": "Katsojilta täystyrmäys – tämä BB-kilpailija halutaan pois ruudusta (Ilta-Sanomat)",
+          "link": "https://www.is.fi/tv-ja-elokuvat/art-2000012515061.html"
+        },
         {
           "title": "BB-talossa itkettiin – Tuulialta raju tilitys: ”Aikuiset ihmiset ei käyttäydy noin” (Ilta-Sanomat)",
           "link": "https://www.is.fi/tv-ja-elokuvat/art-2000012515027.html"
@@ -68,20 +72,16 @@
           "link": "https://www.is.fi/tv-ja-elokuvat/art-2000012514241.html"
         },
         {
-          "title": "BB-Nooan käytös toista asukasta kohtaan ihmetyttää somessa – ”Niin feikki” (Ilta-Sanomat)",
-          "link": "https://www.is.fi/tv-ja-elokuvat/art-2000012514148.html"
+          "title": "Näin äänet jakautuivat BB:ssä – Yhden asukkaan päätös yllättää täysin (Iltalehti)",
+          "link": "https://www.iltalehti.fi/tv-ja-leffat/a/55932298-477f-4b25-892f-216769e6d4cd?utm_source=rss"
         },
         {
-          "title": "BB-talossa kuohuu – Heidi ja Ville-Markus harkitsevat lähtöä, toiset asukkaat itkevät (Iltalehti)",
-          "link": "https://www.iltalehti.fi/viihdeuutiset/a/e2c86b78-96e0-4909-ab3c-900ab9dcf514?utm_source=rss"
+          "title": "BB-katsojat hiiltyivät tuotannolle: “Koko ohjelman ydin jätetty pois” (Iltalehti)",
+          "link": "https://www.iltalehti.fi/tv-ja-leffat/a/d7a8fff8-31d7-4802-ac67-7cc14571fdf3?utm_source=rss"
         },
         {
-          "title": "BB-Nooa keskeyttää miesten seksijutut: ”Ai kauheeta” (Iltalehti)",
-          "link": "https://www.iltalehti.fi/viihdeuutiset/a/6d8443aa-a044-4c01-8561-5e2e7460f8b2?utm_source=rss"
-        },
-        {
-          "title": "Nämä BB-asukkaat joutuivat häätö­äänestykseen – Yksi henkilö murtui heti (Iltalehti)",
-          "link": "https://www.iltalehti.fi/viihdeuutiset/a/f1983ccc-d4a0-49f3-9fcb-ed00bcf8a69f?utm_source=rss"
+          "title": "BB-voittaja Janica Kortman paljastaa totuuden 50 000 voitto­potistaan – Näin rahoille kävi (Iltalehti)",
+          "link": "https://www.iltalehti.fi/viihdeuutiset/a/b3392f7b-8df3-426e-b1b9-be5bb455dbf6?utm_source=rss"
         }
       ],
       "note": ""
@@ -92,6 +92,10 @@
       "url": "https://www.fanisivut.net/bigbrother/sbb/",
       "ok": true,
       "items": [
+        {
+          "title": "Profilointia karkkien keinoin, sänkypaikat uusjakoon",
+          "link": "https://www.fanisivut.net/bigbrother/sbb/uutiset/uutiset-kausi-2026/profilointia-karkkien-keinoin-sankypaikat-uusjakoon/18090/"
+        },
         {
           "title": "Analyysi: Kuka häädetään ensimmäisenä?",
           "link": "https://www.fanisivut.net/bigbrother/sbb/mielipide/mielipide-kausi-2026/analyysi-kuka-haadetaan-ensimmaisena/18070/"
@@ -119,10 +123,6 @@
         {
           "title": "Yllätys Chernon ja Zinnan tapaamisessa – yhdet seremoniat menivät vaihtoon",
           "link": "https://www.fanisivut.net/bigbrother/sbb/uutiset/uutiset-kausi-2026/yllatys-chernon-ja-zinnan-tapaamisessa-yhdet-seremoniat-menivat-vaihtoon/18004/"
-        },
-        {
-          "title": "Uuden vuoden juhlien valmisteluiden toivelistat toimitettu – puutarhan asukkaat äimistyivät tilauksesta",
-          "link": "https://www.fanisivut.net/bigbrother/sbb/uutiset/uutiset-kausi-2026/uuden-vuoden-juhlien-valmisteluiden-toivelistat-toimitettu-puutarhan-asukkaat-aimistyivat-tilauksesta/17995/"
         }
       ],
       "note": ""
