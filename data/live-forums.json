@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "02.01.2027 klo 08:37",
-  "slot": "Aamukooste",
+  "fetchedAt": "02.01.2027 klo 17:25",
+  "slot": "Iltakooste",
   "timezone": "Europe/Helsinki",
-  "isoTimestamp": "2027-01-02T08:37:10+02:00",
+  "isoTimestamp": "2027-01-02T17:25:29+02:00",
   "sources": [
     {
       "id": "bbplaza",
@@ -27,20 +27,20 @@
           "link": "https://bbplaza.org/forum/viewtopic.php?t=7077"
         },
         {
-          "title": "Asukas: Kristofer (35 vast.)",
+          "title": "Asukas: Kristofer (46 vast.)",
           "link": "https://bbplaza.org/forum/viewtopic.php?t=8826"
         },
         {
-          "title": "Asukas: Ari-Jussi (20 vast.)",
-          "link": "https://bbplaza.org/forum/viewtopic.php?t=8831"
-        },
-        {
-          "title": "Asukas: Elsa (32 vast.)",
-          "link": "https://bbplaza.org/forum/viewtopic.php?t=8835"
-        },
-        {
-          "title": "Asukas: Heidi (44 vast.)",
+          "title": "Asukas: Heidi (47 vast.)",
           "link": "https://bbplaza.org/forum/viewtopic.php?t=8837"
+        },
+        {
+          "title": "Asukas: Nooa (59 vast.)",
+          "link": "https://bbplaza.org/forum/viewtopic.php?t=8832"
+        },
+        {
+          "title": "Asukas: Ville-Markus (42 vast.)",
+          "link": "https://bbplaza.org/forum/viewtopic.php?t=8833"
         }
       ],
       "note": ""
@@ -52,6 +52,18 @@
       "ok": true,
       "items": [
         {
+          "title": "BB-talossa itkettiin – Tuulialta raju tilitys: ”Aikuiset ihmiset ei käyttäydy noin” (Ilta-Sanomat)",
+          "link": "https://www.is.fi/tv-ja-elokuvat/art-2000012515027.html"
+        },
+        {
+          "title": "BB-asukkaiden ensimmäinen kauppareissu sai somen repeämään: ”Todella tuskallista katsoa” (Ilta-Sanomat)",
+          "link": "https://www.is.fi/viihde/art-2000012514464.html"
+        },
+        {
+          "title": "BB-asukkaat saivat kuulla häätöäänestykseen nimetyt – yksi reagoi poikkeuksellisen vahvasti (Ilta-Sanomat)",
+          "link": "https://www.is.fi/viihde/art-2000012514535.html"
+        },
+        {
           "title": "BB-asukas lausui rajun uhkauksen – katsojat vaativat poistamaan talosta (Ilta-Sanomat)",
           "link": "https://www.is.fi/tv-ja-elokuvat/art-2000012514241.html"
         },
@@ -60,28 +72,16 @@
           "link": "https://www.is.fi/tv-ja-elokuvat/art-2000012514148.html"
         },
         {
-          "title": "He joutuivat Big Brotherin ensimmäiseen häätö­äänestykseen (Ilta-Sanomat)",
-          "link": "https://www.is.fi/tv-ja-elokuvat/art-2000012514049.html"
+          "title": "BB-talossa kuohuu – Heidi ja Ville-Markus harkitsevat lähtöä, toiset asukkaat itkevät (Iltalehti)",
+          "link": "https://www.iltalehti.fi/viihdeuutiset/a/e2c86b78-96e0-4909-ab3c-900ab9dcf514?utm_source=rss"
         },
         {
-          "title": "BB-talossa uskomaton tilanne – kisaajat ovat sukua keskenään (Ilta-Sanomat)",
-          "link": "https://www.is.fi/viihde/art-2000012512094.html"
+          "title": "BB-Nooa keskeyttää miesten seksijutut: ”Ai kauheeta” (Iltalehti)",
+          "link": "https://www.iltalehti.fi/viihdeuutiset/a/6d8443aa-a044-4c01-8561-5e2e7460f8b2?utm_source=rss"
         },
         {
-          "title": "Heidi pahoitti mielensä Iriksen käyttämästä sanasta Big Brother -talossa (Ilta-Sanomat)",
-          "link": "https://www.is.fi/tv-ja-elokuvat/art-2000012510331.html"
-        },
-        {
-          "title": "BB-asukas laukoi hyytävän uhkauksen – Katsojat vaativat poistoa talosta (Iltalehti)",
-          "link": "https://www.iltalehti.fi/tv-ja-leffat/a/73362d3d-0397-4a96-9f67-7764afba6f8d?utm_source=rss"
-        },
-        {
-          "title": "BB-talon orastava romanssi sai karun käänteen: Nooa äänesti Ville-Markusta (Iltalehti)",
-          "link": "https://www.iltalehti.fi/tv-ja-leffat/a/49a07c34-ccb6-4360-8ae1-6861022cc378?utm_source=rss"
-        },
-        {
-          "title": "BB-asukkaat saivat 500 euroa ruokakauppaan – Yksi asia jäi kokonaan ostamatta (Iltalehti)",
-          "link": "https://www.iltalehti.fi/tv-ja-leffat/a/d2dca021-06fb-456c-bb9b-be0b6421f970?utm_source=rss"
+          "title": "Nämä BB-asukkaat joutuivat häätö­äänestykseen – Yksi henkilö murtui heti (Iltalehti)",
+          "link": "https://www.iltalehti.fi/viihdeuutiset/a/f1983ccc-d4a0-49f3-9fcb-ed00bcf8a69f?utm_source=rss"
         }
       ],
       "note": ""
@@ -93,11 +93,15 @@
       "ok": true,
       "items": [
         {
+          "title": "Analyysi: Kuka häädetään ensimmäisenä?",
+          "link": "https://www.fanisivut.net/bigbrother/sbb/mielipide/mielipide-kausi-2026/analyysi-kuka-haadetaan-ensimmaisena/18070/"
+        },
+        {
           "title": "Kauppareissu kirvoitti kritiikkia – Kristofer sooloili, Ville-Markus yritti pelastaa",
           "link": "https://www.fanisivut.net/bigbrother/sbb/uutiset/uutiset-kausi-2026/kauppareissu-kirvoitti-kritiikkia-kristofer-sooloili-ville-markus-yritti-pelastaa/18051/"
         },
         {
-          "title": "Ensimmäiseen häätöäänestykseen seitsemän asukasta – häätöäänestys käynnistyy lauantaina",
+          "title": "Ensimmäiseen häätöäänestykseen seitsemän asukasta – häätöäänestys on käynnistynyt",
           "link": "https://www.fanisivut.net/bigbrother/sbb/uutiset/uutiset-kausi-2026/ensimmaiseen-haatoaanestykseen-joutuneet-asukkaat-selvisivat-seitseman-asukasta-haatouhan-alla/18047/"
         },
         {
@@ -119,10 +123,6 @@
         {
           "title": "Uuden vuoden juhlien valmisteluiden toivelistat toimitettu – puutarhan asukkaat äimistyivät tilauksesta",
           "link": "https://www.fanisivut.net/bigbrother/sbb/uutiset/uutiset-kausi-2026/uuden-vuoden-juhlien-valmisteluiden-toivelistat-toimitettu-puutarhan-asukkaat-aimistyivat-tilauksesta/17995/"
-        },
-        {
-          "title": "Ensimmäisessä viikkotehtävässä suunnitellaan 12 uuden vuoden juhlat",
-          "link": "https://www.fanisivut.net/bigbrother/sbb/uutiset/uutiset-kausi-2026/ensimmaisessa-viikkotehtavassa-suunnitellaan-12-uuden-vuoden-juhlat/17976/"
         }
       ],
       "note": ""
